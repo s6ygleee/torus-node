@@ -606,3 +606,9 @@ h3 { margin-bottom: 0.7rem; font-size: 1.35rem; }
   .card, .toc, .problem-card { border-color: #aaa; color: #111; background: white; box-shadow: none; }
   .card p, .card li, .prose > p, .prose > ul, .prose > ol, .problem-body p, .problem-body li { color: #333; }
 }
+
+.follow-up-records { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.follow-up-records h3 { margin: 0; }
+.follow-up-work .record-status, .follow-up-work .metadata-status { color: var(--muted); font-size: .82rem; }
+.follow-up-work .metadata-status { border-left: 2px solid var(--cyan); padding-left: .75rem; }
+.follow-up-work .record-note { color: var(--muted); font-size: .85rem; }

@@ -1,0 +1,22 @@
+﻿name: Refresh Hilbert-Polya Zenodo register
+on:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.x'}
+      - run: python tools/sync_hilbert_polya_records.py
+      - name: Commit verified metadata changes
+        run: |
+          git config user.name 'torus-node metadata bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/data/hilbert-polya-records.json
+          git diff --cached --quiet || git commit -m 'Refresh Hilbert-Polya Zenodo register'
+          git push
