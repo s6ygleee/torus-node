@@ -36,7 +36,12 @@
       <a class="brand" href="index.html"><img src="assets/images/torus-node-mark.svg" alt=""><span>Torus-Node<small>Research Initiative</small></span></a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span></button>
       <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
-        <a href="research.html">Research</a><a href="research-briefs.html">Research briefs</a><a href="publications.html">Publications</a><a href="research-record.html">Research Record</a><a href="updates.html">Updates</a><a href="verification.html">Verification</a><a href="open-problems.html">Open problems</a><a href="community.html">Community</a><a href="contribute.html">Contribute</a><a href="about.html">About</a>
+        <a href="research.html">Research</a>
+        <a href="publications.html">Publications</a>
+        <a href="research-record.html">Research Record</a>
+        <a href="verification.html">Verification</a>
+        <a href="open-problems.html">Open Problems</a>
+        <a href="community.html">Participate</a>
       </nav>
     </div>
   </header>
@@ -45,15 +50,14 @@
     <section class="hero">
       <div class="shell hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Independent theoretical research · Open verification</p>
+          <p class="eyebrow">Independent theoretical research by <a href="about.html">Youngik (Tom) Lee</a></p>
           <h1>Torus-Node <span class="accent">Emergent Spacetime, Gravity, and Gauge Structure</span></h1>
           <p class="lede">A research program investigating whether finite data attached to flat two-torus nodes can support a mathematically controlled route to spacetime, gauge structure, chiral matter, and effective gravity.</p>
           <div class="actions">
-            <a class="button primary" href="research.html">Explore the framework <span aria-hidden="true">→</span></a>
-            <a class="button" href="research-briefs.html">Start with research briefs</a>
-            <a class="button" href="https://www.preprints.org/manuscript/202611.0941">Read the preprint</a>
-            <a class="button" href="https://github.com/s6ygleee/torus-node-lean4">Inspect Lean 4</a>
+            <a class="button primary" href="https://www.preprints.org/manuscript/202611.0941">Read the preprint</a>
+            <a class="button" href="research.html">Explore the framework</a>
           </div>
+          <p><a href="https://github.com/s6ygleee/torus-node-lean4">Lean 4 source repository</a></p>
         </div>
         <div class="torus-stage" aria-hidden="true">
           <img src="assets/images/torus-field.svg" alt="">
@@ -63,61 +67,22 @@
       </div>
     </section>
 
-    <section class="status-grid" aria-label="Research status">
-      <div class="shell status-grid">
-        <div class="status-cell"><strong>Finite conditional model</strong><span>The declared bounded-geometry construction is the present mathematical core.</span></div>
-        <div class="status-cell"><strong>Lean 4 archive</strong><span>Finite statements and dependencies are published for independent replay.</span></div>
-        <div class="status-cell"><strong>Continuum bridge open</strong><span>The unrestricted Poisson-source identification is not established.</span></div>
-        <div class="status-cell"><strong>Preprint · not peer reviewed</strong><span>Version 2 was posted on <time datetime="2026-11-16">16 November 2026</time>.</span></div>
-      </div>
-    </section>
-
     <section class="section">
       <div class="shell">
         <div class="section-head reveal">
           <div><span class="kicker">Research program</span><h2>A finite construction with explicit boundaries</h2></div>
-          <p>The initiative separates exact finite constructions from conditional physical interpretations, empirical comparisons, and unresolved continuum questions.</p>
+          <p>The release formalises selected finite statements in Lean 4. Connecting the unrestricted source to a physical continuum remains open. <a href="verification.html">See the proof scope and assumptions</a>.</p>
         </div>
         <div class="grid three">
-          <article class="card reveal"><div class="ordinal">01 / Geometry</div><h3>Discrete torus-node geometry</h3><p>Nodes carry area, modular shape, rotor phase, internal state, and winding data. A proposed bounded completion organizes admissible relations and moves.</p></article>
-          <article class="card reveal"><div class="ordinal">02 / Algebra</div><h3>D<sub>4</sub> moves and S<sub>4</sub> histories</h3><p>The finite model relates spatial moves, level-three cusp data, determinant-two correspondences, and an ordered-history algebra.</p></article>
-          <article class="card reveal"><div class="ordinal">03 / Physics</div><h3>Conditional low-energy structure</h3><p>Gauge, matter, and effective gravitational forms are investigated under stated completion, reconstruction, and derivative-expansion assumptions.</p></article>
+          <article class="card reveal"><h3>Discrete torus-node geometry</h3><p>Nodes carry area, modular shape, rotor phase, internal state, and winding data. A proposed bounded completion organizes admissible relations and moves.</p></article>
+          <article class="card reveal"><h3>D<sub>4</sub> moves and S<sub>4</sub> histories</h3><p>The finite model relates spatial moves, level-three cusp data, determinant-two correspondences, and an ordered-history algebra.</p></article>
+          <article class="card reveal"><h3>Conditional low-energy structure</h3><p>Gauge, matter, and effective gravitational forms are investigated under stated completion, reconstruction, and derivative-expansion assumptions.</p></article>
         </div>
+        <p id="unification-context">The Torus-Node model explores questions shared with <a href="research.html#unification-context">grand unified theory (GUT) and theory of everything (TOE) research</a>.</p>
       </div>
     </section>
 
-    <section class="section compact">
-      <div class="shell split">
-        <div class="prose reveal">
-          <span class="kicker">Integrity ledger</span>
-          <h2>What the current record supports</h2>
-          <p>The public release supports finite algebraic statements, exact or interval-certified calculations, and conditional theorems whose premises are declared. A successful Lean build does not establish that the unrestricted source produces the physical continuum model.</p>
-          <div class="callout warning"><strong>Current global status: incomplete (conditional).</strong> The released verification report passes its configured finite checks, while human semantic review and external physical bridges remain outside those checks.</div>
-        </div>
-        <div class="grid two reveal">
-          <article class="card"><span class="kicker">Established in the release</span><h3>Finite formal cores</h3><p>Definitions, finite identities, dependency mappings, and selected analytic reductions represented in Lean.</p></article>
-          <article class="card"><span class="kicker">Conditional</span><h3>Continuum interpretations</h3><p>Osterwalder–Schrader reconstruction, source selection, interacting limits, and effective physical identifications.</p></article>
-          <article class="card"><span class="kicker">Input dependent</span><h3>Phenomenological comparisons</h3><p>Matching results depend on declared couplings, thresholds, overlap rules, and vacuum data.</p></article>
-          <article class="card"><span class="kicker">Open</span><h3>Physical hypotheses</h3><p>Wilson-action photon, electroweak gap, physical SU(3) mass gap, and unrestricted-source reflection positivity.</p></article>
-        </div>
-      </div>
-    </section>
 
-    <section class="section compact" id="unification-context">
-      <div class="shell split">
-        <div class="prose reveal">
-          <span class="kicker">Unification context</span>
-          <h2>Where this work meets GUT and TOE questions</h2>
-          <p>The <strong>Torus-Node model</strong>, also described in this portal as <strong>Torus-Node theory</strong> built on flat <strong>torus theory</strong>, is relevant to <strong>grand unified theory (GUT)</strong> and <strong>theory of everything (TOE)</strong> discussions because it studies a possible common mathematical origin for spacetime, gauge structure, matter, and gravity.</p>
-          <p>That connection is a research direction, not a completion claim. The current record establishes finite constructions and conditional interfaces; continuum reconstruction, unique physical representations, anomaly constraints, and empirical predictions remain open.</p>
-        </div>
-        <div class="grid two reveal">
-          <article class="card"><span class="kicker">GUT connection</span><h3>Gauge and matter unification</h3><p>Ordered histories, finite commutants, and matter modules are examined as possible inputs to a unified gauge-and-matter description.</p><a href="research.html#unification-context">Read the framework boundary</a></article>
-          <article class="card"><span class="kicker">Small research units</span><h3>Research briefs</h3><p>Start with D<sub>4</sub> stability, finite reflection positivity, and S<sub>4</sub> representation questions that can be independently checked.</p><a href="research-briefs.html">Open the verification briefs</a></article>
-          <article class="card"><span class="kicker">TOE connection</span><h3>Spacetime and gravity</h3><p>Emergent geometry and effective gravitational dynamics are studied alongside gauge structure, subject to explicit continuum and physical assumptions.</p><a href="open-problems.html#continuum-limit">See the open bridge</a></article>
-        </div>
-      </div>
-    </section>
 
     <section class="section">
       <div class="shell">
@@ -156,9 +121,9 @@
     <div class="shell">
       <div class="footer-grid">
         <div><h2>Torus-Node Research Initiative</h2><p>Independent theoretical research initiated by Youngik (Tom) Lee. Built for transparent claims, reproducible checks, and constructive scrutiny.</p></div>
-        <div><h3>Research</h3><a href="research.html">Framework</a><a href="verification.html">Verification</a><a href="open-problems.html">Open problems</a></div>
-        <div><h3>Participate</h3><a href="community.html">Community</a><a href="contribute.html">Contribute</a><a href="https://github.com/s6ygleee/torus-node/issues">Issues</a></div>
-        <div><h3>Records</h3><a href="publications.html">Publications</a><a href="https://github.com/s6ygleee/torus-node-lean4">Lean repository</a><a href="about.html">About</a></div>
+                <div><h3>Research</h3><a href="research.html">Framework</a><a href="research-briefs.html">Research briefs</a><a href="verification.html">Verification</a><a href="open-problems.html">Open problems</a></div>
+        <div><h3>Publications</h3><a href="publications.html">Papers and software</a><a href="research-record.html">Research Record</a><a href="updates.html">Release history</a></div>
+        <div><h3>Initiative</h3><a href="about.html">About the initiative</a><a href="community.html">Research community</a><a href="contribute.html">Contribution guide</a></div>
       </div>
       <div class="footer-note"><span>© <span data-year></span> Youngik (Tom) Lee</span><span>Research claims remain subject to the status labels and cited assumptions.</span></div>
     </div>
