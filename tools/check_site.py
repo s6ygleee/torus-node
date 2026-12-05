@@ -123,8 +123,7 @@ def main() -> int:
                     target_doc = Document()
                     target_doc.feed(target.read_text(encoding="utf-8"))
                     parsed[target] = target_doc
-                # Dynamic problem-card anchors are declared in problems.js, not source HTML.
-                if fragment not in target_doc.ids and target.name != "open-problems.html":
+                if fragment not in target_doc.ids:
                     errors.append(f"{file.name}: missing fragment {raw!r}")
 
     required_files = [ROOT / ".nojekyll", ROOT / "robots.txt", ROOT / "sitemap.xml", ROOT / "feed.xml", ROOT / "CITATION.cff", ROOT / "docs/citations.md"]

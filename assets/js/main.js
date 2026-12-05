@@ -3,29 +3,29 @@
   const nav = document.querySelector('.site-nav');
 
   if (toggle && nav) {
-    toggle.addEventListener('click', () => {
-      const open = nav.classList.toggle('open');
+    function setOpen(open) {
+      nav.classList.toggle('open', open);
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    }
+    toggle.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+    nav.addEventListener('click', event => {
+      if (event.target.closest('a')) setOpen(false);
     });
-    nav.addEventListener('click', (event) => {
-      if (event.target.closest('a')) {
-        nav.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.setAttribute('aria-label', 'Open navigation');
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && nav.classList.contains('open')) {
+        setOpen(false);
+        toggle.focus();
       }
     });
-    toggle.addEventListener('click', () => {
-      const open = nav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', String(open));
+    document.addEventListener('click', event => {
+      if (!event.target.closest('.nav-wrap')) setOpen(false);
     });
-
-    nav.addEventListener('click', (event) => {
-      if (event.target instanceof HTMLAnchorElement) {
-        nav.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-      }
+    nav.closest('.nav-wrap').addEventListener('focusout', event => {
+      if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
     });
+    window.matchMedia('(max-width: 980px)').addEventListener('change', () => setOpen(false));
+    document.documentElement.classList.add('menu-ready');
   }
 
   const page = location.pathname.split('/').pop() || 'index.html';
@@ -40,18 +40,4 @@
     node.textContent = String(new Date().getFullYear());
   });
 
-  const revealNodes = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08 });
-    revealNodes.forEach((node) => observer.observe(node));
-  } else {
-    revealNodes.forEach((node) => node.classList.add('visible'));
-  }
 })();

@@ -45,7 +45,7 @@ Then open `http://localhost:8000/`. Opening `index.html` directly also works for
 - HTML pages at the repository root
 - `assets/css/styles.css`: shared responsive design system
 - `assets/js/main.js`: navigation and progressive enhancement
-- `assets/js/problems.js`: data-driven open-problem catalogue
+- Open problems live in the native HTML details elements in open-problems.html. To add one, copy an entry, assign a unique ID and update its question, sources and issue link. assets/js/problems.js opens the entry addressed by a URL fragment.
 - `assets/data/research-records.json`: versioned research series, authors, dates, and cross-reference relations
 - `docs/`: research roadmap and theorem–assumption map
 - `.github/ISSUE_TEMPLATE/`: scientific contribution forms
