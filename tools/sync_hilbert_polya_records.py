@@ -1,30 +1,56 @@
-﻿#!/usr/bin/env python3
-"""Safely collect public Zenodo records for the Hilbert–Pólya follow-up.
-Only records returned by the public API are marked verified; local candidates are retained on failure.
-"""
-from __future__ import annotations
-import datetime as dt, json, urllib.parse, urllib.request
+"""Refresh the two curated Zenodo version families from public DataCite metadata."""
+import datetime
+import json
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'assets/data/hilbert-polya-records.json'
-QUERY='https://zenodo.org/api/records?'+urllib.parse.urlencode({'q':'Hilbert-Polya','sort':'-mostrecent','size':25})
-def fetch():
-    req=urllib.request.Request(QUERY,headers={'User-Agent':'torus-node-research-record/1.0'})
-    with urllib.request.urlopen(req,timeout=25) as r: return json.load(r)
-def main():
-    old=json.loads(OUT.read_text(encoding='utf-8')) if OUT.exists() else {'records':[]}
-    try:
-        hits=fetch().get('hits',{}).get('hits',[])
-        records=[]
-        for item in hits:
-            meta=item.get('metadata',{}); title=meta.get('title','')
-            if 'hilbert' not in title.lower() or 'pol' not in title.lower(): continue
-            doi=item.get('doi') or meta.get('doi'); url=item.get('links',{}).get('html') or (f'https://doi.org/{doi}' if doi else '')
-            if not doi or not url: continue
-            records.append({'id':str(item.get('id')),'title':title,'version':meta.get('version'),'authors':[c.get('name','') for c in meta.get('creators',[])],'publication_date':meta.get('publication_date'),'doi':doi,'url':url,'status':'Zenodo public metadata verified','source':'Zenodo API'})
-        old['records']=records; old['last_checked']=dt.datetime.now(dt.timezone.utc).isoformat(); old['source_query']=QUERY; old['status']='ok'
-    except Exception as exc:
-        old['last_checked']=dt.datetime.now(dt.timezone.utc).isoformat(); old['status']='source_unavailable'; old['error']=str(exc)
-    OUT.write_text(json.dumps(old,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print(old['status'],len(old.get('records',[])))
-if __name__=='__main__': main()
+from urllib.request import Request, urlopen
+
+from update_research_metadata import plain_title
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "assets/data/hilbert-polya-records.json"
+FAMILIES = {
+    "paper": "10.5281/zenodo.24651294",
+    "software": "10.5281/zenodo.24657362",
+}
+
+
+def metadata(doi):
+    request = Request("https://api.datacite.org/dois/" + doi,
+                      headers={"User-Agent": "Torus-Node-research-portal/1.0"})
+    with urlopen(request, timeout=20) as response:
+        return json.load(response)["data"]["attributes"]
+
+
+def related(record, kind):
+    return sorted({r["relatedIdentifier"].lower() for r in record["relatedIdentifiers"]
+                   if r["relationType"] == kind and r["relatedIdentifierType"] == "DOI"})
+
+
+def collect():
+    records = []
+    for kind, family in FAMILIES.items():
+        versions = related(metadata(family), "HasVersion")
+        if not versions:
+            raise ValueError(f"Missing versions for {family}")
+        for doi in versions:
+            record = metadata(doi)
+            if family not in related(record, "IsVersionOf"):
+                raise ValueError(f"Version family mismatch for {doi}")
+            date = next(d["date"] for d in record["dates"] if d["dateType"] == "Issued")
+            datetime.date.fromisoformat(date)
+            records.append({
+                "id": f"hp-{doi.rsplit('.', 1)[1]}", "kind": kind,
+                "doi": doi, "family": family, "date": date,
+                "version": record.get("version"), "title": plain_title(record["titles"][0]["title"]),
+                "authors": [a["name"] for a in record["creators"]],
+                "supplements": related(record, "IsSupplementTo"),
+            })
+    return sorted(records, key=lambda r: (r["kind"], r["date"], r["doi"]))
+
+
+if __name__ == "__main__":
+    # A failed read leaves the last complete snapshot on disk.
+    records = collect()
+    snapshot = json.dumps({"records": records}, indent=2, ensure_ascii=False) + "\n"
+    OUT.write_text(snapshot, encoding="utf-8")
+    print(f"Collected {len(records)} version records from DataCite")

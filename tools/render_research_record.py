@@ -95,7 +95,74 @@ def render_external_work(work: dict) -> str:
     </article>'''
 
 
+def record_map(data: dict, records: list[dict]) -> str:
+    series = {s["id"]: s for s in data["series"]}
+
+    def versions(items):
+        return '<ul class="map-versions">' + "".join(
+            f'<li><a href="#{esc(v["id"])}">{esc("v" + v["version"] if v.get("version") else "First deposit")}</a></li>'
+            for v in items) + "</ul>"
+
+    def node(label, heading, versions_html, style=""):
+        return (f'<div class="map-node {style}"><span>{label}</span>'
+                f'<h3>{heading}</h3>{versions_html}</div>')
+
+    paper = series["torus-node-preprint"]
+    formal = series["torus-node-lean"]
+    primary = node("Primary manuscript", "Torus-Node model", versions(paper["versions"]), "map-primary")
+    lean = node("Formal verification", "Torus-Node Lean 4 archive", versions(formal["versions"]))
+    papers = [r for r in records if r["kind"] == "paper"]
+    software = [r for r in records if r["kind"] == "software"]
+    hp = node("Related manuscripts", "Hilbert–Pólya operator in the torus-node model", versions(papers))
+    code = node("Companion software", "Hilbert–Pólya Lean 4 and reproduction scripts", versions(software))
+    ids = {r["doi"]: r for r in papers}
+    edges = []
+    for item in software:
+        for target in item["supplements"]:
+            if target in ids:
+                edges.append(f'<li><a href="#{esc(item["id"])}">Code v{esc(item["version"])}</a>'
+                             f' supplements the <a href="#{esc(ids[target]["id"])}">paper of {esc(ids[target]["date"])}</a>'
+                             f' · <a href="https://api.datacite.org/dois/{esc(item["doi"])}">DOI metadata</a></li>')
+    independent = []
+    for work in data["external_works"]:
+        for edge in work.get("relations", []):
+            independent.append(f'<li><a href="#{esc(work["id"])}">{esc(work["title"])}</a> '
+                               f'{esc(edge["type"])} <a href="#{esc(edge["target"])}">{esc(edge["target"])}</a></li>')
+    independent_html = '<h3>Independent work</h3><ul>' + "".join(independent) + "</ul>" if independent else ""
+    return f'''<figure class="work-map" id="relationship-map" aria-labelledby="map-title">
+      <figcaption><h2 id="map-title">How the research connects</h2>
+      <p>Select a version to see its title, authors, date and DOI.</p></figcaption>
+      {primary}
+      <ul class="map-branches">
+        <li><p class="map-edge">Finite constructions formalised in</p>{lean}</li>
+        <li><p class="map-edge">Model used in a follow-up study · <a href="https://doi.org/{esc(papers[0]["doi"])}">paper abstract</a></p>{hp}
+        <div class="map-child"><p class="map-edge">Accompanied by software</p>{code}</div></li>
+      </ul>
+      <details open><summary>Version-specific software links</summary><ul>{"".join(edges)}</ul></details>
+      {independent_html}</figure>'''
+
+
+def render_followups(records: list[dict]) -> str:
+    cards = []
+    for r in records:
+        label = "Manuscript" if r["kind"] == "paper" else "Software archive"
+        version = "v" + r["version"] if r.get("version") else "First deposit"
+        date, display = format_date(r["date"], "date")
+        legacy_ids = {"hp-24651295": "hilbert-polya-paper-zenodo-24651295",
+                      "hp-24657363": "hilbert-polya-code-zenodo-24657363"}
+        alias = f'<span id="{legacy_ids[r["id"]]}"></span>' if r["id"] in legacy_ids else ""
+        cards.append(f'''<article class="external-work" id="{esc(r["id"])}">{alias}
+          <span class="record-type">{label} · {esc(version)}</span><h3>{esc(r["title"])}</h3>
+          <p>{esc(", ".join(r["authors"]))} · Zenodo · <time datetime="{esc(date)}">{esc(display)}</time></p>
+          <a href="https://doi.org/{esc(r["doi"])}">{esc(r["doi"])}</a>
+          <p><a href="https://doi.org/{esc(r["family"])}">All versions on Zenodo</a></p></article>''')
+    return ('<section class="follow-up-records" id="follow-up-records-title"><h2>Hilbert–Pólya papers and software</h2>'
+            '<p id="hilbert-polya-related-zenodo-24657362">The <a href="https://doi.org/10.5281/zenodo.24657362">software collection DOI</a> links all archived releases.</p>'
+            '<div class="grid two">' + "".join(cards) + "</div></section>")
+
+
 def render(data: dict) -> str:
+    records = json.loads((ROOT / "assets/data/hilbert-polya-records.json").read_text(encoding="utf-8"))["records"]
     series_html = "\n".join(render_series(series) for series in data["series"])
     relation = data["series_relations"][0]
     series_labels = {series["id"]: series["label"] for series in data["series"]}
@@ -109,6 +176,7 @@ def render(data: dict) -> str:
         </div>'''
     return f'''<section class="record-network section compact" aria-labelledby="record-network-title">
       <div class="shell">
+        {record_map(data, records)}
         <div class="section-head">
           <div><span class="kicker">Versioned research network</span><h2 id="record-network-title">Series, versions, authors, and reference relations</h2></div>
           <p>Each node is a specific public version. Arrows within a series indicate revision order; the cross-series relation describes scope, not identity.</p>
@@ -118,6 +186,7 @@ def render(data: dict) -> str:
           <span>{esc(series_labels[relation["source"]])}</span><strong>{esc(relation["type"])}</strong><span>{esc(series_labels[relation["target"]])}</span>
           <p>{esc(relation["label"])}</p>
         </div>
+        {render_followups(records)}
       </div>
     </section>
     <section class="section external-records" aria-labelledby="external-records-title">
@@ -163,7 +232,7 @@ def main() -> int:
     generated = render(data)
     block = f"<!-- AUTO:RESEARCH_NETWORK:START -->\n{generated}\n<!-- AUTO:RESEARCH_NETWORK:END -->"
     pattern = r"<!-- AUTO:(?:RESEARCH_NETWORK|RECORD_MAP):START -->.*?<!-- AUTO:(?:RESEARCH_NETWORK|RECORD_MAP):END -->"
-    page, count = re.subn(pattern, block, page, count=1, flags=re.S)
+    page, count = re.subn(pattern, lambda _: block, page, count=1, flags=re.S)
     if count != 1:
         raise RuntimeError("Research Record render target was not found")
     PAGE.write_text(page, encoding="utf-8")

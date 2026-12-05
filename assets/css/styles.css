@@ -326,6 +326,36 @@ h3 { margin-bottom: 0.7rem; font-size: 1.35rem; }
   .record-update { grid-template-columns: auto 1fr; }
   .record-update .button { grid-column: 1 / -1; justify-self: start; }
 }
+.work-map { margin: 0 0 3rem; padding: clamp(1.1rem, 4vw, 3rem); border: 1px solid var(--line); border-radius: 18px; background: var(--panel); }
+.work-map figcaption p, .work-map details { color: var(--muted); }
+.work-map figcaption { margin-bottom: 1.5rem; }
+.map-node { padding: 1rem 1.2rem; border: 1px solid var(--line); border-radius: 12px; background: var(--navy-900); overflow-wrap: anywhere; }
+.map-node > span, .map-edge { color: var(--cyan-soft); font-size: .85rem; }
+.map-node h3 { margin: .35rem 0 .6rem; }
+.map-primary { max-width: 35rem; margin: auto; text-align: center; border-color: var(--cyan); }
+.map-primary h3 { font-size: clamp(1.6rem, 4vw, 2.25rem); }
+.map-branches, .map-versions { padding: 0; margin: 0; list-style: none; }
+.map-branches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; position: relative; padding-top: 1.25rem; }
+.map-branches::before { content: ""; position: absolute; left: 50%; top: 0; height: 1.25rem; border-left: 2px solid var(--cyan); }
+.map-branches > li { position: relative; padding-top: 1rem; }
+.map-branches > li::before { content: ""; position: absolute; top: 0; height: 1rem; border-top: 2px solid var(--cyan); }
+.map-branches > li:first-child::before { left: 50%; right: -.6rem; border-left: 2px solid var(--cyan); }
+.map-branches > li:last-child::before { left: -.6rem; right: 50%; border-right: 2px solid var(--cyan); }
+.map-edge { text-align: center; margin: .25rem 0 .6rem; }
+.map-child::before { content: ""; display: block; width: 0; height: 1.25rem; margin: auto; border-left: 2px solid var(--cyan); }
+.map-versions { display: flex; gap: .45rem; flex-wrap: wrap; }
+.map-primary .map-versions { justify-content: center; }
+.map-versions a { display: inline-block; padding: .4rem .7rem; border: 1px solid var(--line); border-radius: 6px; }
+.work-map details { margin-top: 1.25rem; }
+.work-map summary { cursor: pointer; }
+.record-network :target { scroll-margin-top: 7rem; outline: 2px solid var(--cyan); }
+@media (max-width: 640px) {
+  .map-branches { display: block; margin-left: .8rem; padding: 0 0 0 1rem; border-left: 2px solid var(--cyan); }
+  .map-branches::before { display: none; }
+  .map-branches > li:first-child::before, .map-branches > li:last-child::before { left: -1rem; top: 1.8rem; width: .7rem; height: 0; border-inline: 0; }
+  .map-edge { text-align: left; }
+}
+
 .record-network {
   position: relative;
   overflow: hidden;

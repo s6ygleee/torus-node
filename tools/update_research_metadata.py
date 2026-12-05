@@ -31,6 +31,16 @@ def get_json(url: str) -> dict:
 def iso_z(value: str) -> str:
     return value.replace("+00:00", "Z").split(".")[0] + ("Z" if not value.endswith("Z") and "+" not in value else "")
 
+def plain_title(value: str) -> str:
+    """Flatten publisher styling while retaining the text of mathematical names."""
+    for _ in range(3):
+        value = html.unescape(value)
+    value = re.sub(r"</?(?:span|sub|sup|i|b|em|strong|jats:italic)\b[^>]*>", "", value, flags=re.I)
+    value = re.sub(r"\\\(\s*(.*?)\s*\\\)", r"\1", value)
+    value = re.sub(r"\b([DS])(?:_4|_\{4\}|4)(?!\w)", r"\g<1>₄", value)
+    return " ".join(value.split())
+
+
 def refresh(data: dict) -> tuple[dict, list[str]]:
     notes: list[str] = []
     current = json.loads(json.dumps(data))
@@ -94,6 +104,8 @@ def refresh(data: dict) -> tuple[dict, list[str]]:
     else:
         notes.append(f"Preprints v{preprint['version']} retained; no newer registered DOI")
 
+    for work in ("preprint", "software"):
+        current[work]["title"] = plain_title(current[work]["title"])
     if current != data:
         current["last_content_update"] = dt.datetime.now(dt.timezone.utc).date().isoformat()
     return current, notes
@@ -102,9 +114,9 @@ def marked(text: str, key: str, content: str, fallback: str | None = None) -> st
     block = f"<!-- AUTO:{key}:START -->\n{content}\n<!-- AUTO:{key}:END -->"
     pattern = rf"<!-- AUTO:{re.escape(key)}:START -->.*?<!-- AUTO:{re.escape(key)}:END -->"
     if re.search(pattern, text, flags=re.S):
-        return re.sub(pattern, block, text, count=1, flags=re.S)
+        return re.sub(pattern, lambda _: block, text, count=1, flags=re.S)
     if fallback:
-        updated, count = re.subn(fallback, block, text, count=1, flags=re.S)
+        updated, count = re.subn(fallback, lambda _: block, text, count=1, flags=re.S)
         if count:
             return updated
     raise RuntimeError(f"Could not locate render target {key}")
@@ -133,6 +145,8 @@ def render(data: dict) -> None:
     (ROOT / "index.html").write_text(index, encoding="utf-8")
 
     pubs = (ROOT / "publications.html").read_text(encoding="utf-8")
+    pubs = re.sub(r'(<meta name="citation_title" content=")[^"]*(")',
+                  lambda m: m[1] + html.escape(p["title"], quote=True) + m[2], pubs)
     doi_note = "" if p.get("doi") else f'<p class="scope-note">The Version {p["version"]} DOI is not linked until its registration resolves through a DOI metadata service. The verified manuscript landing page is used meanwhile.</p>'
     pub_preprint = f'''  <article class="publication"><div><span class="pub-kind">Preprint · v{p["version"]}</span></div><div><div class="meta"><span class="tag preprint">Not peer reviewed</span></div><h2>{title_html}</h2><p><strong>Youngik (Tom) Lee</strong><br>Preprints.org · submitted <time datetime="{p["submitted_date"]}">{display_date(p["submitted_date"])}</time> · posted <time datetime="{p["posted_date"]}">{display_date(p["posted_date"])}</time> · Version {p["version"]}.</p><p>The paper distinguishes finite-model results from conditional continuum and physical conclusions. The unrestricted source-to-continuum identification and stated mass-gap and source-reflection-positivity questions remain open.</p><div class="actions"><a class="button primary" href="{preprint_link}">{preprint_link_label}</a><a class="button" href="{p["landing_url"]}">Publication page</a></div>{doi_note}<p class="citation">Lee, Y. (Tom). “A Torus-Node Model for Emergent Spacetime, Gravity, and Gauge Structure.” Preprints 2026, 2026110941, Version {p["version"]}.</p></div></article>'''
     pub_software = f'''  <article class="publication"><div><span class="pub-kind">Software &amp; data</span></div><div><div class="meta"><span class="tag established">Published archive</span><span class="tag preprint">Version {s["version"]}</span></div><h2>{html.escape(s["title"])}</h2><p><strong>Youngik (Tom) Lee</strong><br>Zenodo · released <time datetime="{s["published_at"]}">{software_date}, {software_time}</time> · Software · MIT-licensed code with accompanying verification material described in the record.</p><p>The archive contains Lean 4 sources, statement-to-declaration tables, certificate records, retained calculation scripts, fixed outputs, and interval fixtures. Its metadata states that continuum interfaces remain conditional.</p><div class="actions"><a class="button primary" href="{software_doi_url}">Open version DOI</a><a class="button" href="{s["repository_url"]}">GitHub repository</a><a class="button" href="{s["github_release_url"]}">Release v{s["version"]}</a></div><p class="citation">Lee, Youngik (Tom). (2026). {html.escape(s["title"])} ({s["version"]}). Zenodo. https://doi.org/{s["doi"]}</p></div></article>'''
@@ -186,6 +200,8 @@ def main() -> int:
         updated, notes = data, ["offline render"]
     else:
         updated, notes = refresh(data)
+    for work in ("preprint", "software"):
+        updated[work]["title"] = plain_title(updated[work]["title"])
     DATA.write_text(json.dumps(updated, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     render(updated)
     print("; ".join(notes))

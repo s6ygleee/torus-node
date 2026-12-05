@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_content_update": "2026-11-30",
+  "last_content_update": "2026-11-23",
   "series": [
     {
       "id": "torus-node-preprint",
@@ -104,53 +104,5 @@
     "supplies a counterexample",
     "reproduces",
     "corrects"
-  ],
-  "follow_up_records": [
-    {
-      "id": "hilbert-polya-paper-zenodo-24651295",
-      "title": "Unified Spectral Framework for the Hilbert–Pólya Problem and the Binary Goldbach Conjecture",
-      "authors": [
-        "Youngik (Tom) Lee"
-      ],
-      "version": "2",
-      "record_type": "Hilbert–Pólya follow-up manuscript",
-      "venue": "Zenodo",
-      "doi": "10.5281/zenodo.24651295",
-      "url": "https://doi.org/10.5281/zenodo.24651295",
-      "status": "Local release record; public metadata pending confirmation",
-      "metadata_status": "DOI recorded in the local research release log; public Zenodo metadata has not yet been independently verified by this portal.",
-      "relation": "follow-up research related to preprint-v2",
-      "scope_note": "A related Hilbert–Pólya direction; its candidate Torus-Node correspondence is not presented as a derived theorem or completed continuum result."
-    },
-    {
-      "id": "hilbert-polya-code-zenodo-24657363",
-      "title": "Hilbert–Pólya research reproducibility code and data",
-      "authors": [
-        "Youngik (Tom) Lee"
-      ],
-      "version": "1.1.0",
-      "record_type": "Hilbert–Pólya reproducibility archive",
-      "venue": "Zenodo",
-      "doi": "10.5281/zenodo.24657363",
-      "url": "https://doi.org/10.5281/zenodo.24657363",
-      "status": "Local release record; public metadata pending confirmation",
-      "metadata_status": "DOI recorded in the local research release log; promoted to verified status only after a public Zenodo API response is available.",
-      "relation": "reproducibility archive for the Hilbert–Pólya follow-up",
-      "scope_note": "Finite calculations and formalization artifacts support independent replay; they do not establish RH, Goldbach, or a physical continuum limit."
-    },
-    {
-      "id": "hilbert-polya-related-zenodo-24657362",
-      "title": "Related Hilbert–Pólya Zenodo record (role to be confirmed)",
-      "authors": [
-        "Youngik (Tom) Lee"
-      ],
-      "record_type": "Related release identifier",
-      "venue": "Zenodo",
-      "doi": "10.5281/zenodo.24657362",
-      "url": "https://doi.org/10.5281/zenodo.24657362",
-      "status": "Identifier recorded; role and publication metadata pending confirmation",
-      "metadata_status": "Provisional identifier retained until Zenodo exposes a public record with title, version, and publication date.",
-      "relation": "related to the Hilbert–Pólya follow-up"
-    }
   ]
 }

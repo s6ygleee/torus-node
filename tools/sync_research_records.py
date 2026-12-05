@@ -12,7 +12,7 @@ REGISTRY = ROOT / "assets/data/research-records.json"
 
 
 def version_key(value: str) -> tuple[int, ...]:
-    return tuple(int(part) for part in re.findall(r"d+", value))
+    return tuple(int(part) for part in re.findall(r"\d+", value))
 
 
 def upsert(series: dict, item: dict) -> None:
