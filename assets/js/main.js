@@ -29,6 +29,13 @@
   }
 
   const page = location.pathname.split('/').pop() || 'index.html';
+  const contents = document.querySelector('.framework-toc');
+  if (contents) {
+    const desktop = window.matchMedia('(min-width: 981px)');
+    const setContentsLayout = () => { contents.open = desktop.matches; };
+    setContentsLayout();
+    desktop.addEventListener('change', setContentsLayout);
+  }
   document.querySelectorAll('.site-nav a').forEach((link) => {
     const href = link.getAttribute('href');
     if (href === page || (page === '' && href === 'index.html')) {
