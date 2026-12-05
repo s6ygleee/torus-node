@@ -37,6 +37,7 @@ def main() -> int:
     preprint_doi = preprint.get("doi")
     upsert(by_id["torus-node-preprint"], {
         "id": f"preprint-v{preprint_version}",
+        "title": preprint["title"],
         "version": preprint_version,
         "authors": preprint["authors"],
         "submitted_date": preprint.get("submitted_date"),
@@ -54,9 +55,14 @@ def main() -> int:
 
     software = latest["software"]
     software_version = str(software["version"])
+    # The portal uses a descriptive series name for the archive; the deposit
+    # initially used the manuscript title. Retain subsequent deposit renames.
+    software_series = by_id["torus-node-lean"]
+    original_title = software_series["original_deposit_title"]
     upsert(by_id["torus-node-lean"], {
         "id": "lean-v" + software_version,
         "version": software_version,
+        "title": software_series["title"] if software["title"] == original_title else software["title"],
         "authors": software["authors"],
         "published_at": software["published_at"],
         "date_precision": "second",

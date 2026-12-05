@@ -8,6 +8,8 @@ import json
 import re
 from pathlib import Path
 
+from version_history import work_cards
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "assets/data/research-records.json"
 PAGE = ROOT / "research-record.html"
@@ -29,55 +31,10 @@ def format_date(value: str, precision: str) -> tuple[str, str]:
     return value, label
 
 
-def render_version(version: dict, primary: bool) -> str:
-    published_value, published_label = format_date(version["published_at"], version.get("date_precision", "date"))
-    authors = ", ".join(version["authors"])
-    classes = ["version-node"]
-    if version.get("current"):
-        classes.append("is-current")
-    if primary and version.get("current"):
-        classes.append("is-primary")
-    badges = [f'<span class="relation-badge">{esc(version["status"])}</span>']
-    if "peer_reviewed" in version:
-        review = "Peer reviewed" if version["peer_reviewed"] else "Not peer reviewed"
-        badges.append(f'<span class="relation-badge review-status">{review}</span>')
-    submitted = ""
-    if version.get("submitted_date"):
-        submitted_value, submitted_label = format_date(version["submitted_date"], "date")
-        submitted = f'<dt>Submitted</dt><dd><time datetime="{esc(submitted_value)}">{esc(submitted_label)}</time></dd>'
-    doi = f'<dt>DOI</dt><dd><a href="https://doi.org/{esc(version["doi"])}">{esc(version["doi"])}</a></dd>' if version.get("doi") else '<dt>DOI</dt><dd>Awaiting verified registration</dd>'
-    release_button = ""
-    if version.get("release_url"):
-        release_button = f'<a class="version-link secondary" href="{esc(version["release_url"])}">GitHub release</a>'
-    note = f'<p class="version-note">{esc(version["note"])}</p>' if version.get("note") else ""
-    current_label = '<span class="current-marker">Current</span>' if version.get("current") else ""
-    return f'''<li class="{" ".join(classes)}" id="{esc(version["id"])}">
-      <div class="version-heading"><span class="version-number">v{esc(version["version"])}</span>{current_label}</div>
-      <div class="version-badges">{"".join(badges)}</div>
-      <dl class="version-meta">
-        <dt>Author</dt><dd>{esc(authors)}</dd>
-        {submitted}
-        <dt>Published</dt><dd><time datetime="{esc(published_value)}">{esc(published_label)}</time></dd>
-        <dt>Host</dt><dd>{esc(version["venue"])}</dd>
-        {doi}
-      </dl>
-      {note}
-      <div class="version-actions"><a class="version-link" href="{esc(version["url"])}">Open record</a>{release_button}</div>
-    </li>'''
-
-
 def render_series(series: dict) -> str:
-    versions = "\n".join(render_version(item, bool(series.get("primary"))) for item in series["versions"])
-    primary_class = " primary-series" if series.get("primary") else ""
-    return f'''<article class="record-series{primary_class}" id="{esc(series["id"])}">
-      <header class="series-header">
-        <span class="record-type">{esc(series["label"])}</span>
-        <h2>{esc(series["title"])}</h2>
-        <p>{esc(series["description"])}</p>
-        <span class="series-count">{len(series["versions"])} verified versions</span>
-      </header>
-      <ol class="version-timeline">{versions}</ol>
-    </article>'''
+    cards = work_cards(series["versions"], fallback_title=series["title"],
+                       label=series["label"], primary=series.get("primary", False))
+    return f'<div id="{esc(series["id"])}">{cards}</div>'
 
 
 def render_external_work(work: dict) -> str:
@@ -143,19 +100,16 @@ def record_map(data: dict, records: list[dict]) -> str:
 
 
 def render_followups(records: list[dict]) -> str:
-    cards = []
-    for r in records:
-        label = "Manuscript" if r["kind"] == "paper" else "Software archive"
-        version = "v" + r["version"] if r.get("version") else "First deposit"
-        date, display = format_date(r["date"], "date")
-        legacy_ids = {"hp-24651295": "hilbert-polya-paper-zenodo-24651295",
-                      "hp-24657363": "hilbert-polya-code-zenodo-24657363"}
-        alias = f'<span id="{legacy_ids[r["id"]]}"></span>' if r["id"] in legacy_ids else ""
-        cards.append(f'''<article class="external-work" id="{esc(r["id"])}">{alias}
-          <span class="record-type">{label} · {esc(version)}</span><h3>{esc(r["title"])}</h3>
-          <p>{esc(", ".join(r["authors"]))} · Zenodo · <time datetime="{esc(date)}">{esc(display)}</time></p>
-          <a href="https://doi.org/{esc(r["doi"])}">{esc(r["doi"])}</a>
-          <p><a href="https://doi.org/{esc(r["family"])}">All versions on Zenodo</a></p></article>''')
+    families = {}
+    aliases = {"hp-24651295": "hilbert-polya-paper-zenodo-24651295",
+               "hp-24657363": "hilbert-polya-code-zenodo-24657363"}
+    for record in records:
+        row = dict(record, published_at=record["date"], venue="Zenodo",
+                   url="https://doi.org/" + record["doi"], legacy_id=aliases.get(record["id"]))
+        families.setdefault((record["family"], record["kind"]), []).append(row)
+    cards = [work_cards(rows, fallback_title="", family_url="https://doi.org/" + family,
+                        label="Manuscript" if kind == "paper" else "Software archive")
+             for (family, kind), rows in families.items()]
     return ('<section class="follow-up-records" id="follow-up-records-title"><h2>Hilbert–Pólya papers and software</h2>'
             '<p id="hilbert-polya-related-zenodo-24657362">The <a href="https://doi.org/10.5281/zenodo.24657362">software collection DOI</a> links all archived releases.</p>'
             '<div class="grid two">' + "".join(cards) + "</div></section>")
@@ -178,8 +132,8 @@ def render(data: dict) -> str:
       <div class="shell">
         {record_map(data, records)}
         <div class="section-head">
-          <div><span class="kicker">Versioned research network</span><h2 id="record-network-title">Series, versions, authors, and reference relations</h2></div>
-          <p>Each node is a specific public version. Arrows within a series indicate revision order; the cross-series relation describes scope, not identity.</p>
+          <div><h2 id="record-network-title">Manuscripts and release histories</h2></div>
+          <p>Versions are listed by publication date, newest first. Cite the DOI of the version you used.</p>
         </div>
         <div class="series-grid">{series_html}</div>
         <div class="series-relation" aria-label="Relation between the software and manuscript series">

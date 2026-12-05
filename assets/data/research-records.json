@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_content_update": "2026-11-23",
+  "last_content_update": "2026-11-30",
   "series": [
     {
       "id": "torus-node-preprint",
@@ -41,12 +41,14 @@
           "status": "Current version",
           "peer_reviewed": false,
           "current": true,
-          "note": null
+          "note": null,
+          "title": "A Torus-Node Model for Emergent Spacetime, Gravity, and Gauge Structure: D₄ Moves, Level-3 Commensurability, the S₄ Ordered-History Algebra, and a Poisson-Source Interface"
         }
       ]
     },
     {
       "id": "torus-node-lean",
+      "original_deposit_title": "A Torus-Node Model for Emergent Spacetime, Gravity, and Gauge Structure: D₄ Moves, Level-3 Commensurability, the S₄ Ordered-History Algebra, and a Poisson-Source Interface",
       "label": "Formalisation and reproducibility series",
       "record_type": "Software and data",
       "title": "Torus-Node Lean 4 formalisation and reproducibility data",
@@ -81,7 +83,8 @@
           "url": "https://doi.org/10.5281/zenodo.24229820",
           "release_url": "https://github.com/s6ygleee/torus-node-lean4/releases/tag/v1.1.0",
           "status": "Current archived release",
-          "current": true
+          "current": true,
+          "title": "Torus-Node Lean 4 formalisation and reproducibility data"
         }
       ]
     }

@@ -8,6 +8,8 @@ import json
 import re
 from pathlib import Path
 
+from version_history import work_cards
+
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "assets/data/research-records.json"
 METADATA = ROOT / "assets/data/research-metadata.json"
@@ -38,31 +40,11 @@ def time_tag(value: str) -> str:
     return f'<time datetime="{html.escape(value, quote=True)}">{html.escape(display_time(value))}</time>'
 
 
-def record_card(series: dict, record: dict) -> str:
-    title = html.escape(series["title"])
-    version = html.escape(record["version"])
-    venue = html.escape(record["venue"])
-    status = html.escape(record["status"])
-    if series["record_type"] == "Scholarly preprint":
-        label = f"Preprint · v{version}"
-        note = "Not peer reviewed." if not record.get("peer_reviewed") else "Peer reviewed."
-    else:
-        label = f"Software · v{version}"
-        note = "Immutable citable release."
-    return (
-        f'          <article class="card"><span class="tag established">{label}</span>'
-        f'<h3>{title}</h3><p>{time_tag(record["published_at"])} · {venue} · {status}.</p>'
-        f'<p>{note}</p><p><a href="{html.escape(record["url"], quote=True)}">Open the primary record</a></p></article>'
-    )
-
-
 def render_page(registry: dict) -> None:
-    records = []
-    for series in registry["series"]:
-        for record in series["versions"]:
-            records.append((series, record))
-    records.sort(key=lambda item: sort_key(item[1]), reverse=True)
-    cards = chr(10).join(record_card(series, record) for series, record in records)
+    series_by_date = sorted(registry["series"],
+                            key=lambda s: max(sort_key(r) for r in s["versions"]), reverse=True)
+    cards = "\n".join(work_cards(s["versions"], fallback_title=s["title"],
+                                 label=s["label"]) for s in series_by_date)
     text = UPDATES.read_text(encoding="utf-8")
     pattern = r"<!-- AUTO:UPDATES_RECORDS:START -->.*?<!-- AUTO:UPDATES_RECORDS:END -->"
     replacement = "<!-- AUTO:UPDATES_RECORDS:START -->" + chr(10) + cards + chr(10) + "<!-- AUTO:UPDATES_RECORDS:END -->"
@@ -73,7 +55,7 @@ def render_page(registry: dict) -> None:
 
 
 def feed_entry(series: dict, record: dict, generated: str) -> str:
-    title = f'{series["title"]} — version {record["version"]}'
+    title = f'{record.get("title") or series["title"]} — version {record["version"]}'
     published = record["published_at"]
     if "T" in published:
         updated = published
