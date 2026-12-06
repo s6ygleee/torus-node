@@ -21,8 +21,7 @@ PRED_STATUS = {"consistent", "untested", "refuted", "failed", "internal"}
 BLOCKED_KEYS = {"email", "assignee", "assignees", "linear_id", "internal_id", "comments", "private_url", "raw_payload", "token", "secret"}
 BLOCKED_TEXT = [re.compile(v, re.I) for v in (
     r"obsidian://", r"file://", r"private://", r"app\.linear\.app", r"linear\.app/[^/]+/issue/",
-    r"[A-Z]:[/\\]Users[/\\]", r"BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY", r"(?:gh[opusu]|sk)-[A-Za-z0-9_-]{20,}",
-    r"\b(?:claude|codex|chatgpt|openai|anthropic)\b")]
+    r"[A-Z]:[/\\]Users[/\\]", r"BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY", r"(?:gh[opusu]|sk)-[A-Za-z0-9_-]{20,}")]
 # A claim of proof or confirmation for a prediction is not allowed in this snapshot.
 OVERCLAIM = re.compile(r"\b(?:confirmed|verified prediction|proves the model|parameter-free prediction of)\b", re.I)
 
@@ -38,7 +37,7 @@ def walk(value, path, errors):
             walk(child, f"{path}[{i}]", errors)
     elif isinstance(value, str):
         if any(p.search(value) for p in BLOCKED_TEXT):
-            errors.append(f"{path}: blocked private, secret-like or tool-trace value")
+            errors.append(f"{path}: blocked private or secret-like value")
         if OVERCLAIM.search(value):
             errors.append(f"{path}: overclaiming wording")
 

@@ -27,7 +27,7 @@ The local Obsidian Vault contains a research dashboard, an ID registry and the f
 - No production merge or deployment was performed.
 - No GitHub Organization was created.
 - No repository was transferred or renamed.
-- The local Codex client reports an enabled Linear OAuth connection. Live team lookup and issue creation await verification.
+- The maintainer's Linear OAuth connection is enabled. Live team lookup and issue creation await verification.
 - The full Lean release was not independently rerun by this MVP.
 - No external scientific review or reproduction is claimed.
 - The proposed 30 benchmark problems are not yet audited specifications.

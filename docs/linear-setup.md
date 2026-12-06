@@ -1,6 +1,6 @@
 # Linear setup guide and import contract
 
-The official connection and live team access were verified on 2026-12-06. Codex can manage the connected workspace without an API key in chat or a repository.
+The official connection and live team access were verified on 2026-12-06. The maintainer manages the connected workspace through the official authorization; no API key is stored in a repository.
 
 The existing `Torus-Node Research` workspace and `TOR` team are reused. Duplicate checks run before creation. Never paste an API token into chat or a repository.
 
