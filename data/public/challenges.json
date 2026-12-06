@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "source_version": "portal-mvp-2026-12-06",
+  "updated_at": "2026-12-06T00:00:00+09:00",
+  "items": [
+    {
+      "id": "TN-C001",
+      "project_id": "TN-P001",
+      "title": "Audit the source-to-continuum boundary",
+      "difficulty": "L5",
+      "type": "independent_review",
+      "status": "open",
+      "public_summary": "Identify one exact premise needed to pass from the finite source model to a continuum claim, or supply a counterexample to an overbroad transfer.",
+      "precise_problem": "Review the public theorem-assumption map and the v2 preprint. Select one continuum claim, state its quantified premises and conclusion, and show whether the released finite result entails it.",
+      "prerequisites": ["graduate probability or mathematical physics", "ability to cite exact source locations"],
+      "resources": ["docs/theorem-assumption-map.md", "https://doi.org/10.20944/preprints202611.0941.v2"],
+      "success_criteria": ["A source-cited implication proof, missing-premise result, or explicit counterexample."],
+      "failure_record": "Document unsuccessful approaches and the exact obstruction.",
+      "submission": "https://github.com/s6ygleee/torus-node/issues/new?template=counterexample-or-error.yml",
+      "verification_status": "not_reviewed"
+    },
+    {
+      "id": "TN-C002",
+      "project_id": "TN-P002",
+      "title": "Reproduce the immutable Lean release",
+      "difficulty": "L3",
+      "type": "reproduction",
+      "status": "open",
+      "public_summary": "Replay release v1.1.0 in a clean environment and report complete commands, versions and logs.",
+      "precise_problem": "Use the v1.1.0 tag or Zenodo archive. Run the documented bounded build and verification steps without modifying statements or adding axioms.",
+      "prerequisites": ["Git", "Lean/Lake", "sufficient local memory and disk"],
+      "resources": ["https://github.com/s6ygleee/torus-node-lean4/releases/tag/v1.1.0", "https://doi.org/10.5281/zenodo.24229820"],
+      "success_criteria": ["Exact source hash, environment, commands, full result and limitations are attached."],
+      "failure_record": "A reproducible toolchain or checker failure is a valid result.",
+      "submission": "https://github.com/s6ygleee/torus-node/issues/new?template=mathematical-verification.yml",
+      "verification_status": "not_reviewed"
+    },
+    {
+      "id": "TN-C003",
+      "project_id": "TN-P003",
+      "title": "Review the public export threat model",
+      "difficulty": "L3",
+      "type": "security_review",
+      "status": "open",
+      "public_summary": "Try to make the default-deny exporter leak a private link, transclusion, symlink target, changed document or secret-like value.",
+      "precise_problem": "Add a minimal negative fixture and show either that export fails closed or that a specific public-data leak remains.",
+      "prerequisites": ["Python 3.12", "basic secure data-pipeline review"],
+      "resources": ["docs/integration-architecture.md", "scripts/export_public_notes.py"],
+      "success_criteria": ["A deterministic regression test or a reproducible vulnerability report."],
+      "failure_record": "Keep non-working attack fixtures with an explanation when useful.",
+      "submission": "https://github.com/s6ygleee/torus-node/issues/new?template=counterexample-or-error.yml",
+      "verification_status": "not_reviewed"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+name: Public portal safety checks
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out public content only
+        uses: actions/checkout@v4
+      - name: Configure Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: 3.12
+      - name: Configure Node for browser checks
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check portal JavaScript syntax
+        run: |
+          node --check assets/js/portal.js
+          node --check assets/js/torus-lab.js
+          node --test tests/challenge-links.cjs
+          node --test tests/torus-lab.cjs
+      - name: Validate public data contracts and leak rules
+        run: python scripts/validate_public_data.py
+
+      - name: Verify static catalog pages
+        run: python scripts/render_public_catalog.py --check
+      - name: Run export and regression tests
+        run: python -m unittest discover -s tests -v
+      - name: Validate static site routes and metadata
+        run: python tools/check_site.py
+
+
+      - name: Exercise mobile participation and Lab controls in Chromium
+        run: node tests/mobile-browser.cjs "$(command -v google-chrome)"

@@ -1,0 +1,3 @@
+title,stable_public_id,goal,priority,label,acceptance_criteria,public_grade,evidence
+Audit public data contracts,TN-P003,Validate default-deny public exports,P0,infrastructure,Schemas pass and private fixtures fail closed,public,docs/integration-architecture.md
+Reproduce Lean v1.1.0,TN-C002,Replay the immutable public release,P0,formal-verification,Environment and full logs are attached,public,https://doi.org/10.5281/zenodo.24229820

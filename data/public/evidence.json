@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-06T00:00:00+09:00",
+  "items": [
+    {
+      "id": "EV-001",
+      "kind": "preprint",
+      "title": "Torus-Node Model preprint, version 2",
+      "version": "2",
+      "url": "https://doi.org/10.20944/preprints202611.0941.v2",
+      "review_status": "not_peer_reviewed"
+    },
+    {
+      "id": "EV-002",
+      "kind": "software_release",
+      "title": "Lean verification and reproducibility archive",
+      "version": "1.1.0",
+      "url": "https://doi.org/10.5281/zenodo.24229820",
+      "review_status": "published_archive"
+    },
+    {
+      "id": "EV-003",
+      "kind": "source",
+      "title": "D4 root-cardinality declaration",
+      "version": "repository source observed 2026-12-06",
+      "url": "https://github.com/s6ygleee/torus-node-lean4/blob/9774e56674c666d9c640a81d0d83b62c5173d0c4/lean/PaperVerifier/TorusModel/D4Roots.lean#L27",
+      "review_status": "semantic_review_pending"
+    }
+  ]
+}

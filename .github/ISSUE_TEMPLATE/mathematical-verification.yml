@@ -40,5 +40,7 @@ body:
       options:
         - label: I have disclosed assumptions and computational dependencies.
           required: true
+        - label: I have disclosed any material AI assistance in the method and checked for an existing report.
+          required: true
         - label: I have checked that this does not overstate a finite result as a continuum or physical proof.
           required: true

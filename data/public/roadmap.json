@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "source_version": "portal-mvp-2026-12-06",
+  "updated_at": "2026-12-06T00:00:00+09:00",
+  "status_mapping": {
+    "Triage": "triage",
+    "Backlog": "backlog",
+    "Ready": "ready",
+    "In Progress": "in_progress",
+    "Review": "review",
+    "Verification": "verification",
+    "Done": "done",
+    "Blocked": "blocked",
+    "Canceled": "canceled"
+  },
+  "milestones": [
+    {
+      "id": "TN-M001",
+      "title": "Audit and safety baseline",
+      "target_date": "2026-12-08",
+      "status": "done",
+      "public_summary": "Inventory the portal, Lean records, Pages deployment, permissions and integration blockers.",
+      "evidence": ["docs/implementation-audit.md"]
+    },
+    {
+      "id": "TN-M002",
+      "title": "Public data and participation MVP",
+      "target_date": "2026-12-19",
+      "status": "in_progress",
+      "public_summary": "Ship reviewed project, challenge, knowledge and roadmap records with fail-closed export checks.",
+      "evidence": ["data/public/projects.json", "data/public/challenges.json"]
+    },
+    {
+      "id": "TN-M003",
+      "title": "Independent reproduction intake",
+      "target_date": "2026-12-27",
+      "status": "ready",
+      "public_summary": "Accept at least one complete reproduction or precise failure report through the public workflow.",
+      "evidence": ["data/public/challenges.json"]
+    },
+    {
+      "id": "TN-M004",
+      "title": "Reviewed public MVP",
+      "target_date": "2027-01-04",
+      "status": "backlog",
+      "public_summary": "Complete regression, accessibility, mobile, approval and rollback review before an authorized release.",
+      "evidence": ["docs/30-day-checklist.md"]
+    }
+  ]
+}
