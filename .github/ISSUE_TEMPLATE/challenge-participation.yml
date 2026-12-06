@@ -1,0 +1,51 @@
+name: Join a public challenge
+description: Ask a question or describe the part of a public challenge you plan to work on.
+title: "[Challenge] TN-C___ — "
+labels:
+  - help wanted
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing Issues first. Do not include personal data, credentials, private links, unpublished third-party material, or private Linear/Vault content. AI assistance must be disclosed and does not count as verification.
+  - type: input
+    id: challenge
+    attributes:
+      label: Challenge ID
+      description: Use the permanent public ID shown on the challenge page.
+      placeholder: TN-C001
+    validations:
+      required: true
+  - type: dropdown
+    id: intent
+    attributes:
+      label: Intent
+      options:
+        - Ask a scoped question
+        - Announce an attempt
+        - Improve documentation or translation
+    validations:
+      required: true
+  - type: textarea
+    id: statement
+    attributes:
+      label: Your question or proposed contribution
+      description: Describe what you want to clarify or try. Cite the relevant step or source if you know it.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Supporting material (optional)
+      description: Include a public link or log excerpt if it helps explain your question.
+    validations:
+      required: false
+  - type: checkboxes
+    id: declarations
+    attributes:
+      label: Declarations
+      options:
+        - label: I searched for an existing Issue and did not include private or sensitive information.
+          required: true
+        - label: I disclosed material AI assistance and understand that AI output alone cannot resolve the challenge.
+          required: true

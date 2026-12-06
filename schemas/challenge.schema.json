@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://s6ygleee.github.io/torus-node/schemas/challenge.schema.json",
+  "title": "Torus-Node public challenge",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id", "project_id", "title", "difficulty", "type", "status",
+    "public_summary", "precise_problem", "prerequisites", "resources",
+    "success_criteria", "failure_record", "submission", "verification_status"
+  ],
+  "properties": {
+    "id": {"type": "string", "pattern": "^TN-C[0-9]{3}$"},
+    "project_id": {"type": "string", "pattern": "^TN-P[0-9]{3}$"},
+    "title": {"type": "string", "minLength": 3},
+    "difficulty": {"enum": ["L1", "L2", "L3", "L4", "L5"]},
+    "type": {"type": "string"},
+    "status": {"enum": ["draft", "open", "in_review", "accepted", "blocked", "closed"]},
+    "public_summary": {"type": "string", "minLength": 20},
+    "precise_problem": {"type": "string", "minLength": 20},
+    "prerequisites": {"type": "array", "items": {"type": "string"}},
+    "resources": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "success_criteria": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "failure_record": {"type": "string"},
+    "submission": {"type": "string", "format": "uri"},
+    "verification_status": {"type": "string"}
+  }
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Public Knowledge · Torus-Node</title>
+  <meta name="description" content="Approved Torus-Node definitions, assumptions, theorems, open boundaries, evidence, and explicit public relations.">
+  <link rel="canonical" href="https://s6ygleee.github.io/torus-node/knowledge.html">
+  <link rel="icon" href="assets/images/torus-node-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Torus-Node public knowledge","url":"https://s6ygleee.github.io/torus-node/knowledge.html","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://s6ygleee.github.io/torus-node/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://s6ygleee.github.io/torus-node/knowledge.html"}]}}</script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/portal.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="shell nav-wrap">
+    <a class="brand" href="index.html"><img src="assets/images/torus-node-mark.svg" alt=""><span>Torus-Node<small>Research Initiative</small></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary navigation"><a href="projects.html">Projects</a><a href="challenges.html">Challenges</a><a href="knowledge.html">Knowledge</a><a href="roadmap.html">Roadmap</a><a href="lab.html">Lab</a><a href="verification.html">Verification</a></nav>
+  </div></header>
+  <main id="main">
+    <header class="page-hero"><div class="shell"><p class="breadcrumbs"><a href="index.html">Home</a> / Knowledge</p><p class="eyebrow">Public nodes only</p><h1>Knowledge and evidence</h1><p class="lede">This graph exposes only approved nodes and links. It does not reveal private titles, identifiers, counts, backlinks, or attachments.</p><p data-catalog-status>Snapshot updated 2026-12-06T00:00:00+09:00</p></div></header>
+    <section class="section compact"><div class="shell"><div class="callout"><strong>Reading rule.</strong> A source-level Lean declaration, semantic correspondence, independent replay, and physical validity are different checks.</div><!-- relations start --><section aria-labelledby="relation-heading"><h2 id="relation-heading">How the records relate</h2><ul class="relation-map"><li><a href="#THM-001">Encoded D4 root cardinality</a><span>depends on <b aria-hidden="true">&rarr;</b></span><a href="#DEF-001">Encoded D4 root type</a></li><li><a href="#THM-001">Encoded D4 root cardinality</a><span>is interpreted under <b aria-hidden="true">&rarr;</b></span><a href="#AX-001">Semantic correspondence of the D4 encoding</a></li><li><a href="#THM-001">Encoded D4 root cardinality</a><span>has source evidence <b aria-hidden="true">&rarr;</b></span><a href="#EV-003">D4Roots Lean source</a></li><li><a href="#OPEN-001">Unrestricted source-to-continuum identification</a><span>does not follow from <b aria-hidden="true">&rarr;</b></span><a href="#THM-001">Encoded D4 root cardinality</a></li></ul></section><!-- relations end --><div data-catalog="knowledge" data-source="data/public/graph.json"><!-- public catalog start -->
+<article class="card catalog-card" id="DEF-001">
+<span class="kicker">DEF-001</span>
+<h2>Encoded D4 root type</h2>
+<p>The Lean source encodes a finite D4Root type used by the root-cardinality declaration.</p>
+<p class="catalog-meta">published_source</p>
+<a href="https://github.com/s6ygleee/torus-node-lean4/blob/9774e56674c666d9c640a81d0d83b62c5173d0c4/lean/PaperVerifier/TorusModel/D4Roots.lean#L17">View source</a>
+</article>
+<article class="card catalog-card" id="AX-001">
+<span class="kicker">AX-001</span>
+<h2>Semantic correspondence of the D4 encoding</h2>
+<p>Interpreting the encoded type as the intended mathematical D4 root system requires a separate statement-to-source review.</p>
+<p class="catalog-meta">review_pending</p>
+<a href="docs/theorem-assumption-map.md">View source</a>
+</article>
+<article class="card catalog-card" id="THM-001">
+<span class="kicker">THM-001</span>
+<h2>Encoded D4 root cardinality</h2>
+<p>The source contains root_card: Fintype.card D4Root = 24.</p>
+<p class="catalog-meta">source_present</p>
+<a href="https://github.com/s6ygleee/torus-node-lean4/blob/9774e56674c666d9c640a81d0d83b62c5173d0c4/lean/PaperVerifier/TorusModel/D4Roots.lean#L27">View source</a>
+</article>
+<article class="card catalog-card" id="OPEN-001">
+<span class="kicker">OPEN-001</span>
+<h2>Unrestricted source-to-continuum identification</h2>
+<p>The finite result does not by itself establish that the unrestricted source produces the physical continuum model.</p>
+<p class="catalog-meta">open</p>
+<a href="docs/theorem-assumption-map.md">View source</a>
+</article>
+<article class="card catalog-card" id="EV-003">
+<span class="kicker">EV-003</span>
+<h2>D4Roots Lean source</h2>
+<p>Public source location for the encoded declaration; this MVP did not independently replay the full release.</p>
+<p class="catalog-meta">semantic_review_pending</p>
+<a href="data/public/evidence.json">View source</a>
+</article>
+<!-- public catalog end --></div></div></section>
+  </main>
+  <footer class="site-footer"><div class="shell"><div class="footer-note"><span>&copy; <span data-year></span> Youngik (Tom) Lee</span><span><a href="docs/theorem-assumption-map.md">Theorem-assumption map</a></span></div></div></footer>
+</body>
+</html>

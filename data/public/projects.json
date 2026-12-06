@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0.0",
+  "source_version": "portal-mvp-2026-12-06",
+  "updated_at": "2026-12-06T00:00:00+09:00",
+  "items": [
+    {
+      "id": "TN-P001",
+      "slug": "finite-model-scope",
+      "title": "Finite model scope and assumption map",
+      "area": "foundations",
+      "relation_to_core": "derived",
+      "status": "in_progress",
+      "claim_status": "conditional_result",
+      "formal_status": "in_progress",
+      "independent_review": "not_reviewed",
+      "empirical_status": "not_applicable",
+      "publication_status": "published",
+      "public_summary": "Maintain an exact boundary between finite encoded results, conditional continuum interfaces, and open physical hypotheses.",
+      "confirmed_results": ["A public theorem-assumption map and versioned primary records exist."],
+      "limitations": [
+        "The unrestricted source-to-continuum bridge remains open.",
+        "Publication status does not imply peer review or physical validation."
+      ],
+      "provenance": [
+        "docs/theorem-assumption-map.md",
+        "https://doi.org/10.20944/preprints202611.0941.v2"
+      ],
+      "public_evidence_links": ["research.html", "verification.html"]
+    },
+    {
+      "id": "TN-P002",
+      "slug": "lean-reproducibility",
+      "title": "Lean verification and reproducibility",
+      "area": "formal-verification",
+      "relation_to_core": "derived",
+      "status": "verification",
+      "claim_status": "conditional_result",
+      "formal_status": "checked",
+      "independent_review": "not_reviewed",
+      "empirical_status": "not_applicable",
+      "publication_status": "published",
+      "public_summary": "Replay finite Lean statements and retained calculations at an immutable release without extending physical scope.",
+      "confirmed_results": ["Public release v1.1.0 and its immutable Zenodo record are available."],
+      "limitations": [
+        "This MVP did not rerun the complete Lean release.",
+        "A successful build would not establish semantic equivalence or the continuum model."
+      ],
+      "provenance": [
+        "https://github.com/s6ygleee/torus-node-lean4",
+        "https://doi.org/10.5281/zenodo.24229820"
+      ],
+      "public_evidence_links": ["verification.html", "docs/theorem-assumption-map.md"]
+    },
+    {
+      "id": "TN-P003",
+      "slug": "open-research-portal",
+      "title": "Open research portal and safe publication pipeline",
+      "area": "infrastructure",
+      "relation_to_core": "independent_related",
+      "status": "in_progress",
+      "claim_status": "definition",
+      "formal_status": "not_applicable",
+      "independent_review": "not_reviewed",
+      "empirical_status": "not_applicable",
+      "publication_status": "candidate",
+      "public_summary": "Provide evidence-linked projects, challenges, knowledge records and a default-deny private-to-public workflow.",
+      "confirmed_results": ["The static portal, Issues and Discussions are publicly accessible."],
+      "limitations": [
+        "Linear and Obsidian are not connected.",
+        "Production merge and branch settings require approval."
+      ],
+      "provenance": ["docs/implementation-audit.md", "docs/integration-architecture.md"],
+      "public_evidence_links": [
+        "https://github.com/s6ygleee/torus-node",
+        "docs/implementation-audit.md"
+      ]
+    }
+  ]
+}

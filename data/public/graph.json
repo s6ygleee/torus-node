@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-06T00:00:00+09:00",
+  "nodes": [
+    {
+      "id": "DEF-001",
+      "kind": "definition",
+      "title": "Encoded D4 root type",
+      "status": "published_source",
+      "public_summary": "The Lean source encodes a finite D4Root type used by the root-cardinality declaration.",
+      "source": "https://github.com/s6ygleee/torus-node-lean4/blob/9774e56674c666d9c640a81d0d83b62c5173d0c4/lean/PaperVerifier/TorusModel/D4Roots.lean#L17"
+    },
+    {
+      "id": "AX-001",
+      "kind": "assumption",
+      "title": "Semantic correspondence of the D4 encoding",
+      "status": "review_pending",
+      "public_summary": "Interpreting the encoded type as the intended mathematical D4 root system requires a separate statement-to-source review.",
+      "source": "docs/theorem-assumption-map.md"
+    },
+    {
+      "id": "THM-001",
+      "kind": "theorem",
+      "title": "Encoded D4 root cardinality",
+      "status": "source_present",
+      "public_summary": "The source contains root_card: Fintype.card D4Root = 24.",
+      "source": "https://github.com/s6ygleee/torus-node-lean4/blob/9774e56674c666d9c640a81d0d83b62c5173d0c4/lean/PaperVerifier/TorusModel/D4Roots.lean#L27"
+    },
+    {
+      "id": "OPEN-001",
+      "kind": "open_problem",
+      "title": "Unrestricted source-to-continuum identification",
+      "status": "open",
+      "public_summary": "The finite result does not by itself establish that the unrestricted source produces the physical continuum model.",
+      "source": "docs/theorem-assumption-map.md"
+    },
+    {
+      "id": "EV-003",
+      "kind": "evidence",
+      "title": "D4Roots Lean source",
+      "status": "semantic_review_pending",
+      "public_summary": "Public source location for the encoded declaration; this MVP did not independently replay the full release.",
+      "source": "data/public/evidence.json"
+    }
+  ],
+  "edges": [
+    {"from": "THM-001", "to": "DEF-001", "relation": "depends_on"},
+    {"from": "THM-001", "to": "AX-001", "relation": "interpreted_under"},
+    {"from": "THM-001", "to": "EV-003", "relation": "source_evidence"},
+    {"from": "OPEN-001", "to": "THM-001", "relation": "not_implied_by"}
+  ]
+}

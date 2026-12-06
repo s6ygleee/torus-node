@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://s6ygleee.github.io/torus-node/schemas/project.schema.json",
+  "title": "Torus-Node public project",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id", "slug", "title", "area", "relation_to_core", "status",
+    "claim_status", "formal_status", "independent_review",
+    "empirical_status", "publication_status", "public_summary",
+    "confirmed_results", "limitations", "provenance", "public_evidence_links"
+  ],
+  "properties": {
+    "id": {"type": "string", "pattern": "^TN-P[0-9]{3}$"},
+    "slug": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+    "title": {"type": "string", "minLength": 3},
+    "area": {"type": "string"},
+    "relation_to_core": {"enum": ["derived", "extension", "exploratory", "independent_related"]},
+    "status": {"enum": ["triage", "backlog", "ready", "in_progress", "review", "verification", "done", "blocked", "canceled"]},
+    "claim_status": {"enum": ["definition", "assumption", "conjecture", "conditional_result", "proved", "refuted", "withdrawn"]},
+    "formal_status": {"enum": ["not_applicable", "not_started", "in_progress", "checked", "failed"]},
+    "independent_review": {"enum": ["not_reviewed", "in_review", "reproduced", "disputed"]},
+    "empirical_status": {"enum": ["not_applicable", "not_tested", "prediction_only", "consistent_with_data", "contradicted"]},
+    "publication_status": {"enum": ["draft", "candidate", "approved", "published", "withdrawn"]},
+    "public_summary": {"type": "string", "minLength": 20},
+    "confirmed_results": {"type": "array", "items": {"type": "string"}},
+    "limitations": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "provenance": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "public_evidence_links": {"type": "array", "items": {"type": "string"}}
+  }
+}

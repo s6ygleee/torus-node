@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://s6ygleee.github.io/torus-node/schemas/control-center.schema.json",
+  "title": "Torus-Node public research control center",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "source_version",
+    "updated_at",
+    "sync_state",
+    "progress_definition",
+    "workstreams",
+    "verification_feed"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "source_version": {
+      "type": "string"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sync_state": {
+      "enum": [
+        "candidate_snapshot",
+        "approved_snapshot",
+        "stale_snapshot"
+      ]
+    },
+    "progress_definition": {
+      "type": "string"
+    },
+    "workstreams": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "verification_feed": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  }
+}

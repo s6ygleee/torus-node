@@ -67,6 +67,7 @@ def main() -> int:
     expected = {
         "index.html", "research.html", "research-briefs.html", "publications.html", "verification.html",
         "open-problems.html", "community.html", "contribute.html", "about.html", "updates.html", "404.html",
+        "projects.html", "challenges.html", "knowledge.html", "roadmap.html", "lab.html",
     }
     missing_pages = sorted(expected - {path.name for path in html_files})
     if missing_pages:
@@ -126,7 +127,22 @@ def main() -> int:
                 if fragment not in target_doc.ids:
                     errors.append(f"{file.name}: missing fragment {raw!r}")
 
-    required_files = [ROOT / ".nojekyll", ROOT / "robots.txt", ROOT / "sitemap.xml", ROOT / "feed.xml", ROOT / "CITATION.cff", ROOT / "docs/citations.md"]
+    required_files = [
+        ROOT / ".nojekyll",
+        ROOT / "robots.txt",
+        ROOT / "sitemap.xml",
+        ROOT / "feed.xml",
+        ROOT / "CITATION.cff",
+        ROOT / "docs/citations.md",
+        ROOT / "data/public/projects.json",
+        ROOT / "data/public/challenges.json",
+        ROOT / "data/public/roadmap.json",
+        ROOT / "data/public/evidence.json",
+        ROOT / "data/public/graph.json",
+        ROOT / "assets/js/portal.js",
+        ROOT / "assets/js/torus-lab.js",
+        ROOT / "assets/images/torus-node-concept-flow.png",
+    ]
     for required in required_files:
         if not required.exists():
             errors.append(f"Missing deployment file: {required.relative_to(ROOT)}")

@@ -9,11 +9,18 @@ body:
       label: Exact target
       description: Give the theorem, declaration, certificate, section, version, and commit where possible.
     validations: {required: true}
+  - type: input
+    id: stable_id
+    attributes:
+      label: Stable claim or challenge ID
+      description: Give the public claim, project, challenge, or benchmark ID. If none exists, explain that in the scope field.
+      placeholder: "THM-___, TN-C___, TN-___"
+    validations: {required: true}
   - type: dropdown
     id: outcome
     attributes:
       label: Outcome
-      options: [Reproduced, Partially reproduced, Not reproduced, Semantic mismatch, Review in progress]
+      options: [Clean build reproduced, Theorem and axiom audit reproduced, Partially reproduced, Not reproduced, Semantic mismatch, Placeholder or unapproved axiom detected, Review in progress]
     validations: {required: true}
   - type: textarea
     id: method
@@ -28,6 +35,24 @@ body:
       description: Link logs, code, calculations, or a proof. Remove secrets and private paths.
     validations: {required: true}
   - type: textarea
+    id: axioms
+    attributes:
+      label: Placeholder and axiom audit
+      description: Report searches for sorry/admit/unsafe bypasses, theorem-level `#print axioms` output, the allowed-axiom policy, and every unexpected dependency. Attach the exact audit command and log.
+    validations: {required: true}
+  - type: textarea
+    id: semantics
+    attributes:
+      label: Source-to-Lean correspondence
+      description: Compare quantifiers, hypotheses, definitions, conclusion, and scope with the exact source statement. A clean build alone does not establish semantic equivalence.
+    validations: {required: true}
+  - type: textarea
+    id: independent
+    attributes:
+      label: Independent reproduction status
+      description: State who performed this run, whether it is independent of the submitter, and whether a separate compatible kernel checker was attempted. Distinguish checker incompatibility from proof failure.
+    validations: {required: true}
+  - type: textarea
     id: scope
     attributes:
       label: Scope and limitations
@@ -40,5 +65,11 @@ body:
       options:
         - label: I have disclosed assumptions and computational dependencies.
           required: true
+        - label: I have disclosed any material AI assistance in the method and checked for an existing report.
+          required: true
         - label: I have checked that this does not overstate a finite result as a continuum or physical proof.
+          required: true
+        - label: I used the pinned toolchain and dependency manifest, or documented every deviation and did not label the run a clean reproduction.
+          required: true
+        - label: I understand that CI, repeated AI agreement, and the submitter rerunning their own code are not independent expert verification.
           required: true

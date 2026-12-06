@@ -1,0 +1,81 @@
+name: Computational or empirical research result
+description: Submit a numerical calculation, simulation, data comparison, or empirical result with reproducible evidence.
+title: "[Evidence]: "
+labels: [independent-result, needs-reproduction]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A result is not accepted because a script ran or a plot looks plausible. Provide enough public evidence for another person to repeat the analysis. Do not include credentials, personal data, private links, or unpublished third-party material. AI output alone is not verification.
+  - type: input
+    id: target
+    attributes:
+      label: Stable target ID and source version
+      description: Identify the project, challenge, claim, prediction, paper version, and commit addressed.
+      placeholder: "TN-C___, claim ID, preprint version, and commit"
+    validations: {required: true}
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Evidence type
+      options:
+        - Exact or symbolic calculation
+        - Numerical simulation
+        - Reproduction of a published calculation
+        - Comparison with an observational dataset
+        - New empirical or experimental result
+        - Counterexample or negative result
+    validations: {required: true}
+  - type: textarea
+    id: protocol
+    attributes:
+      label: Frozen question and decision rule
+      description: State the hypothesis, assumptions, comparator, success criterion, failure or falsification criterion, and whether this protocol was fixed before inspecting the comparison data.
+    validations: {required: true}
+  - type: textarea
+    id: data
+    attributes:
+      label: Data provenance and rights
+      description: Give public dataset versions, collection or generation procedure, license or reuse terms, raw-data location, checksums, exclusions, and preprocessing. Explain any data that cannot be shared.
+    validations: {required: true}
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction environment and commands
+      description: Provide code commit, dependency lock or container, operating environment, exact commands, random seed, relevant hardware settings, inputs, expected outputs, and artifact checksums.
+    validations: {required: true}
+  - type: textarea
+    id: analysis
+    attributes:
+      label: Units, uncertainty, and robustness
+      description: State units, numerical tolerance, uncertainty model, error propagation, statistical method, multiple-testing treatment, sensitivity checks, and known failure modes.
+    validations: {required: true}
+  - type: textarea
+    id: fitting
+    attributes:
+      label: Inputs, fitting, and held-out comparison
+      description: Separate fixed inputs, free parameters, fitted data, held-out data, prior choices, and post-hoc changes. If no independent comparison remains, state that explicitly.
+    validations: {required: true}
+  - type: textarea
+    id: result
+    attributes:
+      label: Result and scope
+      description: Report the numerical or empirical result, negative results, limitations, and exactly what follows and does not follow for the Torus-Node model.
+    validations: {required: true}
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Public evidence package
+      description: Link the repository, archived release, data, logs, tables, machine-readable outputs, and any DOI. Links must identify immutable versions where possible.
+    validations: {required: true}
+  - type: checkboxes
+    id: declarations
+    attributes:
+      label: Submission declarations
+      options:
+        - label: I disclosed material AI assistance and independently checked every submitted claim and artifact.
+          required: true
+        - label: I reported failed runs, exclusions, post-hoc changes, and conflicts of interest relevant to interpretation.
+          required: true
+        - label: I understand that automated checks do not establish semantic correctness, independent reproduction, or physical validity.
+          required: true
