@@ -1,0 +1,60 @@
+{
+  "colorGroups": [
+    {
+      "query": "tag:#status/open",
+      "color": {
+        "a": 1,
+        "rgb": 14711418
+      }
+    },
+    {
+      "query": "tag:#status/conditional",
+      "color": {
+        "a": 1,
+        "rgb": 14269299
+      }
+    },
+    {
+      "query": "tag:#status/proved",
+      "color": {
+        "a": 1,
+        "rgb": 9295791
+      }
+    },
+    {
+      "query": "tag:#status/consistent",
+      "color": {
+        "a": 1,
+        "rgb": 9295791
+      }
+    },
+    {
+      "query": "tag:#status/untested",
+      "color": {
+        "a": 1,
+        "rgb": 6935760
+      }
+    },
+    {
+      "query": "tag:#status/failed",
+      "color": {
+        "a": 1,
+        "rgb": 16748451
+      }
+    },
+    {
+      "query": "tag:#importance/critical",
+      "color": {
+        "a": 1,
+        "rgb": 16734810
+      }
+    },
+    {
+      "query": "path:09_Experiments",
+      "color": {
+        "a": 1,
+        "rgb": 12169191
+      }
+    }
+  ]
+}

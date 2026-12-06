@@ -23,6 +23,15 @@ PAGES = {
     "contribute.html": ("Contribute · Torus-Node", "How to reproduce results, report errors, submit counterexamples, contribute Lean code, and propose research collaboration.", "contribute.html"),
     "updates.html": ("Research Updates · Torus-Node", "UTC-dated publication, software, verification, and portal updates for the Torus-Node research initiative.", "updates.html"),
     "about.html": ("About · Torus-Node", "About the independent Torus-Node Research Initiative and its initiating researcher, Youngik (Tom) Lee.", "about.html"),
+    "logic-chain.html": ('Logic Chain · Torus-Node', 'The Torus-Node model from axioms to predictions: proved, conditional and open steps, ranked weak points, experimental status of each prediction and every branch point.', "logic-chain.html"),
+    "control-center.html": ('Research Map · Torus-Node', 'Active Torus-Node research tracks, exact proof gaps, operational progress, public owners and verification records.', "control-center.html"),
+    "roadmap.html": ('Roadmap · Torus-Node', 'Public Torus-Node milestones and their evidence; implementation progress is not scientific verification.', "roadmap.html"),
+    "knowledge.html": ('Knowledge Graph · Torus-Node', 'Reviewed Torus-Node definitions, assumptions, theorems, open boundaries and evidence relations.', "knowledge.html"),
+    "lab.html": ('Interactive Lab · Torus-Node', 'Explore Torus-Node branches and predictions interactively: top-mass bounds, axion mass against haloscope ranges, torus geometry and node-to-field stages.', "lab.html"),
+    "workflow.html": ('How It Works · Torus-Node', 'How the Torus-Node website, GitHub, Linear and Obsidian connect: explore the status, submit a Lean proof or calculation, pass the automatic gate, get reviewed.', "workflow.html"),
+    "challenges.html": ('Open Challenges · Torus-Node', 'Bounded Torus-Node research challenges with stable IDs and GitHub submission routes.', "challenges.html"),
+    "projects.html": ('Research Projects · Torus-Node', 'Torus-Node research projects, their scope, status and evidence.', "projects.html"),
+    "connections.html": ('Related Research · Torus-Node', 'How Torus-Node predictions connect to running experiments and recent related papers, refreshed weekly from arXiv.', "connections.html"),
 }
 
 PAGE_KEYWORDS = {
@@ -37,6 +46,15 @@ PAGE_KEYWORDS = {
     "contribute.html": ["research reproducibility", "counterexamples", "Lean 4 contributions"],
     "updates.html": ["Torus-Node research updates", "preprint version 2", "Lean 4 release", "Zenodo v1.1.0", "UTC publication dates"],
     "about.html": ["Torus-Node Research Initiative", "Torus-Node model", "Torus-Node theory", "torus theory", "grand unified theory", "GUT", "theory of everything", "TOE", "Youngik Tom Lee", "independent theoretical physics research"],
+    "logic-chain.html": ['Torus-Node logic chain', 'Torus-Node predictions', 'top quark mass bound', 'axion dark matter', 'falsification', 'emergent spacetime', 'quantum gravity'],
+    "control-center.html": ['Torus-Node research map', 'proof gaps', 'research tracks', 'open science'],
+    "roadmap.html": ['Torus-Node roadmap', 'research milestones'],
+    "knowledge.html": ['Torus-Node knowledge graph', 'theorem assumption map', 'Lean 4'],
+    "lab.html": ['Torus-Node lab', 'interactive physics', 'axion haloscope', 'top quark mass', 'torus geometry'],
+    "workflow.html": ['Torus-Node submissions', 'Lean 4 verification', 'reproducible research', 'open collaboration'],
+    "challenges.html": ['Torus-Node challenges', 'open research problems', 'Lean 4 contributions'],
+    "projects.html": ['Torus-Node projects', 'research projects'],
+    "connections.html": ['related research', 'top quark mass', 'axion haloscope', 'fine-structure constant variation', 'Torus-Node'],
 }
 def graph(filename: str, title: str, description: str, url: str) -> dict:
     person = {
@@ -90,6 +108,15 @@ def graph(filename: str, title: str, description: str, url: str) -> dict:
         "community.html": "Research Community",
         "contribute.html": "Contribute",
         "about.html": "About",
+        "logic-chain.html": 'Logic Chain',
+        "control-center.html": 'Research Map',
+        "roadmap.html": 'Roadmap',
+        "knowledge.html": 'Knowledge',
+        "lab.html": 'Lab',
+        "workflow.html": 'How it works',
+        "challenges.html": 'Open challenges',
+        "projects.html": 'Projects',
+        "connections.html": 'Related research',
     }
     if filename in breadcrumb_names:
         items.append({

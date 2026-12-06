@@ -1,0 +1,445 @@
+{
+ "nodes": [
+  {
+   "id": "LC-01",
+   "type": "file",
+   "file": "08_Predictions/chain/LC-01.md",
+   "x": 40,
+   "y": 56,
+   "width": 380,
+   "height": 120,
+   "color": "1"
+  },
+  {
+   "id": "LC-02",
+   "type": "file",
+   "file": "08_Predictions/chain/LC-02.md",
+   "x": 40,
+   "y": 500,
+   "width": 380,
+   "height": 148,
+   "color": "4"
+  },
+  {
+   "id": "LC-03",
+   "type": "file",
+   "file": "08_Predictions/chain/LC-03.md",
+   "x": 40,
+   "y": 1120,
+   "width": 380,
+   "height": 120,
+   "color": "6"
+  },
+  {
+   "id": "LC-04",
+   "type": "file",
+   "file": "08_Predictions/chain/LC-04.md",
+   "x": 480,
+   "y": 500,
+   "width": 380,
+   "height": 148,
+   "color": "4"
+  },
+  {
+   "id": "LC-05",
+   "type": "file",
+   "file": "08_Predictions/chain/LC-05.md",
+   "x": 940,
+   "y": 240,
+   "width": 400,
+   "height": 120,
+   "color": "3"
+  },
+  {
+   "id": "LC-06",
+   "type": "file",
+   "file": "08_Predictions/chain/LC-06.md",
+   "x": 940,
+   "y": 500,
+   "width": 400,
+   "height": 148,
+   "color": "1"
+  },
+  {
+   "id": "LC-07",
+   "type": "file",
+   "file": "08_Predictions/chain/LC-07.md",
+   "x": 940,
+   "y": 860,
+   "width": 400,
+   "height": 120,
+   "color": "4"
+  },
+  {
+   "id": "LC-08",
+   "type": "file",
+   "file": "08_Predictions/chain/LC-08.md",
+   "x": 1480,
+   "y": 500,
+   "width": 340,
+   "height": 120,
+   "color": "3"
+  },
+  {
+   "id": "LC-09",
+   "type": "file",
+   "file": "08_Predictions/chain/LC-09.md",
+   "x": 1480,
+   "y": 220,
+   "width": 340,
+   "height": 120,
+   "color": "3"
+  },
+  {
+   "id": "LC-10",
+   "type": "file",
+   "file": "08_Predictions/chain/LC-10.md",
+   "x": 1480,
+   "y": 940,
+   "width": 340,
+   "height": 120,
+   "color": "6"
+  },
+  {
+   "id": "PRED-001",
+   "type": "file",
+   "file": "08_Predictions/chain/PRED-001.md",
+   "x": 2200,
+   "y": 820,
+   "width": 520,
+   "height": 90,
+   "color": "4"
+  },
+  {
+   "id": "PRED-002",
+   "type": "file",
+   "file": "08_Predictions/chain/PRED-002.md",
+   "x": 2200,
+   "y": 60,
+   "width": 520,
+   "height": 90,
+   "color": "4"
+  },
+  {
+   "id": "PRED-003",
+   "type": "file",
+   "file": "08_Predictions/chain/PRED-003.md",
+   "x": 2200,
+   "y": 160,
+   "width": 520,
+   "height": 90,
+   "color": "4"
+  },
+  {
+   "id": "PRED-004",
+   "type": "file",
+   "file": "08_Predictions/chain/PRED-004.md",
+   "x": 2200,
+   "y": 920,
+   "width": 520,
+   "height": 90,
+   "color": "5"
+  },
+  {
+   "id": "PRED-005",
+   "type": "file",
+   "file": "08_Predictions/chain/PRED-005.md",
+   "x": 2200,
+   "y": 260,
+   "width": 520,
+   "height": 90,
+   "color": "5"
+  },
+  {
+   "id": "PRED-006",
+   "type": "file",
+   "file": "08_Predictions/chain/PRED-006.md",
+   "x": 2200,
+   "y": 1020,
+   "width": 520,
+   "height": 90,
+   "color": "4"
+  },
+  {
+   "id": "PRED-007",
+   "type": "file",
+   "file": "08_Predictions/chain/PRED-007.md",
+   "x": 2200,
+   "y": 1120,
+   "width": 520,
+   "height": 90,
+   "color": "5"
+  },
+  {
+   "id": "PRED-008",
+   "type": "file",
+   "file": "08_Predictions/chain/PRED-008.md",
+   "x": 2200,
+   "y": 1220,
+   "width": 520,
+   "height": 90,
+   "color": "5"
+  },
+  {
+   "id": "PRED-009",
+   "type": "file",
+   "file": "08_Predictions/chain/PRED-009.md",
+   "x": 2200,
+   "y": 660,
+   "width": 520,
+   "height": 90,
+   "color": "6"
+  },
+  {
+   "id": "PRED-010",
+   "type": "file",
+   "file": "08_Predictions/chain/PRED-010.md",
+   "x": 2200,
+   "y": 460,
+   "width": 520,
+   "height": 90,
+   "color": "1"
+  },
+  {
+   "id": "PRED-011",
+   "type": "file",
+   "file": "08_Predictions/chain/PRED-011.md",
+   "x": 2200,
+   "y": 560,
+   "width": 520,
+   "height": 90,
+   "color": "1"
+  },
+  {
+   "id": "PRED-012",
+   "type": "file",
+   "file": "08_Predictions/chain/PRED-012.md",
+   "x": 2200,
+   "y": 360,
+   "width": 520,
+   "height": 90,
+   "color": "6"
+  },
+  {
+   "id": "BR-1",
+   "type": "file",
+   "file": "08_Predictions/chain/BR-1.md",
+   "x": 170,
+   "y": 330,
+   "width": 120,
+   "height": 60,
+   "color": "1"
+  },
+  {
+   "id": "BR-2",
+   "type": "file",
+   "file": "08_Predictions/chain/BR-2.md",
+   "x": 1340,
+   "y": 890,
+   "width": 120,
+   "height": 60,
+   "color": "6"
+  },
+  {
+   "id": "BR-3",
+   "type": "file",
+   "file": "08_Predictions/chain/BR-3.md",
+   "x": 1590,
+   "y": 370,
+   "width": 120,
+   "height": 60,
+   "color": "3"
+  },
+  {
+   "id": "BR-4",
+   "type": "file",
+   "file": "08_Predictions/chain/BR-4.md",
+   "x": 1860,
+   "y": 94,
+   "width": 120,
+   "height": 60,
+   "color": "3"
+  },
+  {
+   "id": "BR-5",
+   "type": "file",
+   "file": "08_Predictions/chain/BR-5.md",
+   "x": 1860,
+   "y": 434,
+   "width": 120,
+   "height": 60,
+   "color": "3"
+  },
+  {
+   "id": "BR-6",
+   "type": "file",
+   "file": "08_Predictions/chain/BR-6.md",
+   "x": 1860,
+   "y": 630,
+   "width": 120,
+   "height": 60,
+   "color": "3"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e-LC-10-PRED-001",
+   "fromNode": "LC-10",
+   "fromSide": "right",
+   "toNode": "PRED-001",
+   "toSide": "left",
+   "color": "4"
+  },
+  {
+   "id": "e-LC-09-PRED-002",
+   "fromNode": "LC-09",
+   "fromSide": "right",
+   "toNode": "PRED-002",
+   "toSide": "left",
+   "color": "4"
+  },
+  {
+   "id": "e-LC-09-PRED-003",
+   "fromNode": "LC-09",
+   "fromSide": "right",
+   "toNode": "PRED-003",
+   "toSide": "left",
+   "color": "4"
+  },
+  {
+   "id": "e-LC-10-PRED-004",
+   "fromNode": "LC-10",
+   "fromSide": "right",
+   "toNode": "PRED-004",
+   "toSide": "left",
+   "color": "5"
+  },
+  {
+   "id": "e-LC-09-PRED-005",
+   "fromNode": "LC-09",
+   "fromSide": "right",
+   "toNode": "PRED-005",
+   "toSide": "left",
+   "color": "5"
+  },
+  {
+   "id": "e-LC-10-PRED-006",
+   "fromNode": "LC-10",
+   "fromSide": "right",
+   "toNode": "PRED-006",
+   "toSide": "left",
+   "color": "4"
+  },
+  {
+   "id": "e-LC-10-PRED-007",
+   "fromNode": "LC-10",
+   "fromSide": "right",
+   "toNode": "PRED-007",
+   "toSide": "left",
+   "color": "5"
+  },
+  {
+   "id": "e-LC-10-PRED-008",
+   "fromNode": "LC-10",
+   "fromSide": "right",
+   "toNode": "PRED-008",
+   "toSide": "left",
+   "color": "5"
+  },
+  {
+   "id": "e-LC-05-PRED-009",
+   "fromNode": "LC-05",
+   "fromSide": "right",
+   "toNode": "PRED-009",
+   "toSide": "left",
+   "color": "6"
+  },
+  {
+   "id": "e-LC-09-PRED-010",
+   "fromNode": "LC-09",
+   "fromSide": "right",
+   "toNode": "PRED-010",
+   "toSide": "left",
+   "color": "1"
+  },
+  {
+   "id": "e-LC-09-PRED-011",
+   "fromNode": "LC-09",
+   "fromSide": "right",
+   "toNode": "PRED-011",
+   "toSide": "left",
+   "color": "1"
+  },
+  {
+   "id": "e-LC-09-PRED-012",
+   "fromNode": "LC-09",
+   "fromSide": "right",
+   "toNode": "PRED-012",
+   "toSide": "left",
+   "color": "6"
+  },
+  {
+   "id": "e-LC-01-LC-02",
+   "fromNode": "LC-01",
+   "toNode": "LC-02",
+   "label": "identity unproved",
+   "color": "1"
+  },
+  {
+   "id": "e-LC-02-LC-03",
+   "fromNode": "LC-02",
+   "toNode": "LC-03",
+   "label": "drop M",
+   "color": "6"
+  },
+  {
+   "id": "e-LC-02-LC-04",
+   "fromNode": "LC-02",
+   "toNode": "LC-04",
+   "label": "finite proof",
+   "color": "4"
+  },
+  {
+   "id": "e-LC-04-LC-05",
+   "fromNode": "LC-04",
+   "toNode": "LC-05",
+   "label": "OS premises",
+   "color": "3"
+  },
+  {
+   "id": "e-LC-04-LC-06",
+   "fromNode": "LC-04",
+   "toNode": "LC-06",
+   "label": "",
+   "color": "1"
+  },
+  {
+   "id": "e-LC-04-LC-07",
+   "fromNode": "LC-04",
+   "toNode": "LC-07",
+   "label": "intersections",
+   "color": "4"
+  },
+  {
+   "id": "e-LC-07-LC-08",
+   "fromNode": "LC-07",
+   "toNode": "LC-08",
+   "label": "measured inputs",
+   "color": "3"
+  },
+  {
+   "id": "e-LC-07-LC-10",
+   "fromNode": "LC-07",
+   "toNode": "LC-10",
+   "label": "fixed moduli",
+   "color": "6"
+  },
+  {
+   "id": "e-LC-08-LC-09",
+   "fromNode": "LC-08",
+   "toNode": "LC-09",
+   "label": "Planck-mass test",
+   "color": "3"
+  }
+ ]
+}
