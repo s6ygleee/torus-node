@@ -28,6 +28,7 @@
   <link rel="icon" href="assets/images/torus-node-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/styles.css">
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/home-status.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -35,15 +36,7 @@
     <div class="shell nav-wrap">
       <a class="brand" href="index.html"><img src="assets/images/torus-node-mark.svg" alt=""><span>Torus-Node<small>Research Initiative</small></span></a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span></button>
-      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
-        <a href="control-center.html">Research Map</a>
-        <a href="research.html">Theory</a>
-        <a href="publications.html">Publications</a>
-        <a href="research-record.html">Research Record</a>
-        <a href="verification.html">Verification</a>
-        <a href="open-problems.html">Open Problems</a>
-        <a href="community.html">Participate</a>
-      </nav>
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation"><a href="logic-chain.html">Logic Chain</a><a href="research.html">Theory</a><a href="lab.html">Lab</a><a href="workflow.html">Participate</a><a href="publications.html">Records</a><a href="about.html">About</a></nav>
     </div>
   </header>
 
@@ -53,15 +46,12 @@
         <div class="hero-copy">
           <p class="eyebrow">Independent theoretical research by <a href="about.html">Youngik (Tom) Lee</a></p>
           <h1>Torus-Node <span class="accent">Emergent Spacetime, Gravity, and Gauge Structure</span></h1>
-          <p class="lede">A research program investigating whether finite data attached to flat two-torus nodes can support a mathematically controlled route to spacetime, gauge structure, chiral matter, and effective gravity.</p>
+          <p class="lede">Can tiny flat donut-shaped cells (two-tori) carry enough finite data to rebuild 3+1-dimensional spacetime, the Standard Model forces and gravity? The finite part is machine-checked; the bridges to physics are open and tracked in public.</p>
           <div class="actions">
-            <a class="button primary" href="control-center.html">See the research map</a>
-            <a class="button" href="research.html">Understand the theory</a>
+            <a class="button primary" href="logic-chain.html">See the status</a>
+            <a class="button" href="lab.html">Try the lab</a>
             <a class="button" href="https://www.preprints.org/manuscript/202611.0941">Read the preprint</a>
-            <a class="button" href="projects.html">Browse projects</a>
-            <a class="button" href="challenges.html">Join a challenge</a>
           </div>
-          <p><a href="https://github.com/s6ygleee/torus-node-lean4">Lean 4 source repository</a></p>
         </div>
         <div class="torus-stage" aria-hidden="true">
           <img src="assets/images/torus-field.svg" alt="">
@@ -71,13 +61,27 @@
       </div>
     </section>
 
-    <section class="section compact start-here">
+    <section class="section compact glance" aria-labelledby="glance-title">
       <div class="shell">
-        <div class="section-head reveal"><div><span class="kicker">Start here</span><h2>Understand the model, see what is missing, then choose how to help</h2></div><p>You do not need to read the full preprint before finding the current research boundary.</p></div>
-        <div class="grid three">
-          <a class="card card-link reveal" href="research.html"><span class="kicker">Understand</span><h3>What is the Torus-Node model?</h3><p>Read the finite construction first, then distinguish conditional bridges and open physical interpretation.</p></a>
-          <a class="card card-link reveal" href="control-center.html"><span class="kicker">Orient</span><h3>Where are the proof gaps?</h3><p>See every active track, its exact missing result, public owner, blockers, and evidence state.</p></a>
-          <a class="card card-link reveal" href="challenges.html"><span class="kicker">Contribute</span><h3>What can I work on?</h3><p>Choose a bounded challenge and submit a proof, counterexample, reproduction, or experiment through GitHub.</p></a>
+        <h2 id="glance-title" class="glance-title">Where the project stands today</h2>
+        <ol class="glance-chain" data-glance-chain>
+          <li class="st-open"><a href="logic-chain.html#LC-01"><b>1. Microscopic source</b><span>open</span></a></li>
+          <li class="st-proved"><a href="logic-chain.html#LC-04"><b>2. Finite model</b><span>proved in Lean</span></a></li>
+          <li class="st-conditional"><a href="logic-chain.html#LC-05"><b>3. Spacetime and forces</b><span>conditional</span></a></li>
+          <li class="st-conditional"><a href="logic-chain.html#LC-09"><b>4. Vacuum selection</b><span>chosen by data</span></a></li>
+          <li class="st-consistent"><a href="logic-chain.html#predictions"><b>5. Predictions</b><span>none refuted</span></a></li>
+        </ol>
+        <div class="glance-stats" data-glance-stats>
+          <div><strong>0</strong><span>predictions refuted</span></div>
+          <div><strong>4</strong><span>consistent with data</span></div>
+          <div><strong>4</strong><span>awaiting experiments</span></div>
+          <div><strong>3</strong><span>critical open links</span></div>
+        </div>
+        <p class="glance-meta" data-glance-meta>Status from the public logic-chain snapshot.</p>
+        <div class="grid three glance-actions">
+          <a class="card card-link" href="lab.html"><span class="kicker">1 · Understand</span><h3>See the model work</h3><p>Interactive lab: branches, predictions and experiments.</p></a>
+          <a class="card card-link" href="logic-chain.html"><span class="kicker">2 · Check</span><h3>Find the weak points</h3><p>The full chain from axioms to measurable numbers.</p></a>
+          <a class="card card-link" href="workflow.html"><span class="kicker">3 · Contribute</span><h3>Submit a result</h3><p>Lean proofs and calculations are checked automatically.</p></a>
         </div>
       </div>
     </section>

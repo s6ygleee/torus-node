@@ -12,10 +12,13 @@ ROOT = Path(__file__).resolve().parents[1]
 PATH = ROOT / "data/public/logic-chain.json"
 
 TOP = {"schema_version", "source_version", "updated_at", "manuscript", "reading_rule", "nodes", "edges", "predictions", "junctions", "sources"}
-NODE = {"id", "title", "lines", "status", "x", "y", "w", "h", "what", "evidence", "branches"}
+NODE = {"id", "title", "lines", "status", "x", "y", "w", "h", "what", "evidence", "branches", "importance", "track"}
 EDGE = {"from", "to", "status", "label"}
-PRED = {"id", "from", "y", "title", "status", "path", "value", "comparison", "verdict", "experiment"}
-JUNC = {"id", "x", "y", "at", "arms", "selector", "status"}
+PRED = {"id", "from", "y", "title", "status", "path", "value", "comparison", "verdict", "experiment", "experiments"}
+JUNC = {"id", "x", "y", "at", "arms", "selector", "status", "importance"}
+IMPORTANCE = {"critical", "high", "medium", "low"}
+TRACKS = ROOT / "data/public/control-center.json"
+EXPERIMENTS = ROOT / "data/public/experiments.json"
 CHAIN_STATUS = {"proved", "conditional", "open", "internal"}
 PRED_STATUS = {"consistent", "untested", "refuted", "failed", "internal"}
 BLOCKED_KEYS = {"email", "assignee", "assignees", "linear_id", "internal_id", "comments", "private_url", "raw_payload", "token", "secret"}
@@ -66,6 +69,8 @@ def check(data):
     if not https(data["manuscript"].get("url", "")):
         errors.append("manuscript.url: https required")
 
+    tracks = {w["id"] for w in json.loads(TRACKS.read_text(encoding="utf-8"))["workstreams"]}
+    exps = {e["id"] for e in json.loads(EXPERIMENTS.read_text(encoding="utf-8"))["experiments"]}
     ids = set()
     for i, n in enumerate(data["nodes"]):
         if keys(n, NODE, f"nodes[{i}]", errors):
@@ -73,6 +78,10 @@ def check(data):
                 errors.append(f"nodes[{i}].id: LC-NN required")
             if n["status"] not in CHAIN_STATUS:
                 errors.append(f"nodes[{i}].status: {n['status']}")
+            if n["importance"] not in IMPORTANCE:
+                errors.append(f"nodes[{i}].importance: {n['importance']}")
+            if n["track"] and n["track"] not in tracks:
+                errors.append(f"nodes[{i}].track: unknown research track")
             ids.add(n["id"])
     for i, e in enumerate(data["edges"]):
         if keys(e, EDGE, f"edges[{i}]", errors):
@@ -88,17 +97,25 @@ def check(data):
             pids.add(p["id"])
             if p["from"] not in ids:
                 errors.append(f"predictions[{i}].from: unknown node")
+            if any(x not in exps for x in p["experiments"]):
+                errors.append(f"predictions[{i}].experiments: unknown experiment")
             if p["status"] not in PRED_STATUS:
                 errors.append(f"predictions[{i}].status: {p['status']}")
     for i, j in enumerate(data["junctions"]):
         if keys(j, JUNC, f"junctions[{i}]", errors):
             if not re.fullmatch(r"BR-\d", j["id"]):
                 errors.append(f"junctions[{i}].id: BR-N required")
+            if j["importance"] not in IMPORTANCE:
+                errors.append(f"junctions[{i}].importance: {j['importance']}")
             if j["status"] not in CHAIN_STATUS:
                 errors.append(f"junctions[{i}].status: {j['status']}")
     for i, s in enumerate(data["sources"]):
         if not https(s.get("url", "")):
             errors.append(f"sources[{i}].url: https required")
+    page = (ROOT / "logic-chain.html").read_text(encoding="utf-8")
+    for anchor in [n["id"] for n in data["nodes"]] + [p["id"] for p in data["predictions"]] + [j["id"] for j in data["junctions"]]:
+        if f'id="{anchor}"' not in page:
+            errors.append(f"logic-chain.html: missing deep-link anchor {anchor}")
     walk(data, "root", errors)
     return errors
 

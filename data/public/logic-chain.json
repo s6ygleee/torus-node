@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "source_version": "logic-chain-2026-12-06",
-  "updated_at": "2026-12-06T18:40:00+09:00",
+  "updated_at": "2026-12-06T19:10:00+09:00",
   "manuscript": {
     "label": "Preprint v2 (not peer reviewed)",
     "url": "https://www.preprints.org/manuscript/202611.0941/v2",
@@ -9,84 +9,492 @@
   },
   "reading_rule": "Consistent means not refuted by the cited comparison; it is not confirmation. Most outputs use measured couplings, a running prescription and declared rules as inputs, so the manuscript classifies them as input-dependent, not parameter-free.",
   "nodes": [
-    {"id": "LC-01", "title": "Poisson torus source", "lines": ["unrestricted source measure"], "status": "open", "x": 20, "y": 28, "w": 190, "h": 48,
-     "what": "The microscopic source that should generate the node data.",
-     "evidence": "The four source-completion requirements (summable relation domain, reversible measure, ordered-history transport, uniform tail control) and eight continuum conditions are not yet met. The relation skeleton does not determine the transport, state-field map, measure or RG block.",
-     "branches": "BR-1: whether this source produces the canonical finite model is open; other completions pass the same finite checks."},
-    {"id": "LC-02", "title": "Canonical finite model", "lines": ["Axioms I, D, M", "level-3 Hecke + D4 source", "declared completion data C_fin"], "status": "proved", "x": 20, "y": 250, "w": 190, "h": 74,
-     "what": "The model definition of the manuscript. The Hecke domain restores the original source specification; it is not an extra axiom.",
-     "evidence": "C_fin (finite selector, measure, reflection, blocking, metric rule, chiral module) is declared, not derived from the unrestricted torus data.",
-     "branches": "Dropping Axiom M gives the minimal model with a fixed background metric."},
-    {"id": "LC-03", "title": "Minimal model", "lines": ["Axioms I, D only; fixed metric"], "status": "internal", "x": 20, "y": 560, "w": 190, "h": 48,
-     "what": "Branch without Axiom M; gravity is not dynamical.",
-     "evidence": "The algebraic main line uses Axioms I, D and the finite D4 source only.",
-     "branches": "No Einstein-Hilbert term on this branch."},
-    {"id": "LC-04", "title": "Finite theorems (Lean 4)", "lines": ["4D + one time direction", "(SU3 x SU2 x U1)/Z6", "chiral, anomaly free, RP links"], "status": "proved", "x": 240, "y": 250, "w": 190, "h": 74,
-     "what": "Results proved for the canonical finite model without continuum assumptions. The number of generations is vacuum data, not a prediction.",
-     "evidence": "torus-node-lean4 v1.1.0 (doi:10.5281/zenodo.24229820). Semantic equivalence between prose and code is reviewed separately.",
-     "branches": "Block selection is a declared input."},
-    {"id": "LC-05", "title": "OS reconstruction to Lorentz", "lines": ["Einstein-Hilbert term, static limits", "Newton, Coulomb, Fermi, AF"], "status": "conditional", "x": 470, "y": 120, "w": 200, "h": 60,
-     "what": "Under stated premises: Lorentz signature, an Einstein-Hilbert term and the static-limit laws. Confinement follows from a vortex condition.",
-     "evidence": "Requires physical reflection positivity and the model-specific Osterwalder-Schrader premise package.",
-     "branches": "If the premises fail, this segment stays conditional."},
-    {"id": "LC-06", "title": "Open gates", "lines": ["Wilson photon masslessness", "electroweak and Yang-Mills gaps", "source-to-continuum link"], "status": "open", "x": 470, "y": 250, "w": 200, "h": 74,
-     "what": "Items the manuscript states as open.",
-     "evidence": "SU(2) results do not transfer to SU(3) without a theorem; the source-to-Wilson universality bridge is open.",
-     "branches": "The numerical outputs below do not assume these gates are passed."},
-    {"id": "LC-07", "title": "Vacuum catalogue", "lines": ["76 copies, 16 distinct outputs"], "status": "proved", "x": 470, "y": 430, "w": 200, "h": 60,
-     "what": "Exhaustive integer enumeration of winding data: intersections, tadpoles, anomalies, Yukawa couplings.",
-     "evidence": "sin^2 theta_W and alpha_3/alpha_2 were used as catalogue filters and are not counted as predictions.",
-     "branches": "BR-2: fixed reference moduli (V1) or observationally constrained moduli."},
-    {"id": "LC-08", "title": "Constrained moduli", "lines": ["10 matching classes", "three couplings are inputs"], "status": "conditional", "x": 740, "y": 250, "w": 170, "h": 60,
-     "what": "Moduli are constrained by measured couplings, a running prescription, a Higgs-stability boundary and a Yukawa rule.",
-     "evidence": "Exact matching solutions exist in all ten classes; inside a class the solution set is two-dimensional. Finite-precision existence calculation, not interval certified.",
-     "branches": "BR-3: the held-out Planck-mass relation selects one class (row V11)."},
-    {"id": "LC-09", "title": "Selected class V11", "lines": ["E/N = 4/3, N_DW = 3", "M* about 5.8e16 GeV"], "status": "conditional", "x": 740, "y": 110, "w": 170, "h": 60,
-     "what": "The only class in which the gravity-gauge relation (N_b = 5, n_f = 4 fixed in advance) reproduces the observed Planck mass.",
-     "evidence": "Reproduced for about half of the gauge-matched points of that class. The selected point is fixed by data, not derived from the source.",
-     "branches": "BR-4 top-mass option, BR-5 Yukawa rule and BR-6 cosmological history split below this node."},
-    {"id": "LC-10", "title": "Fixed reference V1", "lines": ["M* = 1.59e10 GeV", "1/alpha* = 38.95"], "status": "internal", "x": 740, "y": 470, "w": 170, "h": 60,
-     "what": "Benchmark vacuum at fixed reference moduli; not a uniquely selected physical vacuum.",
-     "evidence": "Only V1 passes the fixed-reference stability test, but every class has stable points once moduli vary, so stability alone does not select V1.",
-     "branches": "Assumes a contracting history that keeps the axion angle uniform."}
+    {
+      "id": "LC-01",
+      "title": "Poisson torus source",
+      "lines": [
+        "unrestricted source measure"
+      ],
+      "status": "open",
+      "x": 20,
+      "y": 28,
+      "w": 190,
+      "h": 48,
+      "what": "The microscopic source that should generate the node data.",
+      "evidence": "The four source-completion requirements (summable relation domain, reversible measure, ordered-history transport, uniform tail control) and eight continuum conditions are not yet met. The relation skeleton does not determine the transport, state-field map, measure or RG block.",
+      "branches": "BR-1: whether this source produces the canonical finite model is open; other completions pass the same finite checks.",
+      "importance": "critical",
+      "track": "P0-01"
+    },
+    {
+      "id": "LC-02",
+      "title": "Canonical finite model",
+      "lines": [
+        "Axioms I, D, M",
+        "level-3 Hecke + D4 source",
+        "declared completion data C_fin"
+      ],
+      "status": "proved",
+      "x": 20,
+      "y": 250,
+      "w": 190,
+      "h": 74,
+      "what": "The model definition of the manuscript. The Hecke domain restores the original source specification; it is not an extra axiom.",
+      "evidence": "C_fin (finite selector, measure, reflection, blocking, metric rule, chiral module) is declared, not derived from the unrestricted torus data.",
+      "branches": "Dropping Axiom M gives the minimal model with a fixed background metric.",
+      "importance": "high",
+      "track": "P0-02"
+    },
+    {
+      "id": "LC-03",
+      "title": "Minimal model",
+      "lines": [
+        "Axioms I, D only; fixed metric"
+      ],
+      "status": "internal",
+      "x": 20,
+      "y": 560,
+      "w": 190,
+      "h": 48,
+      "what": "Branch without Axiom M; gravity is not dynamical.",
+      "evidence": "The algebraic main line uses Axioms I, D and the finite D4 source only.",
+      "branches": "No Einstein-Hilbert term on this branch.",
+      "importance": "low",
+      "track": ""
+    },
+    {
+      "id": "LC-04",
+      "title": "Finite theorems (Lean 4)",
+      "lines": [
+        "4D + one time direction",
+        "(SU3 x SU2 x U1)/Z6",
+        "chiral, anomaly free, RP links"
+      ],
+      "status": "proved",
+      "x": 240,
+      "y": 250,
+      "w": 190,
+      "h": 74,
+      "what": "Results proved for the canonical finite model without continuum assumptions. The number of generations is vacuum data, not a prediction.",
+      "evidence": "torus-node-lean4 v1.1.0 (doi:10.5281/zenodo.24229820). Semantic equivalence between prose and code is reviewed separately.",
+      "branches": "Block selection is a declared input.",
+      "importance": "medium",
+      "track": "P0-03"
+    },
+    {
+      "id": "LC-05",
+      "title": "OS reconstruction to Lorentz",
+      "lines": [
+        "Einstein-Hilbert term, static limits",
+        "Newton, Coulomb, Fermi, AF"
+      ],
+      "status": "conditional",
+      "x": 470,
+      "y": 120,
+      "w": 200,
+      "h": 60,
+      "what": "Under stated premises: Lorentz signature, an Einstein-Hilbert term and the static-limit laws. Confinement follows from a vortex condition.",
+      "evidence": "Requires physical reflection positivity and the model-specific Osterwalder-Schrader premise package.",
+      "branches": "If the premises fail, this segment stays conditional.",
+      "importance": "high",
+      "track": "P1-02"
+    },
+    {
+      "id": "LC-06",
+      "title": "Open gates",
+      "lines": [
+        "Wilson photon masslessness",
+        "electroweak and Yang-Mills gaps",
+        "source-to-continuum link"
+      ],
+      "status": "open",
+      "x": 470,
+      "y": 250,
+      "w": 200,
+      "h": 74,
+      "what": "Items the manuscript states as open.",
+      "evidence": "SU(2) results do not transfer to SU(3) without a theorem; the source-to-Wilson universality bridge is open.",
+      "branches": "The numerical outputs below do not assume these gates are passed.",
+      "importance": "critical",
+      "track": "P1-07"
+    },
+    {
+      "id": "LC-07",
+      "title": "Vacuum catalogue",
+      "lines": [
+        "76 copies, 16 distinct outputs"
+      ],
+      "status": "proved",
+      "x": 470,
+      "y": 430,
+      "w": 200,
+      "h": 60,
+      "what": "Exhaustive integer enumeration of winding data: intersections, tadpoles, anomalies, Yukawa couplings.",
+      "evidence": "sin^2 theta_W and alpha_3/alpha_2 were used as catalogue filters and are not counted as predictions.",
+      "branches": "BR-2: fixed reference moduli (V1) or observationally constrained moduli.",
+      "importance": "medium",
+      "track": "P1-05"
+    },
+    {
+      "id": "LC-08",
+      "title": "Constrained moduli",
+      "lines": [
+        "10 matching classes",
+        "three couplings are inputs"
+      ],
+      "status": "conditional",
+      "x": 740,
+      "y": 250,
+      "w": 170,
+      "h": 60,
+      "what": "Moduli are constrained by measured couplings, a running prescription, a Higgs-stability boundary and a Yukawa rule.",
+      "evidence": "Exact matching solutions exist in all ten classes; inside a class the solution set is two-dimensional. Finite-precision existence calculation, not interval certified.",
+      "branches": "BR-3: the held-out Planck-mass relation selects one class (row V11).",
+      "importance": "high",
+      "track": "P1-06"
+    },
+    {
+      "id": "LC-09",
+      "title": "Selected class V11",
+      "lines": [
+        "E/N = 4/3, N_DW = 3",
+        "M* about 5.8e16 GeV"
+      ],
+      "status": "conditional",
+      "x": 740,
+      "y": 110,
+      "w": 170,
+      "h": 60,
+      "what": "The only class in which the gravity-gauge relation (N_b = 5, n_f = 4 fixed in advance) reproduces the observed Planck mass.",
+      "evidence": "Reproduced for about half of the gauge-matched points of that class. The selected point is fixed by data, not derived from the source.",
+      "branches": "BR-4 top-mass option, BR-5 Yukawa rule and BR-6 cosmological history split below this node.",
+      "importance": "high",
+      "track": "P0-05"
+    },
+    {
+      "id": "LC-10",
+      "title": "Fixed reference V1",
+      "lines": [
+        "M* = 1.59e10 GeV",
+        "1/alpha* = 38.95"
+      ],
+      "status": "internal",
+      "x": 740,
+      "y": 470,
+      "w": 170,
+      "h": 60,
+      "what": "Benchmark vacuum at fixed reference moduli; not a uniquely selected physical vacuum.",
+      "evidence": "Only V1 passes the fixed-reference stability test, but every class has stable points once moduli vary, so stability alone does not select V1.",
+      "branches": "Assumes a contracting history that keeps the axion angle uniform.",
+      "importance": "medium",
+      "track": "P0-05"
+    }
   ],
   "edges": [
-    {"from": "LC-01", "to": "LC-02", "status": "open", "label": "identity unproved"},
-    {"from": "LC-02", "to": "LC-03", "status": "internal", "label": "drop M"},
-    {"from": "LC-02", "to": "LC-04", "status": "proved", "label": "finite proof"},
-    {"from": "LC-04", "to": "LC-05", "status": "conditional", "label": "OS premises"},
-    {"from": "LC-04", "to": "LC-06", "status": "open", "label": ""},
-    {"from": "LC-04", "to": "LC-07", "status": "proved", "label": "intersections"},
-    {"from": "LC-07", "to": "LC-08", "status": "conditional", "label": "measured inputs"},
-    {"from": "LC-07", "to": "LC-10", "status": "internal", "label": "fixed moduli"},
-    {"from": "LC-08", "to": "LC-09", "status": "conditional", "label": "Planck-mass test"}
+    {
+      "from": "LC-01",
+      "to": "LC-02",
+      "status": "open",
+      "label": "identity unproved"
+    },
+    {
+      "from": "LC-02",
+      "to": "LC-03",
+      "status": "internal",
+      "label": "drop M"
+    },
+    {
+      "from": "LC-02",
+      "to": "LC-04",
+      "status": "proved",
+      "label": "finite proof"
+    },
+    {
+      "from": "LC-04",
+      "to": "LC-05",
+      "status": "conditional",
+      "label": "OS premises"
+    },
+    {
+      "from": "LC-04",
+      "to": "LC-06",
+      "status": "open",
+      "label": ""
+    },
+    {
+      "from": "LC-04",
+      "to": "LC-07",
+      "status": "proved",
+      "label": "intersections"
+    },
+    {
+      "from": "LC-07",
+      "to": "LC-08",
+      "status": "conditional",
+      "label": "measured inputs"
+    },
+    {
+      "from": "LC-07",
+      "to": "LC-10",
+      "status": "internal",
+      "label": "fixed moduli"
+    },
+    {
+      "from": "LC-08",
+      "to": "LC-09",
+      "status": "conditional",
+      "label": "Planck-mass test"
+    }
   ],
   "predictions": [
-    {"id": "PRED-001", "from": "LC-10", "y": 410, "title": "m_t <= 172.89 GeV", "status": "consistent", "path": "V1", "value": "<= 172.89 GeV at alpha_s = 0.1180; +-0.32 GeV per +-0.0009", "comparison": "172.57 +- 0.29 GeV cited in the manuscript (margin 1.1 sigma). A 2026 pole-mass fit gives 172.80 +- 0.26 GeV; pole and direct masses differ in definition.", "verdict": "Consistent; margin narrowing", "experiment": "LHC top-mass measurements continue."},
-    {"id": "PRED-002", "from": "LC-09", "y": 30, "title": "m_t <= 173.0-173.9 GeV", "status": "consistent", "path": "V11, option (b)", "value": "<= 173.0-173.9 GeV; tan beta 1.2-1.5", "comparison": "172.57 +- 0.29 GeV", "verdict": "Consistent", "experiment": "Assumes a heavy-state threshold at M* (plausible, not proved)."},
-    {"id": "PRED-003", "from": "LC-09", "y": 80, "title": "m_t <= 174.31 GeV", "status": "consistent", "path": "V11, option (a)", "value": "<= 174.31 GeV", "comparison": "172.57 +- 0.29 GeV", "verdict": "Consistent", "experiment": "Assumes the unproved global lower bound M* >= 5.906e8 GeV."},
-    {"id": "PRED-004", "from": "LC-10", "y": 460, "title": "Axion 358 micro-eV, E/N = 2/3", "status": "untested", "path": "V1", "value": "m_a about 358 micro-eV with f_a = M*", "comparison": "Quoted ADMX and HAYSTAC searches cover other masses; 358 micro-eV lies in the proposed MADMAX range (40-400 micro-eV).", "verdict": "Untested", "experiment": "MADMAX full-scale reach is planned after installation during LHC Long Shutdown 3; no exclusion is claimed."},
-    {"id": "PRED-005", "from": "LC-09", "y": 130, "title": "Axion ~0.1 neV as dark matter", "status": "untested", "path": "V11", "value": "m_a about 0.1 neV; theta_i about 1.6e-3 declared as initial data", "comparison": "The manuscript infers no exclusion or sensitivity at this mass.", "verdict": "Untested", "experiment": "The dark-matter statement is conditional on the declared initial angle."},
-    {"id": "PRED-006", "from": "LC-10", "y": 510, "title": "alpha, G vary with same sign", "status": "consistent", "path": "V1", "value": "ratio 1.04, 1.69 or 2.86; Delta alpha / alpha about k sqrt|Omega_k|", "comparison": "ESPRESSO 1.3 +- 1.4 ppm", "verdict": "Consistent; weak discrimination", "experiment": "Present precision does not discriminate."},
-    {"id": "PRED-007", "from": "LC-10", "y": 560, "title": "alpha sky dipole with a G dipole", "status": "untested", "path": "V1", "value": "D_alpha about 3.1 k sqrt|Omega_k|", "comparison": "The disputed 1e-5 claim would need |Omega_k| about 1e-11 to 2e-10.", "verdict": "Untested", "experiment": "At the stated curvature bound 3e-12, D_alpha is 1.3-5.2e-6."},
-    {"id": "PRED-008", "from": "LC-10", "y": 610, "title": "Second Higgs doublet ~1.6e10 GeV", "status": "untested", "path": "V1", "value": "tan beta about 1.0-1.2", "comparison": "Not directly accessible", "verdict": "Not testable now", "experiment": "Beyond collider reach."},
-    {"id": "PRED-009", "from": "LC-05", "y": 330, "title": "BH entropy ratio 1.05 +- 0.08", "status": "internal", "path": "induced G", "value": "1.05 +- 0.08", "comparison": "Internal consistency check", "verdict": "Consistent", "experiment": "Finite-volume fit, not an exact theorem."},
-    {"id": "PRED-010", "from": "LC-09", "y": 230, "title": "Quark masses and CKM", "status": "failed", "path": "V11", "value": "Not reproduced", "comparison": "Pre-registered criterion: chi^2 = 373, fails", "verdict": "Not reproduced", "experiment": "The quark layer is exhausted within the declared vacuum templates."},
-    {"id": "PRED-011", "from": "LC-09", "y": 280, "title": "Neutrino masses and PMNS", "status": "failed", "path": "V11", "value": "Leading-order mixing is a permutation (0 or 90 degrees)", "comparison": "Observed large mixing angles are not produced at leading order.", "verdict": "No prediction", "experiment": "Outside the present predictive scope."},
-    {"id": "PRED-012", "from": "LC-09", "y": 180, "title": "Charged-lepton mass ratios", "status": "internal", "path": "V11, overlap rule", "value": "kappa_2 about 0.5724, w about 0.2429", "comparison": "Fitted to observed ratios", "verdict": "Input fit", "experiment": "Uniqueness in the separation y is not established."}
+    {
+      "id": "PRED-001",
+      "from": "LC-10",
+      "y": 410,
+      "title": "m_t <= 172.89 GeV",
+      "status": "consistent",
+      "path": "V1",
+      "value": "<= 172.89 GeV at alpha_s = 0.1180; +-0.32 GeV per +-0.0009",
+      "comparison": "172.57 +- 0.29 GeV cited in the manuscript (margin 1.1 sigma). A 2026 pole-mass fit gives 172.80 +- 0.26 GeV; pole and direct masses differ in definition.",
+      "verdict": "Consistent; margin narrowing",
+      "experiment": "LHC top-mass measurements continue.",
+      "experiments": [
+        "EXP-TOP"
+      ]
+    },
+    {
+      "id": "PRED-002",
+      "from": "LC-09",
+      "y": 30,
+      "title": "m_t <= 173.0-173.9 GeV",
+      "status": "consistent",
+      "path": "V11, option (b)",
+      "value": "<= 173.0-173.9 GeV; tan beta 1.2-1.5",
+      "comparison": "172.57 +- 0.29 GeV",
+      "verdict": "Consistent",
+      "experiment": "Assumes a heavy-state threshold at M* (plausible, not proved).",
+      "experiments": [
+        "EXP-TOP"
+      ]
+    },
+    {
+      "id": "PRED-003",
+      "from": "LC-09",
+      "y": 80,
+      "title": "m_t <= 174.31 GeV",
+      "status": "consistent",
+      "path": "V11, option (a)",
+      "value": "<= 174.31 GeV",
+      "comparison": "172.57 +- 0.29 GeV",
+      "verdict": "Consistent",
+      "experiment": "Assumes the unproved global lower bound M* >= 5.906e8 GeV.",
+      "experiments": [
+        "EXP-TOP"
+      ]
+    },
+    {
+      "id": "PRED-004",
+      "from": "LC-10",
+      "y": 460,
+      "title": "Axion 358 micro-eV, E/N = 2/3",
+      "status": "untested",
+      "path": "V1",
+      "value": "m_a about 358 micro-eV with f_a = M*",
+      "comparison": "Quoted ADMX and HAYSTAC searches cover other masses; 358 micro-eV lies in the proposed MADMAX range (40-400 micro-eV).",
+      "verdict": "Untested",
+      "experiment": "MADMAX full-scale reach is planned after installation during LHC Long Shutdown 3; no exclusion is claimed.",
+      "experiments": [
+        "EXP-MADMAX",
+        "EXP-ALPHA"
+      ]
+    },
+    {
+      "id": "PRED-005",
+      "from": "LC-09",
+      "y": 130,
+      "title": "Axion ~0.1 neV as dark matter",
+      "status": "untested",
+      "path": "V11",
+      "value": "m_a about 0.1 neV; theta_i about 1.6e-3 declared as initial data",
+      "comparison": "The manuscript infers no exclusion or sensitivity at this mass.",
+      "verdict": "Untested",
+      "experiment": "The dark-matter statement is conditional on the declared initial angle.",
+      "experiments": []
+    },
+    {
+      "id": "PRED-006",
+      "from": "LC-10",
+      "y": 510,
+      "title": "alpha, G vary with same sign",
+      "status": "consistent",
+      "path": "V1",
+      "value": "ratio 1.04, 1.69 or 2.86; Delta alpha / alpha about k sqrt|Omega_k|",
+      "comparison": "ESPRESSO 1.3 +- 1.4 ppm",
+      "verdict": "Consistent; weak discrimination",
+      "experiment": "Present precision does not discriminate.",
+      "experiments": [
+        "EXP-ESPRESSO"
+      ]
+    },
+    {
+      "id": "PRED-007",
+      "from": "LC-10",
+      "y": 560,
+      "title": "alpha sky dipole with a G dipole",
+      "status": "untested",
+      "path": "V1",
+      "value": "D_alpha about 3.1 k sqrt|Omega_k|",
+      "comparison": "The disputed 1e-5 claim would need |Omega_k| about 1e-11 to 2e-10.",
+      "verdict": "Untested",
+      "experiment": "At the stated curvature bound 3e-12, D_alpha is 1.3-5.2e-6.",
+      "experiments": [
+        "EXP-ESPRESSO"
+      ]
+    },
+    {
+      "id": "PRED-008",
+      "from": "LC-10",
+      "y": 610,
+      "title": "Second Higgs doublet ~1.6e10 GeV",
+      "status": "untested",
+      "path": "V1",
+      "value": "tan beta about 1.0-1.2",
+      "comparison": "Not directly accessible",
+      "verdict": "Not testable now",
+      "experiment": "Beyond collider reach.",
+      "experiments": []
+    },
+    {
+      "id": "PRED-009",
+      "from": "LC-05",
+      "y": 330,
+      "title": "BH entropy ratio 1.05 +- 0.08",
+      "status": "internal",
+      "path": "induced G",
+      "value": "1.05 +- 0.08",
+      "comparison": "Internal consistency check",
+      "verdict": "Consistent",
+      "experiment": "Finite-volume fit, not an exact theorem.",
+      "experiments": []
+    },
+    {
+      "id": "PRED-010",
+      "from": "LC-09",
+      "y": 230,
+      "title": "Quark masses and CKM",
+      "status": "failed",
+      "path": "V11",
+      "value": "Not reproduced",
+      "comparison": "Pre-registered criterion: chi^2 = 373, fails",
+      "verdict": "Not reproduced",
+      "experiment": "The quark layer is exhausted within the declared vacuum templates.",
+      "experiments": []
+    },
+    {
+      "id": "PRED-011",
+      "from": "LC-09",
+      "y": 280,
+      "title": "Neutrino masses and PMNS",
+      "status": "failed",
+      "path": "V11",
+      "value": "Leading-order mixing is a permutation (0 or 90 degrees)",
+      "comparison": "Observed large mixing angles are not produced at leading order.",
+      "verdict": "No prediction",
+      "experiment": "Outside the present predictive scope.",
+      "experiments": []
+    },
+    {
+      "id": "PRED-012",
+      "from": "LC-09",
+      "y": 180,
+      "title": "Charged-lepton mass ratios",
+      "status": "internal",
+      "path": "V11, overlap rule",
+      "value": "kappa_2 about 0.5724, w about 0.2429",
+      "comparison": "Fitted to observed ratios",
+      "verdict": "Input fit",
+      "experiment": "Uniqueness in the separation y is not established.",
+      "experiments": []
+    }
   ],
   "junctions": [
-    {"id": "BR-1", "x": 115, "y": 180, "at": "Source to canonical model", "arms": "Unrestricted Poisson source / declared finite completion", "selector": "None yet; the source-completion theorem is not satisfied", "status": "open"},
-    {"id": "BR-2", "x": 700, "y": 460, "at": "Vacuum catalogue", "arms": "Fixed reference V1 / observationally constrained specialisation", "selector": "Choice of question; the two representatives answer different questions", "status": "internal"},
-    {"id": "BR-3", "x": 825, "y": 200, "at": "Ten matching classes", "arms": "V11 class / the other nine", "selector": "Observed Planck mass (held out); two continuous moduli remain inside the class", "status": "conditional"},
-    {"id": "BR-4", "x": 960, "y": 62, "at": "Top-mass boundary", "arms": "(a) strict D-term boundary / (b) heavy-state threshold", "selector": "Choice between unproved premises", "status": "conditional"},
-    {"id": "BR-5", "x": 960, "y": 232, "at": "Yukawa rule", "arms": "Overlap rule (four full-rank classes) / per-torus closure (removes lepton couplings)", "selector": "Declared rule", "status": "conditional"},
-    {"id": "BR-6", "x": 960, "y": 330, "at": "Cosmological history", "arms": "Wall suppressing / wall forming / no-axion class", "selector": "Initial-data assumption; the wall-forming branch is disfavoured by the theta-quality bound", "status": "conditional"}
+    {
+      "id": "BR-1",
+      "x": 115,
+      "y": 180,
+      "at": "Source to canonical model",
+      "arms": "Unrestricted Poisson source / declared finite completion",
+      "selector": "None yet; the source-completion theorem is not satisfied",
+      "status": "open",
+      "importance": "critical"
+    },
+    {
+      "id": "BR-2",
+      "x": 700,
+      "y": 460,
+      "at": "Vacuum catalogue",
+      "arms": "Fixed reference V1 / observationally constrained specialisation",
+      "selector": "Choice of question; the two representatives answer different questions",
+      "status": "internal",
+      "importance": "medium"
+    },
+    {
+      "id": "BR-3",
+      "x": 825,
+      "y": 200,
+      "at": "Ten matching classes",
+      "arms": "V11 class / the other nine",
+      "selector": "Observed Planck mass (held out); two continuous moduli remain inside the class",
+      "status": "conditional",
+      "importance": "high"
+    },
+    {
+      "id": "BR-4",
+      "x": 960,
+      "y": 62,
+      "at": "Top-mass boundary",
+      "arms": "(a) strict D-term boundary / (b) heavy-state threshold",
+      "selector": "Choice between unproved premises",
+      "status": "conditional",
+      "importance": "medium"
+    },
+    {
+      "id": "BR-5",
+      "x": 960,
+      "y": 232,
+      "at": "Yukawa rule",
+      "arms": "Overlap rule (four full-rank classes) / per-torus closure (removes lepton couplings)",
+      "selector": "Declared rule",
+      "status": "conditional",
+      "importance": "medium"
+    },
+    {
+      "id": "BR-6",
+      "x": 960,
+      "y": 330,
+      "at": "Cosmological history",
+      "arms": "Wall suppressing / wall forming / no-axion class",
+      "selector": "Initial-data assumption; the wall-forming branch is disfavoured by the theta-quality bound",
+      "status": "conditional",
+      "importance": "medium"
+    }
   ],
   "sources": [
-    {"label": "Preprint v2", "url": "https://www.preprints.org/manuscript/202611.0941/v2"},
-    {"label": "Lean release v1.1.0", "url": "https://github.com/s6ygleee/torus-node-lean4/releases/tag/v1.1.0"},
-    {"label": "Top pole-mass fit, arXiv:2603.28865", "url": "https://arxiv.org/abs/2603.28865"},
-    {"label": "First MADMAX searches, arXiv:2509.06398", "url": "https://arxiv.org/abs/2509.06398"}
+    {
+      "label": "Preprint v2",
+      "url": "https://www.preprints.org/manuscript/202611.0941/v2"
+    },
+    {
+      "label": "Lean release v1.1.0",
+      "url": "https://github.com/s6ygleee/torus-node-lean4/releases/tag/v1.1.0"
+    },
+    {
+      "label": "Top pole-mass fit, arXiv:2603.28865",
+      "url": "https://arxiv.org/abs/2603.28865"
+    },
+    {
+      "label": "First MADMAX searches, arXiv:2509.06398",
+      "url": "https://arxiv.org/abs/2509.06398"
+    }
   ]
 }
