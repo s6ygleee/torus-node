@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logic Chain | Torus-Node</title>
+  <meta name="description" content="The central chain of the Torus-Node manuscript from axioms to predictions, with the status of each step, current experimental comparisons, falsification state and every branch point.">
+  <link rel="canonical" href="https://s6ygleee.github.io/torus-node/logic-chain.html">
+  <link rel="icon" href="assets/images/torus-node-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Torus-Node logic chain","url":"https://s6ygleee.github.io/torus-node/logic-chain.html","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://s6ygleee.github.io/torus-node/"},{"@type":"ListItem","position":2,"name":"Logic Chain","item":"https://s6ygleee.github.io/torus-node/logic-chain.html"}]}}</script>
+  <style>
+    .lc{--proved:var(--ink);--conditional:var(--gold);--open:var(--rose);--consistent:var(--green);--untested:var(--cyan);--failed:#ff8fa3;--internal:var(--muted)}
+    .lc-verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:8px}
+    .lc-verdict div{background:var(--panel);padding:14px 16px}.lc-verdict strong{display:block;font-size:30px;line-height:1.1}.lc-verdict span{font-size:13px;color:var(--muted)}
+    .lc-board{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
+    @media(max-width:1500px){.lc-board{grid-template-columns:minmax(0,1fr)}}
+    .lc-map{background:var(--panel);border:1px solid var(--line);padding:8px;overflow-x:auto}
+    .lc-map svg{display:block;width:100%;min-width:760px;height:auto;color:var(--ink)}
+    .lc-n{cursor:pointer}.lc-n rect{fill:rgba(8,21,37,.96);stroke-width:1.6}.lc-n:hover rect,.lc-n:focus rect,.lc-n.sel rect{stroke-width:3}.lc-n:focus{outline:none}
+    .lc-n text{fill:var(--ink);font-size:12.5px}.lc-n .t{font-weight:700;font-size:13px}
+    .lc-lbl{font-size:11px;fill:var(--muted);paint-order:stroke;stroke:#08152a;stroke-width:4px}
+    .lc-jn text{font:600 11px ui-monospace,monospace;fill:#08152a}
+    .lc-legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted);margin:10px 4px 0}
+    .lc-legend i{display:inline-block;width:26px;border-top:3px solid;vertical-align:middle;margin-right:6px}
+    .lc-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+    .lc-panel{background:var(--panel);border:1px solid var(--line);padding:18px 20px;position:sticky;top:12px}
+    .lc-panel h3{margin:6px 0 8px}.lc-panel dt{color:var(--muted);font-size:13px;margin-top:10px}.lc-panel dd{margin:2px 0 0}
+    .lc-tag{display:inline-block;font-size:12.5px;padding:2px 9px;border-radius:99px;color:#08152a;font-weight:700}
+    .lc table{border-collapse:collapse;width:100%;font-size:14.5px}.lc th,.lc td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}.lc th{font-size:13px;color:var(--muted)}
+    .lc .nowrap{white-space:nowrap}
+    @media(max-width:600px){.lc table{font-size:13px}.lc .stack thead{display:none}.lc .stack tr{display:grid;padding-block:10px}.lc .stack td{border:0;padding:3px 0}.lc .stack td::before{content:attr(data-l) ": ";color:var(--muted)}}
+  </style>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/logic-chain.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="shell nav-wrap">
+    <a class="brand" href="index.html"><img src="assets/images/torus-node-mark.svg" alt=""><span>Torus-Node<small>Research Initiative</small></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+      <a href="control-center.html">Research Map</a>
+      <a href="logic-chain.html" aria-current="page">Logic Chain</a>
+      <a href="projects.html">Projects</a>
+      <a href="challenges.html">Open Work</a>
+      <a href="knowledge.html">Knowledge</a>
+      <a href="verification.html">Verification</a>
+      <a href="publications.html">Publications</a>
+    </nav>
+  </div></header>
+
+  <main id="main" class="lc">
+    <header class="page-hero"><div class="shell">
+      <p class="breadcrumbs"><a href="index.html">Home</a> / Logic Chain</p>
+      <h1>From axioms to predictions: nothing refuted so far, and the route is not unique.</h1>
+      <p class="lede">The central chain of the manuscript as a route board. Solid track is proved for the finite model, amber dashes hold under stated premises, red dots are not yet built. Numbered diamonds are branch points. Select a box to read its evidence and experimental status.</p>
+      <p class="catalog-meta" data-lc-status>Loading snapshot</p>
+      <div class="lc-verdict" data-lc-verdict></div>
+    </div></header>
+
+    <section class="section compact"><div class="shell">
+      <div class="lc-board">
+        <div>
+          <div class="lc-map"><svg data-lc-svg viewBox="0 0 1240 680" role="img" aria-label="Route from the axioms through the canonical finite model, finite theorems and vacuum catalogue, splitting into the fixed reference V1 and the selected class V11, each leading to its predictions"></svg></div>
+          <div class="lc-legend">
+            <span><i style="border-color:var(--proved)"></i>Proved finite step</span>
+            <span><i style="border-color:var(--conditional);border-top-style:dashed"></i>Conditional</span>
+            <span><i style="border-color:var(--open);border-top-style:dotted"></i>Open</span>
+            <span><span class="lc-dot" style="background:var(--consistent)"></span>Consistent with data</span>
+            <span><span class="lc-dot" style="background:var(--untested)"></span>Untested</span>
+            <span><span class="lc-dot" style="background:var(--failed)"></span>Not reproduced or no prediction</span>
+            <span><span class="lc-dot" style="background:var(--internal)"></span>Internal check or declared choice</span>
+          </div>
+        </div>
+        <aside class="lc-panel" aria-live="polite" data-lc-panel></aside>
+      </div>
+      <noscript><p class="callout">JavaScript draws the board. The data is available at <a href="data/public/logic-chain.json">data/public/logic-chain.json</a>.</p></noscript>
+    </div></section>
+
+    <section class="section"><div class="shell">
+      <h2>Predictions and experimental status</h2>
+      <table class="stack"><thead><tr><th>ID</th><th>Output</th><th>Route</th><th>Model value</th><th>Comparison</th><th>Verdict</th></tr></thead><tbody data-lc-predictions></tbody></table>
+      <p class="catalog-meta" data-lc-rule></p>
+    </div></section>
+
+    <section class="section"><div class="shell">
+      <h2>Is the route unique? Six branch points</h2>
+      <table class="stack"><thead><tr><th>Branch</th><th>Arms</th><th>What selects</th><th>Status</th></tr></thead><tbody data-lc-junctions></tbody></table>
+      <p class="catalog-meta">The first segment, from the microscopic source to the canonical finite model, is unproved. Vacuum selection comes from observed data (the Planck mass), not from the source, and two continuous moduli remain inside the selected class. The present chain is conditional on stated choices, not a single forced derivation.</p>
+    </div></section>
+
+    <section class="section compact"><div class="shell">
+      <h2>Sources</h2>
+      <ul data-lc-sources></ul>
+    </div></section>
+  </main>
+
+  <footer class="site-footer"><div class="shell"><div class="footer-note">
+    <span>&copy; <span data-year></span> Youngik (Tom) Lee</span>
+    <span><a href="data/public/logic-chain.json">Machine-readable snapshot</a> / <a href="contribute.html">Contribution protocol</a></span>
+  </div></div></footer>
+</body>
+</html>
