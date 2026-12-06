@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-06T19:00:00+09:00",
+  "reading_rule": "Status is taken from the cited public source on the stated check date. Weekly automation refreshes the literature watch; an experiment status changes only through a reviewed pull request.",
+  "experiments": [
+    {
+      "id": "EXP-TOP",
+      "name": "Top-quark mass at the LHC (ATLAS, CMS)",
+      "observable": "Top-quark mass",
+      "location": "CERN, Geneva",
+      "status": "running",
+      "coverage": "Direct and pole-mass determinations; recent combinations near 172.5-172.8 GeV",
+      "predictions": ["PRED-001", "PRED-002", "PRED-003"],
+      "sources": [
+        {"label": "ATLAS and CMS combination", "url": "https://home.cern/atlas-and-cms-unite-weigh-top-quark/"},
+        {"label": "Pole-mass global fit, arXiv:2603.28865", "url": "https://arxiv.org/abs/2603.28865"}
+      ],
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "EXP-MADMAX",
+      "name": "MADMAX dielectric haloscope",
+      "observable": "Axion dark matter, 40-400 micro-eV design range",
+      "location": "Prototype tests at CERN; full setup in the Morpurgo magnet during LHC Long Shutdown 3",
+      "status": "prototype",
+      "coverage": "Design range includes 358 micro-eV; that end requires the full-scale booster",
+      "predictions": ["PRED-004"],
+      "sources": [
+        {"label": "First searches with MADMAX, arXiv:2509.06398", "url": "https://arxiv.org/abs/2509.06398"},
+        {"label": "CERN Courier, post-inflation axion searches", "url": "https://cerncourier.com/a/in-pursuit-of-the-post-inflation-axion/"}
+      ],
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "EXP-ALPHA",
+      "name": "ALPHA plasma haloscope",
+      "observable": "Axion dark matter, Phase I 40-80 micro-eV, later 80-200 micro-eV",
+      "location": "Wright Laboratory, Yale University",
+      "status": "construction",
+      "coverage": "Does not reach the 358 micro-eV benchmark; listed for context",
+      "predictions": ["PRED-004"],
+      "sources": [
+        {"label": "CERN Courier, post-inflation axion searches", "url": "https://cerncourier.com/a/in-pursuit-of-the-post-inflation-axion/"}
+      ],
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "EXP-ESPRESSO",
+      "name": "ESPRESSO quasar spectroscopy",
+      "observable": "Variation of the fine-structure constant",
+      "location": "VLT, ESO Paranal",
+      "status": "published",
+      "coverage": "Delta alpha / alpha = 1.3 +- 1.4 ppm (Murphy 2022, cited in the manuscript)",
+      "predictions": ["PRED-006", "PRED-007"],
+      "sources": [
+        {"label": "Preprint v2 benchmark table", "url": "https://www.preprints.org/manuscript/202611.0941/v2"}
+      ],
+      "checked": "2026-12-06"
+    }
+  ],
+  "watch_queries": [
+    {"id": "W-TOP", "predictions": ["PRED-001", "PRED-002", "PRED-003"], "query": "ti:\"top quark mass\""},
+    {"id": "W-AXION", "predictions": ["PRED-004", "PRED-005"], "query": "abs:haloscope AND abs:axion"},
+    {"id": "W-ALPHA", "predictions": ["PRED-006", "PRED-007"], "query": "abs:\"fine-structure constant\" AND abs:quasar"},
+    {"id": "W-QUARK", "predictions": ["PRED-010", "PRED-011"], "query": "abs:\"intersecting brane\" AND abs:yukawa"}
+  ]
+}

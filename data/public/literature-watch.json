@@ -1,0 +1,224 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-06T09:55:59+00:00",
+  "source": "arXiv API",
+  "queries": [
+    {
+      "id": "W-TOP",
+      "predictions": [
+        "PRED-001",
+        "PRED-002",
+        "PRED-003"
+      ],
+      "query": "ti:\"top quark mass\"",
+      "checked": "2026-12-06T09:55:59+00:00",
+      "ok": true,
+      "entries": [
+        {
+          "arxiv": "2611.40436v1",
+          "title": "Disentangling Colour Reconnection and Top-Quark Mass Using Charged-Particle Flow",
+          "published": "2026-11-30",
+          "url": "https://arxiv.org/abs/2611.40436v1",
+          "new": false
+        },
+        {
+          "arxiv": "2610.31103v1",
+          "title": "Interpreting the top quark mass using simulations of top-flavoured mesons",
+          "published": "2026-10-22",
+          "url": "https://arxiv.org/abs/2610.31103v1",
+          "new": false
+        },
+        {
+          "arxiv": "2610.20551v1",
+          "title": "Top-Quark Mass Scheme Uncertainties in Higgs Boson Pair Production via Gluon Fusion",
+          "published": "2026-10-14",
+          "url": "https://arxiv.org/abs/2610.20551v1",
+          "new": false
+        },
+        {
+          "arxiv": "2609.40229v1",
+          "title": "$\\mathcal{O}(αα_s^2)$ corrections to the Top Quark mass",
+          "published": "2026-09-30",
+          "url": "https://arxiv.org/abs/2609.40229v1",
+          "new": false
+        },
+        {
+          "arxiv": "2607.24935v2",
+          "title": "Top-quark mass interpretation from simulation of top-flavoured mesons",
+          "published": "2026-07-27",
+          "url": "https://arxiv.org/abs/2607.24935v2",
+          "new": false
+        },
+        {
+          "arxiv": "2607.22390v2",
+          "title": "Simultaneous extraction of top quark mass, strong coupling, effective mixing angle, and proton PDFs using inclusive DIS and proton-proton collision data",
+          "published": "2026-07-24",
+          "url": "https://arxiv.org/abs/2607.22390v2",
+          "new": false
+        }
+      ]
+    },
+    {
+      "id": "W-AXION",
+      "predictions": [
+        "PRED-004",
+        "PRED-005"
+      ],
+      "query": "abs:haloscope AND abs:axion",
+      "checked": "2026-12-06T09:55:59+00:00",
+      "ok": true,
+      "entries": [
+        {
+          "arxiv": "2612.02490v1",
+          "title": "A General Signal-Agnostic Test for Narrow Signals on Unknown Backgrounds",
+          "published": "2026-11-29",
+          "url": "https://arxiv.org/abs/2612.02490v1",
+          "new": false
+        },
+        {
+          "arxiv": "2611.28500v1",
+          "title": "Design of a Resonator Array Axion Haloscope and its Projected Sensitivity from 2 to 4 GHz",
+          "published": "2026-11-21",
+          "url": "https://arxiv.org/abs/2611.28500v1",
+          "new": false
+        },
+        {
+          "arxiv": "2611.07806v1",
+          "title": "Search for dark matter axions at 1-2 micro-eV with a RADES-DarkQuantum haloscope at CERN",
+          "published": "2026-11-05",
+          "url": "https://arxiv.org/abs/2611.07806v1",
+          "new": false
+        },
+        {
+          "arxiv": "2611.05444v1",
+          "title": "Photon-Counting Readout via Electro-Optic Microwave-to-Optical Transduction for Axion Haloscopes",
+          "published": "2026-11-03",
+          "url": "https://arxiv.org/abs/2611.05444v1",
+          "new": false
+        },
+        {
+          "arxiv": "2610.40793v1",
+          "title": "Layered Wire-Grid Haloscope for Millielectronvolt Axions and Dark Photons",
+          "published": "2026-10-29",
+          "url": "https://arxiv.org/abs/2610.40793v1",
+          "new": false
+        },
+        {
+          "arxiv": "2610.40629v1",
+          "title": "A Lighter QCD-Axion from Small Instantons",
+          "published": "2026-10-29",
+          "url": "https://arxiv.org/abs/2610.40629v1",
+          "new": false
+        }
+      ]
+    },
+    {
+      "id": "W-ALPHA",
+      "predictions": [
+        "PRED-006",
+        "PRED-007"
+      ],
+      "query": "abs:\"fine-structure constant\" AND abs:quasar",
+      "checked": "2026-12-06T09:55:59+00:00",
+      "ok": true,
+      "entries": [
+        {
+          "arxiv": "2602.10987v1",
+          "title": "Beyond $Λ$CDM: fundamental constants as cosmological observables",
+          "published": "2026-02-11",
+          "url": "https://arxiv.org/abs/2602.10987v1",
+          "new": false
+        },
+        {
+          "arxiv": "2512.14441v1",
+          "title": "A sub-ppm upper limit on the cosmological variations of the fine structure constant alpha",
+          "published": "2025-12-16",
+          "url": "https://arxiv.org/abs/2512.14441v1",
+          "new": false
+        },
+        {
+          "arxiv": "2508.07266v4",
+          "title": "Constraints on the Variation of the QCD Interaction Scale $Λ_{\\text{QCD}}$",
+          "published": "2025-08-10",
+          "url": "https://arxiv.org/abs/2508.07266v4",
+          "new": false
+        },
+        {
+          "arxiv": "2410.00684v1",
+          "title": "Searching for new physics using high precision absorption spectroscopy; continuum placement uncertainties and $Δα/α$ towards the quasar PHL957",
+          "published": "2024-10-01",
+          "url": "https://arxiv.org/abs/2410.00684v1",
+          "new": false
+        },
+        {
+          "arxiv": "2409.01554v3",
+          "title": "Measuring the Time Variation of the Fine-structure Constant with Quasars Detected by LAMOST",
+          "published": "2024-09-03",
+          "url": "https://arxiv.org/abs/2409.01554v3",
+          "new": false
+        },
+        {
+          "arxiv": "2405.08977v2",
+          "title": "Constraints on the variation of the fine-structure constant at 3<z<10 with JWST emission-line galaxies",
+          "published": "2024-05-14",
+          "url": "https://arxiv.org/abs/2405.08977v2",
+          "new": false
+        }
+      ]
+    },
+    {
+      "id": "W-QUARK",
+      "predictions": [
+        "PRED-010",
+        "PRED-011"
+      ],
+      "query": "abs:\"intersecting brane\" AND abs:yukawa",
+      "checked": "2026-12-06T09:55:59+00:00",
+      "ok": true,
+      "entries": [
+        {
+          "arxiv": "2511.05006v1",
+          "title": "Global Type IIA Vacuum: A Unified Model for the Standard Model and Cosmology",
+          "published": "2025-11-07",
+          "url": "https://arxiv.org/abs/2511.05006v1",
+          "new": false
+        },
+        {
+          "arxiv": "1802.05136v2",
+          "title": "Yukawa couplings from magnetized D-brane models on non-factorisable tori",
+          "published": "2018-02-14",
+          "url": "https://arxiv.org/abs/1802.05136v2",
+          "new": false
+        },
+        {
+          "arxiv": "1209.2741v2",
+          "title": "Ultraviolet Completions of Axigluon Models and Their Phenomenological Consequences",
+          "published": "2012-09-12",
+          "url": "https://arxiv.org/abs/1209.2741v2",
+          "new": false
+        },
+        {
+          "arxiv": "0712.0886v1",
+          "title": "Towards Mirror Symmetry with Semi-Realistic Intersecting Brane Configurations",
+          "published": "2007-12-06",
+          "url": "https://arxiv.org/abs/0712.0886v1",
+          "new": false
+        },
+        {
+          "arxiv": "hep-th/0512072v3",
+          "title": "Intersecting Brane Worlds at One Loop",
+          "published": "2005-12-06",
+          "url": "https://arxiv.org/abs/hep-th/0512072v3",
+          "new": false
+        },
+        {
+          "arxiv": "hep-ph/0410302v2",
+          "title": "Hierarchical Quark Masses and Small Mixing Angles from Warped Intersecting Brane Models",
+          "published": "2004-10-22",
+          "url": "https://arxiv.org/abs/hep-ph/0410302v2",
+          "new": false
+        }
+      ]
+    }
+  ]
+}

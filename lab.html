@@ -12,16 +12,54 @@
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/torus-lab.js" defer></script>
   <script src="assets/js/emergence-lab.js" defer></script>
+  <script src="assets/js/branch-lab.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header"><div class="shell nav-wrap">
     <a class="brand" href="index.html"><img src="assets/images/torus-node-mark.svg" alt=""><span>Torus-Node<small>Research Initiative</small></span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span></button>
-    <nav class="site-nav" id="site-nav" aria-label="Primary navigation"><a href="projects.html">Projects</a><a href="challenges.html">Challenges</a><a href="knowledge.html">Knowledge</a><a href="roadmap.html">Roadmap</a><a href="lab.html">Lab</a><a href="research.html">Theory</a></nav>
+    <nav class="site-nav" id="site-nav" aria-label="Primary navigation"><a href="logic-chain.html">Logic Chain</a><a href="research.html">Theory</a><a href="lab.html" aria-current="page">Lab</a><a href="workflow.html">Participate</a><a href="publications.html">Records</a><a href="about.html">About</a></nav>
   </div></header>
   <main id="main">
     <header class="page-hero"><div class="shell"><p class="breadcrumbs"><a href="index.html">Home</a> / Lab</p><p class="eyebrow">Educational visualization</p><h1>Torus Geometry Explorer</h1><p class="lede">Change the two radii and viewing angles of an elementary embedded torus. All computation stays in this browser; no input is sent to a server or AI.</p></div></header>
+    <section class="section compact" id="branch-explorer" data-branch-lab><div class="shell">
+      <div class="section-head"><div><span class="kicker">Paper explorer</span><h2>Choose a branch, see what it predicts, compare with experiments</h2></div><p>Every number comes from the preprint v2 tables and relations. Change the route and the inputs; the verdict updates.</p></div>
+      <style>
+        .bl-grid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:1.2rem}
+        .bl-grid svg{width:100%;height:auto;display:block}.bl-tick{fill:var(--muted);font-size:11px}
+        .bl-list{list-style:none;padding:0;margin:.5rem 0 0;display:grid;gap:.35rem}.bl-list li{border-left:3px solid var(--st);padding-left:.6rem;font-size:.92rem}
+        .bl-out{font-size:.95rem;margin:.5rem 0 1rem}
+        @media(max-width:860px){.bl-grid{grid-template-columns:minmax(0,1fr)}}
+      </style>
+      <div class="bl-grid">
+        <form class="card lab-controls" onsubmit="return false">
+          <h3>Route</h3>
+          <label>Branch<select id="bl-route"><option value="v1">Fixed reference V1</option><option value="v11a">Selected class V11, option (a)</option><option value="v11b" selected>Selected class V11, option (b)</option></select></label>
+          <ul class="bl-list" id="bl-list"></ul>
+          <h3>Top-quark mass</h3>
+          <label>Measurement<select id="bl-meas"><option value="direct">172.57 +- 0.29 GeV (manuscript)</option><option value="pole">172.80 +- 0.26 GeV (2026 pole fit)</option><option value="custom">Enter my own</option></select></label>
+          <div id="bl-custom" hidden><label>m_t (GeV)<input id="bl-mt" type="number" step="0.01" value="173.20"></label><label>sigma (GeV)<input id="bl-sig" type="number" step="0.01" min="0.01" value="0.30"></label></div>
+          <label>alpha_s (V1 only) <output id="bl-as-out">0.1180</output><input id="bl-as" type="range" min="0.1162" max="0.1198" step="0.0001" value="0.1180"></label>
+          <h3>Axion</h3>
+          <label>Decay constant f_a <output id="bl-fa-out"></output><input id="bl-fa" type="range" min="8" max="17" step="0.05" value="10.2"></label>
+          <h3>Curvature</h3>
+          <label>|Omega_k|<select id="bl-ok"><option value="3e-12">3e-12 (stated bound)</option><option value="1e-11">1e-11</option><option value="1e-10">1e-10</option></select></label>
+        </form>
+        <div class="card">
+          <h3>Is the top-mass bound refuted?</h3>
+          <svg id="bl-top" viewBox="0 0 640 116" role="img" aria-label="Model top-mass bound compared with the measured value and its one- and two-sigma bands"></svg>
+          <p class="bl-out" id="bl-top-out" aria-live="polite"></p>
+          <h3>Which experiments can see the axion?</h3>
+          <svg id="bl-ax" viewBox="0 0 640 152" role="img" aria-label="Axion mass on a logarithmic micro-eV axis with haloscope ranges and the V1 and V11 benchmarks"></svg>
+          <p class="bl-out" id="bl-ax-out" aria-live="polite"></p>
+          <h3>Sky dipole of alpha and G</h3>
+          <p class="bl-out" id="bl-dip-out" aria-live="polite"></p>
+          <p class="catalog-meta">Bounds are input-dependent outputs of the stated route, not parameter-free predictions. Open the <a href="logic-chain.html">logic chain</a> for the assumptions behind each route.</p>
+        </div>
+      </div>
+    </div></section>
+
     <section class="section compact"><div class="shell lab-layout">
       <form class="card lab-controls" onsubmit="return false">
         <h2>Inputs</h2>
@@ -77,6 +115,7 @@
 
     <section class="section compact"><div class="shell prose"><h2>Method and reproducibility</h2><p>The same deterministic inputs always produce the same wireframe. The script samples 16 longitudinal and 12 meridional curves and projects a rotated three-dimensional parametrization onto the canvas. There is no random seed because no random process is used.</p><p>Source: <a href="assets/js/torus-lab.js">torus-lab.js</a>. Known limitation: the drawing uses a simple orthographic projection and is for learning only.</p></div></section>
   </main>
-  <footer class="site-footer"><div class="shell"><div class="footer-note"><span>&copy; <span data-year></span> Youngik (Tom) Lee</span><span>Educational example; not physical verification.</span></div></div></footer>
+  <footer class="site-footer"><div class="shell">
+<!-- sitemap:start --><nav class="footer-sitemap" aria-label="Site map"><div><h2>Logic Chain</h2><ul><li><a href="logic-chain.html">Axioms to predictions</a></li><li><a href="control-center.html">Research map and gaps</a></li><li><a href="roadmap.html">Roadmap</a></li></ul></div><div><h2>Theory</h2><ul><li><a href="research.html">The theory</a></li><li><a href="research-briefs.html">Research briefs</a></li><li><a href="open-problems.html">Open problems</a></li><li><a href="knowledge.html">Knowledge graph</a></li></ul></div><div><h2>Lab</h2><ul><li><a href="lab.html">Interactive lab</a></li></ul></div><div><h2>Participate</h2><ul><li><a href="workflow.html">How it works</a></li><li><a href="challenges.html">Open work</a></li><li><a href="projects.html">Projects</a></li><li><a href="contribute.html">Submit a result</a></li><li><a href="community.html">Community</a></li></ul></div><div><h2>Records</h2><ul><li><a href="publications.html">Publications</a></li><li><a href="verification.html">Verification</a></li><li><a href="research-record.html">Research record</a></li><li><a href="connections.html">Related research</a></li><li><a href="updates.html">Updates</a></li></ul></div><div><h2>About</h2><ul><li><a href="about.html">About</a></li></ul></div></nav><!-- sitemap:end --><div class="footer-note"><span>&copy; <span data-year></span> Youngik (Tom) Lee</span><span>Educational example; not physical verification.</span></div></div></footer>
 </body>
 </html>

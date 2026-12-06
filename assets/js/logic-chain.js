@@ -81,18 +81,73 @@
     return by;
   };
 
+  const REPO = 'https://github.com/s6ygleee/torus-node';
+  const link = (text, href) => { const a = el('a', text); a.href = href; return a; };
+  const formUrl = (template, id, title) => REPO + '/issues/new?' + new URLSearchParams({ template, title: title + id + ' ', target: id }).toString();
+  let EXPS = {}, WATCH = [];
+
   const panelFor = (panel, n) => {
     const tag = el('span', NAME[n.status], 'lc-tag');
     tag.style.background = color(n.status);
     const dl = el('dl');
     const rows = n.prediction
-      ? [['ID', n.id], ['Route', n.path], ['Model value', n.value], ['Comparison', n.comparison], ['Verdict', n.verdict], ['Conditions and experiments', n.experiment]]
-      : [['ID', n.id], ['What it is', n.what], ['Evidence and limits', n.evidence], ['Branches', n.branches]];
+      ? [['ID', n.id], ['Route', n.path], ['Model value', n.value], ['Comparison', n.comparison], ['Verdict', n.verdict], ['Conditions', n.experiment]]
+      : [['ID', n.id], ['Importance', n.importance], ['What it is', n.what], ['Evidence and limits', n.evidence], ['Branches', n.branches]];
     for (const [k, v] of rows) dl.append(el('dt', k), el('dd', v));
-    panel.replaceChildren(tag, el('h3', n.title), dl);
+    if (n.track) { const dd = el('dd'); dd.append(link('Research track ' + n.track, 'control-center.html#' + n.track)); dl.append(el('dt', 'Work on it'), dd); }
+    if (n.prediction && n.experiments.length) {
+      const dd = el('dd');
+      for (const id of n.experiments) {
+        const x = EXPS[id]; if (!x) continue;
+        const p = el('p', x.name + ' (' + x.status + ', ' + x.location + '). ' + x.coverage + '. Checked ' + x.checked + '. ');
+        x.sources.forEach(s => p.append(link(s.label, s.url), document.createTextNode(' ')));
+        dd.append(p);
+      }
+      dl.append(el('dt', 'Experiments'), dd);
+    }
+    if (n.prediction) {
+      const recent = WATCH.filter(q => q.predictions.includes(n.id)).flatMap(q => q.entries).slice(0, 3);
+      if (recent.length) {
+        const dd = el('dd');
+        recent.forEach(e => { const p = el('p', (e.new ? 'New: ' : '') + e.published + ' '); p.append(link(e.title, e.url)); dd.append(p); });
+        dl.append(el('dt', 'Latest related papers (weekly arXiv watch)'), dd);
+      }
+    }
+    const act = el('p', undefined, 'lc-actions');
+    act.append(link('Submit a calculation or data comparison', formUrl('computational-or-empirical-result.yml', n.id, '[Evidence]: ')), document.createTextNode(' · '),
+      link('Submit a Lean or proof check', formUrl('mathematical-verification.yml', n.id, '[Verification]: ')), document.createTextNode(' · '),
+      link('Report an error', REPO + '/issues/new?template=counterexample-or-error.yml&title=' + encodeURIComponent('[Possible error]: ' + n.id + ' ')), document.createTextNode(' · '),
+      link('Discussion and records for ' + n.id, REPO + '/issues?q=' + encodeURIComponent(n.id)));
+    panel.replaceChildren(tag, el('h3', n.title), dl, act);
+  };
+
+  const fillWeak = data => {
+    const rank = { critical: 0, high: 1, medium: 2, low: 3 };
+    const items = [...data.nodes.filter(n => n.status === 'open' || n.status === 'conditional').map(n => ({ id: n.id, title: n.title, st: n.status, imp: n.importance, why: n.evidence, track: n.track })),
+      ...data.junctions.filter(j => j.status !== 'internal').map(j => ({ id: j.id, title: j.at, st: j.status, imp: j.importance, why: j.selector, track: '' }))]
+      .sort((a, b) => rank[a.imp] - rank[b.imp] || a.id.localeCompare(b.id));
+    const labels = ['Importance', 'ID', 'Weak point', 'Why it is weak', 'Status'];
+    document.querySelector('[data-lc-weak]').replaceChildren(...items.map(w => {
+      const tr = el('tr');
+      [w.imp, w.id, w.title, w.why].forEach((c, i) => { const td = el('td', c); td.dataset.l = labels[i]; tr.append(td); });
+      const td = el('td', undefined, 'nowrap'); td.dataset.l = labels[4]; td.append(dot(w.st), document.createTextNode(NAME[w.st]));
+      if (w.track) { td.append(document.createTextNode(' · ')); td.append(link(w.track, 'control-center.html#' + w.track)); }
+      tr.append(td); return tr;
+    }));
+  };
+
+  const fillExperiments = exps => {
+    const labels = ['Experiment', 'Where', 'Status', 'Coverage', 'Predictions', 'Source'];
+    document.querySelector('[data-lc-exp]').replaceChildren(...exps.experiments.map(x => {
+      const tr = el('tr');
+      [x.name, x.location, x.status + ' (checked ' + x.checked + ')', x.coverage, x.predictions.join(', ')].forEach((c, i) => { const td = el('td', c); td.dataset.l = labels[i]; tr.append(td); });
+      const td = el('td'); td.dataset.l = labels[5]; x.sources.forEach(s => { td.append(link(s.label, s.url), el('br')); }); tr.append(td);
+      return tr;
+    }));
   };
 
   const fill = data => {
+    fillWeak(data);
     const by = draw(data);
     const panel = document.querySelector('[data-lc-panel]');
     const show = id => {
@@ -104,7 +159,10 @@
       const g = e.target.closest('.lc-n');
       if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); show(g.dataset.id); }
     });
+    const fromHash = () => { const id = decodeURIComponent(location.hash.slice(1)); if (by[id]) { show(id); svg.scrollIntoView({ block: 'center' }); } };
     show('LC-09');
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
 
     const count = st => data.predictions.filter(p => p.status === st).length;
     const verdict = [[count('refuted'), 'refuted predictions'], [count('consistent'), 'consistent, not refuted'], [count('untested'), 'untested'],
@@ -128,8 +186,15 @@
     document.querySelector('[data-lc-status]').textContent = 'Snapshot ' + data.source_version + ', based on ' + data.manuscript.label;
   };
 
-  fetch('data/public/logic-chain.json')
-    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(fill)
+  const get = url => fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  Promise.all([get('data/public/logic-chain.json'), get('data/public/experiments.json'), get('data/public/literature-watch.json').catch(() => ({ queries: [] }))])
+    .then(([data, exps, watch]) => {
+      EXPS = Object.fromEntries(exps.experiments.map(x => [x.id, x]));
+      WATCH = watch.queries || [];
+      fillExperiments(exps);
+      fill(data);
+      const w = document.querySelector('[data-lc-watch]');
+      if (w && watch.updated_at) w.textContent = 'Literature watch last run ' + watch.updated_at.slice(0, 10) + ' (' + WATCH.reduce((s, q) => s + q.entries.filter(e => e.new).length, 0) + ' new papers since the previous run).';
+    })
     .catch(() => { document.querySelector('[data-lc-status]').textContent = 'The snapshot could not be loaded. Open data/public/logic-chain.json directly.'; });
 })();

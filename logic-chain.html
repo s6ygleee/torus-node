@@ -29,6 +29,7 @@
     .lc-tag{display:inline-block;font-size:12.5px;padding:2px 9px;border-radius:99px;color:#08152a;font-weight:700}
     .lc table{border-collapse:collapse;width:100%;font-size:14.5px}.lc th,.lc td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}.lc th{font-size:13px;color:var(--muted)}
     .lc .nowrap{white-space:nowrap}
+    .lc-actions{margin-top:14px;font-size:14px;line-height:1.7}.lc-panel dd p{margin:0 0 6px}
     @media(max-width:600px){.lc table{font-size:13px}.lc .stack thead{display:none}.lc .stack tr{display:grid;padding-block:10px}.lc .stack td{border:0;padding:3px 0}.lc .stack td::before{content:attr(data-l) ": ";color:var(--muted)}}
   </style>
   <script src="assets/js/main.js" defer></script>
@@ -39,15 +40,7 @@
   <header class="site-header"><div class="shell nav-wrap">
     <a class="brand" href="index.html"><img src="assets/images/torus-node-mark.svg" alt=""><span>Torus-Node<small>Research Initiative</small></span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span></button>
-    <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
-      <a href="control-center.html">Research Map</a>
-      <a href="logic-chain.html" aria-current="page">Logic Chain</a>
-      <a href="projects.html">Projects</a>
-      <a href="challenges.html">Open Work</a>
-      <a href="knowledge.html">Knowledge</a>
-      <a href="verification.html">Verification</a>
-      <a href="publications.html">Publications</a>
-    </nav>
+    <nav class="site-nav" id="site-nav" aria-label="Primary navigation"><a href="logic-chain.html" aria-current="page">Logic Chain</a><a href="research.html">Theory</a><a href="lab.html">Lab</a><a href="workflow.html">Participate</a><a href="publications.html">Records</a><a href="about.html">About</a></nav>
   </div></header>
 
   <main id="main" class="lc">
@@ -62,6 +55,7 @@
     <section class="section compact"><div class="shell">
       <div class="lc-board">
         <div>
+          <div class="lc-anchors" hidden><span id="LC-01"></span><span id="LC-02"></span><span id="LC-03"></span><span id="LC-04"></span><span id="LC-05"></span><span id="LC-06"></span><span id="LC-07"></span><span id="LC-08"></span><span id="LC-09"></span><span id="LC-10"></span><span id="PRED-001"></span><span id="PRED-002"></span><span id="PRED-003"></span><span id="PRED-004"></span><span id="PRED-005"></span><span id="PRED-006"></span><span id="PRED-007"></span><span id="PRED-008"></span><span id="PRED-009"></span><span id="PRED-010"></span><span id="PRED-011"></span><span id="PRED-012"></span><span id="BR-1"></span><span id="BR-2"></span><span id="BR-3"></span><span id="BR-4"></span><span id="BR-5"></span><span id="BR-6"></span></div>
           <div class="lc-map"><svg data-lc-svg viewBox="0 0 1240 680" role="img" aria-label="Route from the axioms through the canonical finite model, finite theorems and vacuum catalogue, splitting into the fixed reference V1 and the selected class V11, each leading to its predictions"></svg></div>
           <div class="lc-legend">
             <span><i style="border-color:var(--proved)"></i>Proved finite step</span>
@@ -79,6 +73,18 @@
     </div></section>
 
     <section class="section"><div class="shell">
+      <h2>Weak points, ranked by importance</h2>
+      <p class="catalog-meta">Open and conditional steps of the chain and the branch points that are not fixed by the model. Critical items block the whole chain; each links to the research track where work happens.</p>
+      <table class="stack"><thead><tr><th>Importance</th><th>ID</th><th>Weak point</th><th>Why it is weak</th><th>Status</th></tr></thead><tbody data-lc-weak></tbody></table>
+    </div></section>
+
+    <section class="section"><div class="shell">
+      <h2>Where the predictions are being tested</h2>
+      <table class="stack"><thead><tr><th>Experiment</th><th>Where</th><th>Status</th><th>Coverage</th><th>Predictions</th><th>Source</th></tr></thead><tbody data-lc-exp></tbody></table>
+      <p class="catalog-meta" data-lc-watch></p>
+    </div></section>
+
+    <section class="section" id="predictions"><div class="shell">
       <h2>Predictions and experimental status</h2>
       <table class="stack"><thead><tr><th>ID</th><th>Output</th><th>Route</th><th>Model value</th><th>Comparison</th><th>Verdict</th></tr></thead><tbody data-lc-predictions></tbody></table>
       <p class="catalog-meta" data-lc-rule></p>
@@ -96,7 +102,8 @@
     </div></section>
   </main>
 
-  <footer class="site-footer"><div class="shell"><div class="footer-note">
+  <footer class="site-footer"><div class="shell">
+<!-- sitemap:start --><nav class="footer-sitemap" aria-label="Site map"><div><h2>Logic Chain</h2><ul><li><a href="logic-chain.html">Axioms to predictions</a></li><li><a href="control-center.html">Research map and gaps</a></li><li><a href="roadmap.html">Roadmap</a></li></ul></div><div><h2>Theory</h2><ul><li><a href="research.html">The theory</a></li><li><a href="research-briefs.html">Research briefs</a></li><li><a href="open-problems.html">Open problems</a></li><li><a href="knowledge.html">Knowledge graph</a></li></ul></div><div><h2>Lab</h2><ul><li><a href="lab.html">Interactive lab</a></li></ul></div><div><h2>Participate</h2><ul><li><a href="workflow.html">How it works</a></li><li><a href="challenges.html">Open work</a></li><li><a href="projects.html">Projects</a></li><li><a href="contribute.html">Submit a result</a></li><li><a href="community.html">Community</a></li></ul></div><div><h2>Records</h2><ul><li><a href="publications.html">Publications</a></li><li><a href="verification.html">Verification</a></li><li><a href="research-record.html">Research record</a></li><li><a href="connections.html">Related research</a></li><li><a href="updates.html">Updates</a></li></ul></div><div><h2>About</h2><ul><li><a href="about.html">About</a></li></ul></div></nav><!-- sitemap:end --><div class="footer-note">
     <span>&copy; <span data-year></span> Youngik (Tom) Lee</span>
     <span><a href="data/public/logic-chain.json">Machine-readable snapshot</a> / <a href="contribute.html">Contribution protocol</a></span>
   </div></div></footer>

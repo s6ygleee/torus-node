@@ -1,0 +1,89 @@
+name: Submission gate
+
+on:
+  pull_request:
+    paths:
+      - "submissions/**"
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Find changed submissions
+        id: find
+        shell: bash
+        run: |
+          git diff --name-only "origin/${{ github.base_ref }}...HEAD" -- submissions \
+            | grep -E '^submissions/SUB-[0-9]{4}-[0-9]{3}/' | cut -d/ -f2 | sort -u > changed.txt || true
+          echo "Changed submissions:"; cat changed.txt
+          echo "count=$(wc -l < changed.txt)" >> "$GITHUB_OUTPUT"
+      - name: Validate manifests
+        if: steps.find.outputs.count != '0'
+        shell: bash
+        run: |
+          status=0
+          while read -r id; do
+            python scripts/check_submission.py manifest "submissions/$id/manifest.json" || status=1
+          done < changed.txt
+          exit $status
+      - name: Rerun computations
+        if: steps.find.outputs.count != '0'
+        shell: bash
+        run: |
+          status=0
+          while read -r id; do
+            kind=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['kind'])" "submissions/$id/manifest.json")
+            if [ "$kind" != "lean" ]; then
+              python scripts/check_submission.py compute "submissions/$id/manifest.json" || status=1
+            fi
+          done < changed.txt
+          exit $status
+      - name: Build and audit Lean submissions
+        if: steps.find.outputs.count != '0'
+        shell: bash
+        run: |
+          status=0
+          while read -r id; do
+            m="submissions/$id/manifest.json"
+            kind=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['kind'])" "$m")
+            [ "$kind" = "lean" ] || continue
+            repo=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['lean']['repository'])" "$m")
+            commit=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['lean']['commit'])" "$m")
+            targets=$(python -c "import json,sys;print(' '.join(json.load(open(sys.argv[1]))['lean']['build_targets']))" "$m")
+            rm -rf lean-src && git clone --quiet "$repo" lean-src && git -C lean-src checkout --quiet "$commit"
+            if [ ! -x "$HOME/.elan/bin/lake" ]; then
+              curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+            fi
+            export PATH="$HOME/.elan/bin:$PATH"
+            (cd lean-src && lake exe cache get >/dev/null 2>&1 || true; lake build $targets) || { echo "lake build failed for $id"; status=1; continue; }
+            python - "$m" > lean-src/SubmissionAxioms.lean <<'PY'
+          import json, sys
+          m = json.load(open(sys.argv[1]))
+          mods = [t for t in m["lean"]["build_targets"]]
+          print("\n".join(f"import {t}" for t in mods))
+          print("\n".join(f"#print axioms {d}" for d in m["lean"]["declarations"]))
+          PY
+            (cd lean-src && lake env lean SubmissionAxioms.lean) > axioms.log 2>&1 || true
+            cat axioms.log
+            python scripts/check_submission.py lean-scan "$m" lean-src axioms.log || status=1
+          done < changed.txt
+          exit $status
+      - name: Summarize
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "## Submission gate"
+            echo "Automated checks only. A passing gate means the package builds or reproduces under its own declared rule."
+            echo "Semantic review, independent reproduction and the maintainer decision are still required before acceptance."
+          } >> "$GITHUB_STEP_SUMMARY"
