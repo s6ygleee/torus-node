@@ -1,6 +1,6 @@
 # Torus-Node integration implementation audit
 
-Audit date: 2026-12-06 (Asia/Seoul). Working branch: `codex/torus-node-mvp`.
+Audit date: 2026-12-06 (Asia/Seoul). Working branch: `review/public-mvp`.
 
 Status vocabulary: `implemented`, `tested`, `requires_auth`, `requires_approval`, `blocked`, `planned`.
 
@@ -13,8 +13,8 @@ This document records observed state. Proposed names, mock records, and unverifi
 - The local portal was at `eacaa50` on `main` tracking `origin/main`. Existing changes in `about.html`, `community.html`, `contribute.html`, and `sitemap.xml` predated this work and are preserved.
 - Both repositories are public. Use the portal Discussions for public questions.
 - Neither repository's `main` branch was protected when queried. Settings changes require approval.
-- Linear and GitHub ChatGPT plugins are available but not installed. No Linear workspace, team, project, API client, or MCP grant could be verified.
-- The private Vault location requires owner confirmation.
+- The official Linear connection is active for the `Torus-Node Research` workspace and the `TOR` team. The connected operator is an active workspace administrator and Codex has the reported `all` access scope. Three finite projects (`P-TOR-1` through `P-TOR-3`), eleven research-area labels, and four evidence-based operational issues (`TOR-5` through `TOR-8`) were created after a duplicate check. No API token was requested or stored.
+- The approved local `Torus-Node-Vault` exists as a private Markdown Vault with the proposed directory structure, templates, claim registry, benchmark candidates, research logs, release candidates, and validation scripts. It has no remote repository and no `.obsidian` configuration directory; Obsidian can open the folder directly.
 - Recheck repository access in the private operator environment before release.
 - Git initially reported dubious ownership because the filesystem owner differs from the current user. Audit commands used one-command `safe.directory` overrides; global Git configuration was not changed.
 
@@ -57,8 +57,8 @@ Observed staging values: package `paper-verifier-torus` 1.2.0; Lean `v4.36.0`; M
 | Portal GitHub | public, Issues/Projects/Discussions enabled | branch rules, merge/deploy and external messages require approval |
 | Lean GitHub | public, Issues/Projects enabled | branch rules and release require approval |
 | Organization | no Torus-Node organization observed | create/transfer/rename requires approval |
-| Linear | relevant plugin available but uninstalled | connect officially and query IDs before creation |
-| Obsidian | no registered Vault confirmed | choose private repository/location before initialization |
+| Linear | official connection, workspace/team lookup, 3 projects, 11 research labels and 4 operational issues confirmed | custom workflow states, weekly cycle and GitHub App/PR linkage still need verification |
+| Obsidian | approved local private Markdown Vault and validation assets confirmed | optional private backup/remote requires a separate approval and access decision |
 
 ## Risks and controls
 
@@ -82,7 +82,10 @@ Observed staging values: package `paper-verifier-torus` 1.2.0; Lean `v4.36.0`; M
 | project/challenge/knowledge/roadmap portal | implemented |
 | structured contribution templates | implemented |
 | deterministic educational Torus Lab | implemented |
-| Linear connection, Vault selection, branch protection, merge/deploy | requires_approval |
+| Linear connection and initial operations board | implemented |
+| local Vault selection, structure and private research records | implemented |
+| custom Linear workflow, weekly cycle and GitHub PR linkage | planned |
+| branch protection, merge and production deployment | requires_approval |
 
 ## Rollback
 

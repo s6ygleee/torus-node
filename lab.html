@@ -11,6 +11,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Torus Geometry Explorer","url":"https://s6ygleee.github.io/torus-node/lab.html","educationalUse":"interactive visualization","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://s6ygleee.github.io/torus-node/"},{"@type":"ListItem","position":2,"name":"Lab","item":"https://s6ygleee.github.io/torus-node/lab.html"}]}}</script>
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/torus-lab.js" defer></script>
+  <script src="assets/js/emergence-lab.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -32,6 +33,48 @@
       </form>
       <div class="card lab-stage"><canvas id="torus-canvas" aria-label="Wireframe torus generated from the selected radii and view angles"></canvas><p id="torus-values" aria-live="polite"></p></div>
     </div></section>
+    <section class="section" id="emergence-explorer"><div class="shell">
+      <div class="section-head"><div><span class="kicker">Model boundary explorer</span><h2>From torus nodes to candidate effective fields</h2></div><p>Move through four distinct stages. Each stage states which structure is supplied as input and which physical bridge remains unproved.</p></div>
+      <div class="lab-layout emergence-layout">
+        <form class="card lab-controls" onsubmit="return false">
+          <h3>Simulation controls</h3>
+          <label>Stage
+            <select id="emergence-stage">
+              <option value="micro">1. Torus nodes</option>
+              <option value="network">2. Explicit connection rule</option>
+              <option value="d4">3. D4 root system</option>
+              <option value="coarse">4. Coarse graph and fields</option>
+            </select>
+          </label>
+          <label>Node count <output for="emergence-count">36</output><input id="emergence-count" type="range" min="12" max="80" step="4" value="36"></label>
+          <label>Nearest neighbors <output for="emergence-neighbors">3</output><input id="emergence-neighbors" type="range" min="1" max="8" step="1" value="3"></label>
+          <label>Deterministic seed <input id="emergence-seed" type="number" min="1" max="999999" value="1206"></label>
+          <label>Coarse scale <input id="emergence-coarse" type="range" min="1" max="5" step="1" value="2"></label>
+          <label>Displayed field
+            <select id="emergence-field">
+              <option value="potential">Discrete Poisson potential</option>
+              <option value="phase">Angular phase</option>
+              <option value="none">No field color</option>
+            </select>
+          </label>
+          <p class="callout"><strong>Scientific boundary.</strong> The nearest-neighbor rule, coarse scale, and graph field are explicit toy inputs. The display does not prove continuum spacetime, Lorentz signature, Einstein gravity, gauge dynamics, or particle content.</p>
+        </form>
+        <div class="card lab-stage emergence-stage">
+          <canvas id="emergence-canvas" aria-label="Interactive educational diagram of torus nodes, graph connections, D4 roots, and a discrete field"></canvas>
+          <p id="emergence-summary" class="lede"></p>
+          <p id="emergence-metrics" class="catalog-meta" aria-live="polite"></p>
+          <p id="emergence-assumptions" class="callout"></p>
+        </div>
+      </div>
+      <div class="grid four emergence-steps">
+        <article class="card"><span class="kicker">Stage 1</span><h3>Microscopic data</h3><p>Nodes receive two periodic angles. A count or point sample alone supplies no adjacency.</p></article>
+        <article class="card"><span class="kicker">Stage 2</span><h3>Move rule</h3><p>An explicit torus-distance rule creates a graph. Different admissible rules can produce different graphs.</p></article>
+        <article class="card"><span class="kicker">Stage 3</span><h3>D4 structure</h3><p>The 24 roots of the rank-four D4 root system are projected for inspection. Rank is not physical dimension.</p></article>
+        <article class="card"><span class="kicker">Stage 4</span><h3>Effective fields</h3><p>A graph-Laplacian Poisson solution and angular phase illustrate field data. The continuum and dynamical bridges remain open.</p></article>
+      </div>
+      <p class="resource-links">Source: <a href="assets/js/emergence-lab.js">emergence-lab.js</a> / Research gaps: <a href="control-center.html">public Research Map</a> / Submission: <a href="challenges.html">open challenges</a></p>
+    </div></section>
+
     <section class="section compact"><div class="shell prose"><h2>Method and reproducibility</h2><p>The same deterministic inputs always produce the same wireframe. The script samples 16 longitudinal and 12 meridional curves and projects a rotated three-dimensional parametrization onto the canvas. There is no random seed because no random process is used.</p><p>Source: <a href="assets/js/torus-lab.js">torus-lab.js</a>. Known limitation: the drawing uses a simple orthographic projection and is for learning only.</p></div></section>
   </main>
   <footer class="site-footer"><div class="shell"><div class="footer-note"><span>&copy; <span data-year></span> Youngik (Tom) Lee</span><span>Educational example; not physical verification.</span></div></div></footer>

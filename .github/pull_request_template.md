@@ -25,6 +25,25 @@ Describe the bounded change and public IDs.
 - [ ] Existing routes, DOI links and canonical URLs preserved
 - [ ] No secret, private link, internal ID, personal data or unapproved attachment
 
+### Lean evidence, when applicable
+
+- Exact source statement / stable ID / Lean declaration:
+- Pinned `lean-toolchain` and manifest commit:
+- Clean build command and log:
+- `sorry` / `admit` / unapproved-axiom result:
+- Theorem-level `#print axioms` result:
+- Source-to-Lean semantic comparison:
+- Independent replay or checker status:
+
+### Computational or empirical evidence, when applicable
+
+- Frozen protocol and falsification rule:
+- Raw-data provenance, rights and checksums:
+- Code commit, dependency lock, commands and seed:
+- Units, uncertainty, error propagation and robustness checks:
+- Fitting data / held-out data separation:
+- Independent reproduction status:
+
 ## Deployment and rollback
 
 State public behavior, required approver, and exact rollback.

@@ -8,7 +8,7 @@
 - GitHub Issues/Discussions: public reports and scientific discussion.
 - DOI repositories: immutable publication and release records.
 
-The portal renders only reviewed GitHub content. Visitors do not need Linear or Vault access.
+The portal is the public research control center. It renders only reviewed GitHub snapshots derived from Linear and the private Vault. Visitors do not need Linear or Vault access, but they can inspect the approved project structure, proof gaps, opt-in public owners, operational progress, verification state, and evidence links.
 
 ## Trust boundary
 
@@ -22,4 +22,6 @@ Private export and public build are separate. Public CI consumes only committed 
 
 Each public entity has a permanent ID, source version, update time, provenance, independent status axes, summary, and evidence links. Internal IDs and URLs are excluded. New titles, summaries, entities and attachments require approval. Only a previously approved state-field mapping may refresh automatically.
 
-The MVP is manual and PR-based. Webhooks, bidirectional synchronization, Quartz, Obsidian Publish, and live Linear reads are optional, not dependencies.
+The first MVP is manual and PR-based. A later scheduled private exporter may refresh previously approved state fields without publishing Linear descriptions, comments, internal assignees, attachments, or private URLs. New entities, titles, summaries, public owners, and evidence always require review. Webhooks, bidirectional synchronization, Quartz, Obsidian Publish, and browser-side Linear reads are not dependencies.
+
+See `public-research-control-center.md` for the combined public view and verification flow.

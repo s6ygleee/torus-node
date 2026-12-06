@@ -1,0 +1,634 @@
+{
+  "schema_version": "1.0.0",
+  "source_version": "control-center-candidate-2026-12-06",
+  "updated_at": "2026-12-06T17:47:00+09:00",
+  "sync_state": "candidate_snapshot",
+  "progress_definition": "Operational checklist completion only; it is not a probability that a scientific claim is true.",
+  "workstreams": [
+    {
+      "id": "P0-01",
+      "title": "POISSON-D4",
+      "priority": "P0",
+      "area": "foundations",
+      "status": "active",
+      "public_owner": "Founder & Research Lead",
+      "public_summary": "Specify the microscopic point data and adjacency rule; determine when a D4 move system follows and when it does not.",
+      "proof_gap": "Poisson counts do not determine adjacency. An explicit, non-circular selection rule or a no-go result is required.",
+      "blocked_by": [],
+      "updated_at": "2026-12-06T17:47:00+09:00",
+      "checklist": [
+        {
+          "label": "Precise public problem statement",
+          "status": "done"
+        },
+        {
+          "label": "Evidence package or scoped result",
+          "status": "in_progress"
+        },
+        {
+          "label": "Automated verification record",
+          "status": "not_started"
+        },
+        {
+          "label": "Independent semantic or domain review",
+          "status": "not_started"
+        }
+      ],
+      "verification": {
+        "formal": "not_started",
+        "semantic": "not_reviewed",
+        "independent": "not_reproduced",
+        "empirical": "not_tested"
+      },
+      "public_links": [
+        {
+          "label": "Research roadmap",
+          "url": "docs/research-roadmap.md"
+        },
+        {
+          "label": "Verification policy",
+          "url": "verification.html"
+        }
+      ],
+      "submission_url": "https://github.com/s6ygleee/torus-node/issues/new?template=independent-research-result.yml"
+    },
+    {
+      "id": "P0-02",
+      "title": "D4-SELECTION",
+      "priority": "P0",
+      "area": "geometry",
+      "status": "active",
+      "public_owner": "Founder & Research Lead",
+      "public_summary": "Compare D4 with a fixed admissible family under a prespecified invariant.",
+      "proof_gap": "D4 rank, physical dimension, normalization, ties, and sensitivity must be separated.",
+      "blocked_by": [],
+      "updated_at": "2026-12-06T17:47:00+09:00",
+      "checklist": [
+        {
+          "label": "Precise public problem statement",
+          "status": "done"
+        },
+        {
+          "label": "Evidence package or scoped result",
+          "status": "in_progress"
+        },
+        {
+          "label": "Automated verification record",
+          "status": "not_started"
+        },
+        {
+          "label": "Independent semantic or domain review",
+          "status": "not_started"
+        }
+      ],
+      "verification": {
+        "formal": "not_started",
+        "semantic": "not_reviewed",
+        "independent": "not_reproduced",
+        "empirical": "not_tested"
+      },
+      "public_links": [
+        {
+          "label": "Research roadmap",
+          "url": "docs/research-roadmap.md"
+        },
+        {
+          "label": "Verification policy",
+          "url": "verification.html"
+        }
+      ],
+      "submission_url": "https://github.com/s6ygleee/torus-node/issues/new?template=independent-research-result.yml"
+    },
+    {
+      "id": "P0-03",
+      "title": "S4-GAUGE",
+      "priority": "P0",
+      "area": "gauge-matter",
+      "status": "active",
+      "public_owner": "Founder & Research Lead",
+      "public_summary": "Audit ordered histories, representation multiplicities, the commutant, and the exact gauge-group choices.",
+      "proof_gap": "The representation, center quotient, and hypercharge normalization require non-circular justification.",
+      "blocked_by": [],
+      "updated_at": "2026-12-06T17:47:00+09:00",
+      "checklist": [
+        {
+          "label": "Precise public problem statement",
+          "status": "done"
+        },
+        {
+          "label": "Evidence package or scoped result",
+          "status": "in_progress"
+        },
+        {
+          "label": "Automated verification record",
+          "status": "not_started"
+        },
+        {
+          "label": "Independent semantic or domain review",
+          "status": "not_started"
+        }
+      ],
+      "verification": {
+        "formal": "not_started",
+        "semantic": "not_reviewed",
+        "independent": "not_reproduced",
+        "empirical": "not_tested"
+      },
+      "public_links": [
+        {
+          "label": "Research roadmap",
+          "url": "docs/research-roadmap.md"
+        },
+        {
+          "label": "Verification policy",
+          "url": "verification.html"
+        }
+      ],
+      "submission_url": "https://github.com/s6ygleee/torus-node/issues/new?template=independent-research-result.yml"
+    },
+    {
+      "id": "P0-04",
+      "title": "REFLECTION-POSITIVITY",
+      "priority": "P0",
+      "area": "spacetime-gravity",
+      "status": "queued",
+      "public_owner": "Unassigned",
+      "public_summary": "Define the state space, measure, reflection, and positive-time algebra for the actual source model.",
+      "proof_gap": "A finite positive example is not a general reflection-positivity theorem for the unrestricted source.",
+      "blocked_by": [
+        "P0-01"
+      ],
+      "updated_at": "2026-12-06T17:47:00+09:00",
+      "checklist": [
+        {
+          "label": "Precise public problem statement",
+          "status": "done"
+        },
+        {
+          "label": "Evidence package or scoped result",
+          "status": "not_started"
+        },
+        {
+          "label": "Automated verification record",
+          "status": "not_started"
+        },
+        {
+          "label": "Independent semantic or domain review",
+          "status": "not_started"
+        }
+      ],
+      "verification": {
+        "formal": "not_started",
+        "semantic": "not_reviewed",
+        "independent": "not_reproduced",
+        "empirical": "not_tested"
+      },
+      "public_links": [
+        {
+          "label": "Research roadmap",
+          "url": "docs/research-roadmap.md"
+        },
+        {
+          "label": "Verification policy",
+          "url": "verification.html"
+        }
+      ],
+      "submission_url": "https://github.com/s6ygleee/torus-node/issues/new?template=independent-research-result.yml"
+    },
+    {
+      "id": "P0-05",
+      "title": "PREDICTION",
+      "priority": "P0",
+      "area": "computation-experiment",
+      "status": "queued",
+      "public_owner": "Unassigned",
+      "public_summary": "Fix one observable, comparison theory, free inputs, units, uncertainty, and rejection rule before comparison.",
+      "proof_gap": "No candidate is a differentiating prediction until fit inputs and held-out comparison data are separated.",
+      "blocked_by": [
+        "P1-06"
+      ],
+      "updated_at": "2026-12-06T17:47:00+09:00",
+      "checklist": [
+        {
+          "label": "Precise public problem statement",
+          "status": "done"
+        },
+        {
+          "label": "Evidence package or scoped result",
+          "status": "not_started"
+        },
+        {
+          "label": "Automated verification record",
+          "status": "not_started"
+        },
+        {
+          "label": "Independent semantic or domain review",
+          "status": "not_started"
+        }
+      ],
+      "verification": {
+        "formal": "not_started",
+        "semantic": "not_reviewed",
+        "independent": "not_reproduced",
+        "empirical": "not_tested"
+      },
+      "public_links": [
+        {
+          "label": "Research roadmap",
+          "url": "docs/research-roadmap.md"
+        },
+        {
+          "label": "Verification policy",
+          "url": "verification.html"
+        }
+      ],
+      "submission_url": "https://github.com/s6ygleee/torus-node/issues/new?template=independent-research-result.yml"
+    },
+    {
+      "id": "P1-01",
+      "title": "CONTINUUM",
+      "priority": "P1",
+      "area": "spacetime-gravity",
+      "status": "queued",
+      "public_owner": "Unassigned",
+      "public_summary": "Specify scaling, topology, tightness, uniform bounds, existence, and uniqueness of a continuum limit.",
+      "proof_gap": "Finite results do not supply the required uniform estimates or uniqueness of the limiting family.",
+      "blocked_by": [
+        "P0-01"
+      ],
+      "updated_at": "2026-12-06T17:47:00+09:00",
+      "checklist": [
+        {
+          "label": "Precise public problem statement",
+          "status": "done"
+        },
+        {
+          "label": "Evidence package or scoped result",
+          "status": "not_started"
+        },
+        {
+          "label": "Automated verification record",
+          "status": "not_started"
+        },
+        {
+          "label": "Independent semantic or domain review",
+          "status": "not_started"
+        }
+      ],
+      "verification": {
+        "formal": "not_started",
+        "semantic": "not_reviewed",
+        "independent": "not_reproduced",
+        "empirical": "not_tested"
+      },
+      "public_links": [
+        {
+          "label": "Research roadmap",
+          "url": "docs/research-roadmap.md"
+        },
+        {
+          "label": "Verification policy",
+          "url": "verification.html"
+        }
+      ],
+      "submission_url": "https://github.com/s6ygleee/torus-node/issues/new?template=independent-research-result.yml"
+    },
+    {
+      "id": "P1-02",
+      "title": "LORENTZ-OS",
+      "priority": "P1",
+      "area": "spacetime-gravity",
+      "status": "queued",
+      "public_owner": "Unassigned",
+      "public_summary": "Map every Osterwalder-Schrader premise to the same limiting Schwinger hierarchy.",
+      "proof_gap": "Euclidean symmetry and finite positivity alone do not establish Lorentzian reconstruction.",
+      "blocked_by": [
+        "P0-04",
+        "P1-01"
+      ],
+      "updated_at": "2026-12-06T17:47:00+09:00",
+      "checklist": [
+        {
+          "label": "Precise public problem statement",
+          "status": "done"
+        },
+        {
+          "label": "Evidence package or scoped result",
+          "status": "not_started"
+        },
+        {
+          "label": "Automated verification record",
+          "status": "not_started"
+        },
+        {
+          "label": "Independent semantic or domain review",
+          "status": "not_started"
+        }
+      ],
+      "verification": {
+        "formal": "not_started",
+        "semantic": "not_reviewed",
+        "independent": "not_reproduced",
+        "empirical": "not_tested"
+      },
+      "public_links": [
+        {
+          "label": "Research roadmap",
+          "url": "docs/research-roadmap.md"
+        },
+        {
+          "label": "Verification policy",
+          "url": "verification.html"
+        }
+      ],
+      "submission_url": "https://github.com/s6ygleee/torus-node/issues/new?template=independent-research-result.yml"
+    },
+    {
+      "id": "P1-03",
+      "title": "EH-ACTION",
+      "priority": "P1",
+      "area": "spacetime-gravity",
+      "status": "queued",
+      "public_owner": "Unassigned",
+      "public_summary": "Determine whether the effective action fixes the curvature coefficient with a controlled remainder.",
+      "proof_gap": "An allowed Einstein-Hilbert term is not yet a derivation of its coefficient or dynamics.",
+      "blocked_by": [
+        "P1-01",
+        "P1-02"
+      ],
+      "updated_at": "2026-12-06T17:47:00+09:00",
+      "checklist": [
+        {
+          "label": "Precise public problem statement",
+          "status": "done"
+        },
+        {
+          "label": "Evidence package or scoped result",
+          "status": "not_started"
+        },
+        {
+          "label": "Automated verification record",
+          "status": "not_started"
+        },
+        {
+          "label": "Independent semantic or domain review",
+          "status": "not_started"
+        }
+      ],
+      "verification": {
+        "formal": "not_started",
+        "semantic": "not_reviewed",
+        "independent": "not_reproduced",
+        "empirical": "not_tested"
+      },
+      "public_links": [
+        {
+          "label": "Research roadmap",
+          "url": "docs/research-roadmap.md"
+        },
+        {
+          "label": "Verification policy",
+          "url": "verification.html"
+        }
+      ],
+      "submission_url": "https://github.com/s6ygleee/torus-node/issues/new?template=independent-research-result.yml"
+    },
+    {
+      "id": "P1-04",
+      "title": "CHIRAL-MATTER",
+      "priority": "P1",
+      "area": "gauge-matter",
+      "status": "queued",
+      "public_owner": "Unassigned",
+      "public_summary": "Fix the global group, charges, chirality, representation family, and anomaly tests.",
+      "proof_gap": "Alternative anomaly-free representations must be classified before a unique matter structure is claimed.",
+      "blocked_by": [
+        "P0-03"
+      ],
+      "updated_at": "2026-12-06T17:47:00+09:00",
+      "checklist": [
+        {
+          "label": "Precise public problem statement",
+          "status": "done"
+        },
+        {
+          "label": "Evidence package or scoped result",
+          "status": "not_started"
+        },
+        {
+          "label": "Automated verification record",
+          "status": "not_started"
+        },
+        {
+          "label": "Independent semantic or domain review",
+          "status": "not_started"
+        }
+      ],
+      "verification": {
+        "formal": "not_started",
+        "semantic": "not_reviewed",
+        "independent": "not_reproduced",
+        "empirical": "not_tested"
+      },
+      "public_links": [
+        {
+          "label": "Research roadmap",
+          "url": "docs/research-roadmap.md"
+        },
+        {
+          "label": "Verification policy",
+          "url": "verification.html"
+        }
+      ],
+      "submission_url": "https://github.com/s6ygleee/torus-node/issues/new?template=independent-research-result.yml"
+    },
+    {
+      "id": "P1-05",
+      "title": "GENERATIONS",
+      "priority": "P1",
+      "area": "gauge-matter",
+      "status": "queued",
+      "public_owner": "Unassigned",
+      "public_summary": "Separate a chosen vacuum multiplicity from a dynamically selected generation count.",
+      "proof_gap": "A non-circular selection rule excluding other family counts has not been established.",
+      "blocked_by": [
+        "P0-03"
+      ],
+      "updated_at": "2026-12-06T17:47:00+09:00",
+      "checklist": [
+        {
+          "label": "Precise public problem statement",
+          "status": "done"
+        },
+        {
+          "label": "Evidence package or scoped result",
+          "status": "not_started"
+        },
+        {
+          "label": "Automated verification record",
+          "status": "not_started"
+        },
+        {
+          "label": "Independent semantic or domain review",
+          "status": "not_started"
+        }
+      ],
+      "verification": {
+        "formal": "not_started",
+        "semantic": "not_reviewed",
+        "independent": "not_reproduced",
+        "empirical": "not_tested"
+      },
+      "public_links": [
+        {
+          "label": "Research roadmap",
+          "url": "docs/research-roadmap.md"
+        },
+        {
+          "label": "Verification policy",
+          "url": "verification.html"
+        }
+      ],
+      "submission_url": "https://github.com/s6ygleee/torus-node/issues/new?template=independent-research-result.yml"
+    },
+    {
+      "id": "P1-06",
+      "title": "CONSTANTS",
+      "priority": "P1",
+      "area": "computation-experiment",
+      "status": "queued",
+      "public_owner": "Unassigned",
+      "public_summary": "Separate independent inputs, fitted values, renormalization choices, and model outputs.",
+      "proof_gap": "A quantitative prediction requires an identifiable relation that survives removal of fitted inputs.",
+      "blocked_by": [
+        "P1-03",
+        "P1-04",
+        "P1-05"
+      ],
+      "updated_at": "2026-12-06T17:47:00+09:00",
+      "checklist": [
+        {
+          "label": "Precise public problem statement",
+          "status": "done"
+        },
+        {
+          "label": "Evidence package or scoped result",
+          "status": "not_started"
+        },
+        {
+          "label": "Automated verification record",
+          "status": "not_started"
+        },
+        {
+          "label": "Independent semantic or domain review",
+          "status": "not_started"
+        }
+      ],
+      "verification": {
+        "formal": "not_started",
+        "semantic": "not_reviewed",
+        "independent": "not_reproduced",
+        "empirical": "not_tested"
+      },
+      "public_links": [
+        {
+          "label": "Research roadmap",
+          "url": "docs/research-roadmap.md"
+        },
+        {
+          "label": "Verification policy",
+          "url": "verification.html"
+        }
+      ],
+      "submission_url": "https://github.com/s6ygleee/torus-node/issues/new?template=independent-research-result.yml"
+    },
+    {
+      "id": "P1-07",
+      "title": "YM-DYNAMICS",
+      "priority": "P1",
+      "area": "gauge-matter",
+      "status": "queued",
+      "public_owner": "Unassigned",
+      "public_summary": "Separate finite gauge identities from uniform four-dimensional continuum dynamics.",
+      "proof_gap": "The missing step is a cutoff- and volume-uniform estimate for the declared action and order of limits.",
+      "blocked_by": [
+        "P0-03",
+        "P1-01"
+      ],
+      "updated_at": "2026-12-06T17:47:00+09:00",
+      "checklist": [
+        {
+          "label": "Precise public problem statement",
+          "status": "done"
+        },
+        {
+          "label": "Evidence package or scoped result",
+          "status": "not_started"
+        },
+        {
+          "label": "Automated verification record",
+          "status": "not_started"
+        },
+        {
+          "label": "Independent semantic or domain review",
+          "status": "not_started"
+        }
+      ],
+      "verification": {
+        "formal": "not_started",
+        "semantic": "not_reviewed",
+        "independent": "not_reproduced",
+        "empirical": "not_tested"
+      },
+      "public_links": [
+        {
+          "label": "Research roadmap",
+          "url": "docs/research-roadmap.md"
+        },
+        {
+          "label": "Verification policy",
+          "url": "verification.html"
+        }
+      ],
+      "submission_url": "https://github.com/s6ygleee/torus-node/issues/new?template=independent-research-result.yml"
+    }
+  ],
+  "verification_feed": [
+    {
+      "id": "VF-001",
+      "subject_id": "TN-C002",
+      "kind": "lean_reproduction",
+      "status": "awaiting_submission",
+      "automated_checks": "not_run",
+      "semantic_review": "not_reviewed",
+      "independent_reproduction": "not_reproduced",
+      "updated_at": "2026-12-06T17:47:00+09:00",
+      "summary": "The immutable Lean v1.1.0 reproduction challenge is open. No external evidence package has been accepted.",
+      "evidence_url": "challenges.html#TN-C002"
+    },
+    {
+      "id": "VF-002",
+      "subject_id": "TN-C001",
+      "kind": "continuum_boundary_review",
+      "status": "awaiting_submission",
+      "automated_checks": "not_applicable",
+      "semantic_review": "not_reviewed",
+      "independent_reproduction": "not_reproduced",
+      "updated_at": "2026-12-06T17:47:00+09:00",
+      "summary": "A source-cited implication proof, missing-premise result, or counterexample is requested.",
+      "evidence_url": "challenges.html#TN-C001"
+    },
+    {
+      "id": "VF-003",
+      "subject_id": "TN-C003",
+      "kind": "public_export_security",
+      "status": "awaiting_submission",
+      "automated_checks": "local_regression_present",
+      "semantic_review": "not_reviewed",
+      "independent_reproduction": "not_reproduced",
+      "updated_at": "2026-12-06T17:47:00+09:00",
+      "summary": "The default-deny exporter has local regression tests; an independent adversarial review remains open.",
+      "evidence_url": "challenges.html#TN-C003"
+    }
+  ]
+}

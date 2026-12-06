@@ -30,8 +30,13 @@ jobs:
           node --check assets/js/torus-lab.js
           node --test tests/challenge-links.cjs
           node --test tests/torus-lab.cjs
+          node --test tests/emergence-lab.cjs
       - name: Validate public data contracts and leak rules
         run: python scripts/validate_public_data.py
+      - name: Validate public research control center
+        run: python scripts/validate_control_center.py
+      - name: Validate public logic chain
+        run: python scripts/validate_logic_chain.py
 
       - name: Verify static catalog pages
         run: python scripts/render_public_catalog.py --check
