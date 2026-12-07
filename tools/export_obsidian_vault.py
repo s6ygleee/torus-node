@@ -134,10 +134,13 @@ def main(portal):
         dl = VAULT.parent / "assets/downloads"
         dl.mkdir(parents=True, exist_ok=True)
         with zipfile.ZipFile(dl / "torus-node-public-vault.zip", "w", zipfile.ZIP_STORED) as z:
-            for f in sorted(VAULT.rglob("*")):
+            # Byte-identical on every platform: ordinal path order, fixed host system and permissions.
+            for f in sorted((p for p in VAULT.rglob("*") if p.is_file()), key=lambda p: p.relative_to(VAULT).as_posix()):
                 if f.is_file():
                     info = zipfile.ZipInfo("torus-node-public-vault/" + f.relative_to(VAULT).as_posix(), date_time=(2026, 1, 1, 0, 0, 0))
                     info.compress_type = zipfile.ZIP_STORED
+                    info.create_system = 3
+                    info.external_attr = 0o100644 << 16
                     z.writestr(info, f.read_bytes())
     total = len(chain["nodes"]) + len(chain["predictions"]) + len(chain["junctions"]) + len(exps["experiments"])
     print(f"SYNCED {total} notes, 1 canvas, {len(GRAPH)} graph colour groups")
