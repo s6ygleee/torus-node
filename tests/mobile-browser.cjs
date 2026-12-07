@@ -35,7 +35,8 @@ async function run(browser) {
       'about:blank'], { windowsHide: true, stdio: 'ignore' });
     exited = once(child, 'exit');
     let port;
-    for (let n = 0; n < 100 && !port; n++) {
+    // Hosted runners can take well over 10 s to start Chromium; allow 45 s.
+    for (let n = 0; n < 450 && !port; n++) {
       if (child.exitCode !== null) throw Error('Chromium exited during startup: ' + child.exitCode);
       try { port = (await fs.readFile(path.join(profile, 'DevToolsActivePort'), 'utf8')).split(/\s/)[0]; }
       catch { await delay(100); }
