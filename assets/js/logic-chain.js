@@ -84,7 +84,7 @@
   const REPO = 'https://github.com/s6ygleee/torus-node';
   const link = (text, href) => { const a = el('a', text); a.href = href; return a; };
   const formUrl = (template, id, title) => REPO + '/issues/new?' + new URLSearchParams({ template, title: title + id + ' ', target: id }).toString();
-  let EXPS = {}, WATCH = [];
+  let EXPS = {}, WATCH = [], WORK = [];
 
   const panelFor = (panel, n) => {
     const tag = el('span', NAME[n.status], 'lc-tag');
@@ -94,6 +94,13 @@
       ? [['ID', n.id], ['Route', n.path], ['Model value', n.value], ['Comparison', n.comparison], ['Verdict', n.verdict], ['Conditions', n.experiment]]
       : [['ID', n.id], ['Importance', n.importance], ['What it is', n.what], ['Evidence and limits', n.evidence], ['Branches', n.branches]];
     for (const [k, v] of rows) dl.append(el('dt', k), el('dd', v));
+    const tasks = WORK.filter(w => w.public_id === n.id || (n.track && w.public_id === n.track));
+    if (tasks.length) {
+      const dd = el('dd');
+      tasks.forEach(w => dd.append(el('p', w.public_id + ': ' + w.status.replace('_', ' ') + ', ' + w.priority + ' priority (updated ' + w.updated + ')')));
+      dd.append(link('Live work board', 'roadmap.html#work-board'));
+      dl.append(el('dt', 'Work status'), dd);
+    }
     if (n.track) { const dd = el('dd'); dd.append(link('Research track ' + n.track, 'control-center.html#' + n.track)); dl.append(el('dt', 'Work on it'), dd); }
     if (n.prediction && n.experiments.length) {
       const dd = el('dd');
@@ -187,8 +194,9 @@
   };
 
   const get = url => fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
-  Promise.all([get('data/public/logic-chain.json'), get('data/public/experiments.json'), get('data/public/literature-watch.json').catch(() => ({ queries: [] }))])
-    .then(([data, exps, watch]) => {
+  Promise.all([get('data/public/logic-chain.json'), get('data/public/experiments.json'), get('data/public/literature-watch.json').catch(() => ({ queries: [] })), get('data/public/work-status.json').catch(() => ({ items: [] }))])
+    .then(([data, exps, watch, work]) => {
+      WORK = work.items || [];
       EXPS = Object.fromEntries(exps.experiments.map(x => [x.id, x]));
       WATCH = watch.queries || [];
       fillExperiments(exps);

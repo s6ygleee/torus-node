@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 # (top-level label, landing page, [(page, label), ...])
 SECTIONS = [
-    ("Logic Chain", "logic-chain.html", [("logic-chain.html", "Axioms to predictions"), ("control-center.html", "Research map and gaps"), ("roadmap.html", "Roadmap")]),
+    ("Logic Chain", "logic-chain.html", [("logic-chain.html", "Axioms to predictions"), ("control-center.html", "Research map and gaps"), ("notes.html", "Research notes"), ("roadmap.html", "Roadmap and work board")]),
     ("Theory", "research.html", [("research.html", "The theory"), ("research-briefs.html", "Research briefs"), ("open-problems.html", "Open problems"), ("knowledge.html", "Knowledge graph")]),
     ("Lab", "lab.html", [("lab.html", "Interactive lab")]),
     ("Participate", "workflow.html", [("workflow.html", "How it works"), ("challenges.html", "Open work"), ("projects.html", "Projects"), ("contribute.html", "Submit a result"), ("community.html", "Community")]),
@@ -51,8 +51,8 @@ def sitemap_html():
         links = ' '.join(f'<a href="{p}">{t}</a>' for p, t in pages)
         rows.append(f'<p><b>{label}</b> {links}</p>')
     rows.append('<p><b>Tools</b> <a href="https://github.com/s6ygleee/torus-node">GitHub</a> '
-                '<a href="assets/downloads/torus-node-public-vault.zip">Obsidian vault</a> '
-                '<a href="workflow.html#team-tools">Linear</a></p>')
+                '<a href="notes.html">Obsidian notes</a> '
+                '<a href="roadmap.html#work-board">Linear work board</a></p>')
     return ('\n<!-- sitemap:start --><nav class="footer-sitemap" aria-label="Site map">'
             + ''.join(rows) + '</nav><!-- sitemap:end -->')
 

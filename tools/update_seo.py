@@ -31,6 +31,7 @@ PAGES = {
     "workflow.html": ('How It Works · Torus-Node', 'How the Torus-Node website, GitHub, Linear and Obsidian connect: explore the status, submit a Lean proof or calculation, pass the automatic gate, get reviewed.', "workflow.html"),
     "challenges.html": ('Open Challenges · Torus-Node', 'Bounded Torus-Node research challenges with stable IDs and GitHub submission routes.', "challenges.html"),
     "projects.html": ('Research Projects · Torus-Node', 'Torus-Node research projects, their scope, status and evidence.', "projects.html"),
+    "notes.html": ('Research Notes · Torus-Node', 'The public Torus-Node research notes in the browser: linked chain steps, predictions, branch points and experiments with backlinks, a local graph and live work status.', "notes.html"),
     "connections.html": ('Related Research · Torus-Node', 'How Torus-Node predictions connect to running experiments and recent related papers, refreshed weekly from arXiv.', "connections.html"),
 }
 
@@ -54,6 +55,7 @@ PAGE_KEYWORDS = {
     "workflow.html": ['Torus-Node submissions', 'Lean 4 verification', 'reproducible research', 'open collaboration'],
     "challenges.html": ['Torus-Node challenges', 'open research problems', 'Lean 4 contributions'],
     "projects.html": ['Torus-Node projects', 'research projects'],
+    "notes.html": ['Torus-Node research notes', 'Obsidian', 'linked notes', 'logic chain', 'predictions'],
     "connections.html": ['related research', 'top quark mass', 'axion haloscope', 'fine-structure constant variation', 'Torus-Node'],
 }
 def graph(filename: str, title: str, description: str, url: str) -> dict:
@@ -116,6 +118,7 @@ def graph(filename: str, title: str, description: str, url: str) -> dict:
         "workflow.html": 'How it works',
         "challenges.html": 'Open challenges',
         "projects.html": 'Projects',
+        "notes.html": 'Research notes',
         "connections.html": 'Related research',
     }
     if filename in breadcrumb_names:

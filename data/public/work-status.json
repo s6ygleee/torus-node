@@ -1,0 +1,199 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-07T15:30:40+00:00",
+  "source": "Maintainer work board (allowlisted public fields only)",
+  "items": [
+    {
+      "public_id": "BR-1",
+      "title": "Connect the source identification step to POISSON-D4",
+      "status": "backlog",
+      "priority": "urgent",
+      "project": "Core Research Tracks — First Scientific Assessment",
+      "updated": "2026-12-07"
+    },
+    {
+      "public_id": "P0-01",
+      "title": "POISSON-D4: first scientific assessment",
+      "status": "in_progress",
+      "priority": "urgent",
+      "project": "Core Research Tracks — First Scientific Assessment",
+      "updated": "2026-12-07"
+    },
+    {
+      "public_id": "P0-02",
+      "title": "D4-SELECTION: first scientific assessment",
+      "status": "in_progress",
+      "priority": "urgent",
+      "project": "Core Research Tracks — First Scientific Assessment",
+      "updated": "2026-12-06"
+    },
+    {
+      "public_id": "P0-03",
+      "title": "S4-GAUGE: first scientific assessment",
+      "status": "in_progress",
+      "priority": "urgent",
+      "project": "Core Research Tracks — First Scientific Assessment",
+      "updated": "2026-12-06"
+    },
+    {
+      "public_id": "P0-04",
+      "title": "REFLECTION-POSITIVITY: first scientific assessment",
+      "status": "backlog",
+      "priority": "urgent",
+      "project": "Core Research Tracks — First Scientific Assessment",
+      "updated": "2026-12-06"
+    },
+    {
+      "public_id": "P0-05",
+      "title": "PREDICTION: first scientific assessment",
+      "status": "backlog",
+      "priority": "urgent",
+      "project": "Core Research Tracks — First Scientific Assessment",
+      "updated": "2026-12-07"
+    },
+    {
+      "public_id": "TN-C002",
+      "title": "Reproduce the immutable Lean v1.1.0 release",
+      "status": "backlog",
+      "priority": "urgent",
+      "project": "Lean v1.1.0 Reproduction Audit",
+      "updated": "2026-12-06"
+    },
+    {
+      "public_id": "TN-P003",
+      "title": "Build the public research control center and verification feed",
+      "status": "in_progress",
+      "priority": "urgent",
+      "project": "30-Day Internal Operations & Public MVP Preparation",
+      "updated": "2026-12-06"
+    },
+    {
+      "public_id": "TN-P003",
+      "title": "Validate the default-deny public export and portal regression gate",
+      "status": "backlog",
+      "priority": "urgent",
+      "project": "30-Day Internal Operations & Public MVP Preparation",
+      "updated": "2026-12-06"
+    },
+    {
+      "public_id": "TN-P003",
+      "title": "Implement external submission evidence gates",
+      "status": "in_progress",
+      "priority": "urgent",
+      "project": "30-Day Internal Operations & Public MVP Preparation",
+      "updated": "2026-12-06"
+    },
+    {
+      "public_id": "TN-P003",
+      "title": "Configure Linear visual control views and GitHub workflow",
+      "status": "backlog",
+      "priority": "urgent",
+      "project": "30-Day Internal Operations & Public MVP Preparation",
+      "updated": "2026-12-06"
+    },
+    {
+      "public_id": "TN-P003",
+      "title": "Reconcile GitHub, Linear, and local Obsidian baseline",
+      "status": "in_progress",
+      "priority": "urgent",
+      "project": "30-Day Internal Operations & Public MVP Preparation",
+      "updated": "2026-12-06"
+    },
+    {
+      "public_id": "BR-3",
+      "title": "List source-side mechanisms that could select the matching class",
+      "status": "backlog",
+      "priority": "high",
+      "project": "Core Research Tracks — First Scientific Assessment",
+      "updated": "2026-12-07"
+    },
+    {
+      "public_id": "P1-01",
+      "title": "CONTINUUM: first scientific assessment",
+      "status": "backlog",
+      "priority": "high",
+      "project": "Core Research Tracks — First Scientific Assessment",
+      "updated": "2026-12-06"
+    },
+    {
+      "public_id": "P1-02",
+      "title": "LORENTZ-OS: first scientific assessment",
+      "status": "backlog",
+      "priority": "high",
+      "project": "Core Research Tracks — First Scientific Assessment",
+      "updated": "2026-12-06"
+    },
+    {
+      "public_id": "P1-03",
+      "title": "EH-ACTION: first scientific assessment",
+      "status": "backlog",
+      "priority": "high",
+      "project": "Core Research Tracks — First Scientific Assessment",
+      "updated": "2026-12-06"
+    },
+    {
+      "public_id": "P1-04",
+      "title": "CHIRAL-MATTER: first scientific assessment",
+      "status": "backlog",
+      "priority": "high",
+      "project": "Core Research Tracks — First Scientific Assessment",
+      "updated": "2026-12-06"
+    },
+    {
+      "public_id": "P1-05",
+      "title": "GENERATIONS: first scientific assessment",
+      "status": "backlog",
+      "priority": "high",
+      "project": "Core Research Tracks — First Scientific Assessment",
+      "updated": "2026-12-06"
+    },
+    {
+      "public_id": "P1-06",
+      "title": "CONSTANTS: first scientific assessment",
+      "status": "backlog",
+      "priority": "high",
+      "project": "Core Research Tracks — First Scientific Assessment",
+      "updated": "2026-12-07"
+    },
+    {
+      "public_id": "P1-07",
+      "title": "YM-DYNAMICS: first scientific assessment",
+      "status": "backlog",
+      "priority": "high",
+      "project": "Core Research Tracks — First Scientific Assessment",
+      "updated": "2026-12-06"
+    },
+    {
+      "public_id": "PRED-001",
+      "title": "Monitor the top-mass margin of the V1 bound",
+      "status": "backlog",
+      "priority": "high",
+      "project": "Core Research Tracks — First Scientific Assessment",
+      "updated": "2026-12-07"
+    },
+    {
+      "public_id": "TN-P001",
+      "title": "Freeze the core claim scope and assumption dependency map",
+      "status": "backlog",
+      "priority": "high",
+      "project": "Core Claims & Assumptions Audit",
+      "updated": "2026-12-07"
+    },
+    {
+      "public_id": "PRED-004",
+      "title": "Track MADMAX reach near 358 micro-eV",
+      "status": "backlog",
+      "priority": "medium",
+      "project": "Core Research Tracks — First Scientific Assessment",
+      "updated": "2026-12-07"
+    },
+    {
+      "public_id": "PRED-010",
+      "title": "Census of quantitative manuscript claims",
+      "status": "backlog",
+      "priority": "medium",
+      "project": "Core Claims & Assumptions Audit",
+      "updated": "2026-12-07"
+    }
+  ]
+}

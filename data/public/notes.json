@@ -1,0 +1,717 @@
+{
+ "schema_version": "1.0.0",
+ "source": "obsidian-vault (public export)",
+ "notes": [
+  {
+   "id": "00 Start here",
+   "title": "Torus-Node public vault",
+   "kind": "guide",
+   "status": "",
+   "importance": "",
+   "tags": [],
+   "html": "<h2>Torus-Node public vault</h2><p>Open this folder in Obsidian (Open folder as vault). Every note is generated from the public website data; nothing private is included.</p><ul><li>Route board: <a class=\"wl\" href=\"#Logic-Chain.canvas\">Logic-Chain.canvas</a></li><li>Steps: <a class=\"wl\" href=\"#LC-01\">LC-01</a> · <a class=\"wl\" href=\"#LC-02\">LC-02</a> · <a class=\"wl\" href=\"#LC-03\">LC-03</a> · <a class=\"wl\" href=\"#LC-04\">LC-04</a> · <a class=\"wl\" href=\"#LC-05\">LC-05</a> · <a class=\"wl\" href=\"#LC-06\">LC-06</a> · <a class=\"wl\" href=\"#LC-07\">LC-07</a> · <a class=\"wl\" href=\"#LC-08\">LC-08</a> · <a class=\"wl\" href=\"#LC-09\">LC-09</a> · <a class=\"wl\" href=\"#LC-10\">LC-10</a></li><li>Predictions: <a class=\"wl\" href=\"#PRED-001\">PRED-001</a> · <a class=\"wl\" href=\"#PRED-002\">PRED-002</a> · <a class=\"wl\" href=\"#PRED-003\">PRED-003</a> · <a class=\"wl\" href=\"#PRED-004\">PRED-004</a> · <a class=\"wl\" href=\"#PRED-005\">PRED-005</a> · <a class=\"wl\" href=\"#PRED-006\">PRED-006</a> · <a class=\"wl\" href=\"#PRED-007\">PRED-007</a> · <a class=\"wl\" href=\"#PRED-008\">PRED-008</a> · <a class=\"wl\" href=\"#PRED-009\">PRED-009</a> · <a class=\"wl\" href=\"#PRED-010\">PRED-010</a> · <a class=\"wl\" href=\"#PRED-011\">PRED-011</a> · <a class=\"wl\" href=\"#PRED-012\">PRED-012</a></li><li>Branch points: <a class=\"wl\" href=\"#BR-1\">BR-1</a> · <a class=\"wl\" href=\"#BR-2\">BR-2</a> · <a class=\"wl\" href=\"#BR-3\">BR-3</a> · <a class=\"wl\" href=\"#BR-4\">BR-4</a> · <a class=\"wl\" href=\"#BR-5\">BR-5</a> · <a class=\"wl\" href=\"#BR-6\">BR-6</a></li><li>Experiments: <a class=\"wl\" href=\"#EXP-TOP\">EXP-TOP</a> · <a class=\"wl\" href=\"#EXP-MADMAX\">EXP-MADMAX</a> · <a class=\"wl\" href=\"#EXP-ALPHA\">EXP-ALPHA</a> · <a class=\"wl\" href=\"#EXP-ESPRESSO\">EXP-ESPRESSO</a></li><li>Critical weak points: <a class=\"wl\" href=\"#LC-01\">LC-01</a> · <a class=\"wl\" href=\"#LC-06\">LC-06</a> · <a class=\"wl\" href=\"#BR-1\">BR-1</a></li></ul><p>Graph view colours: red open, gold conditional, green proved or consistent, cyan untested, violet experiments.</p><p>Write your own reasoning under \"</p>",
+   "links": [
+    "BR-1",
+    "BR-2",
+    "BR-3",
+    "BR-4",
+    "BR-5",
+    "BR-6",
+    "EXP-ALPHA",
+    "EXP-ESPRESSO",
+    "EXP-MADMAX",
+    "EXP-TOP",
+    "LC-01",
+    "LC-02",
+    "LC-03",
+    "LC-04",
+    "LC-05",
+    "LC-06",
+    "LC-07",
+    "LC-08",
+    "LC-09",
+    "LC-10",
+    "Logic-Chain.canvas",
+    "PRED-001",
+    "PRED-002",
+    "PRED-003",
+    "PRED-004",
+    "PRED-005",
+    "PRED-006",
+    "PRED-007",
+    "PRED-008",
+    "PRED-009",
+    "PRED-010",
+    "PRED-011",
+    "PRED-012"
+   ],
+   "backlinks": []
+  },
+  {
+   "id": "BR-1",
+   "title": "BR-1 Source to canonical model",
+   "kind": "branch-point",
+   "status": "open",
+   "importance": "critical",
+   "tags": [
+    "status/open",
+    "importance/critical",
+    "chain/branch"
+   ],
+   "html": "<h2>BR-1 Source to canonical model</h2><p>Arms: Unrestricted Poisson source / declared finite completion</p><p>What selects: None yet; the source-completion theorem is not satisfied</p><p>Public: <a href=\"https://s6ygleee.github.io/torus-node/logic-chain.html#BR-1\">BR-1</a></p>",
+   "links": [],
+   "backlinks": [
+    "00 Start here"
+   ]
+  },
+  {
+   "id": "BR-2",
+   "title": "BR-2 Vacuum catalogue",
+   "kind": "branch-point",
+   "status": "internal",
+   "importance": "medium",
+   "tags": [
+    "status/internal",
+    "importance/medium",
+    "chain/branch"
+   ],
+   "html": "<h2>BR-2 Vacuum catalogue</h2><p>Arms: Fixed reference V1 / observationally constrained specialisation</p><p>What selects: Choice of question; the two representatives answer different questions</p><p>Public: <a href=\"https://s6ygleee.github.io/torus-node/logic-chain.html#BR-2\">BR-2</a></p>",
+   "links": [],
+   "backlinks": [
+    "00 Start here"
+   ]
+  },
+  {
+   "id": "BR-3",
+   "title": "BR-3 Ten matching classes",
+   "kind": "branch-point",
+   "status": "conditional",
+   "importance": "high",
+   "tags": [
+    "status/conditional",
+    "importance/high",
+    "chain/branch"
+   ],
+   "html": "<h2>BR-3 Ten matching classes</h2><p>Arms: V11 class / the other nine</p><p>What selects: Observed Planck mass (held out); two continuous moduli remain inside the class</p><p>Public: <a href=\"https://s6ygleee.github.io/torus-node/logic-chain.html#BR-3\">BR-3</a></p>",
+   "links": [],
+   "backlinks": [
+    "00 Start here"
+   ]
+  },
+  {
+   "id": "BR-4",
+   "title": "BR-4 Top-mass boundary",
+   "kind": "branch-point",
+   "status": "conditional",
+   "importance": "medium",
+   "tags": [
+    "status/conditional",
+    "importance/medium",
+    "chain/branch"
+   ],
+   "html": "<h2>BR-4 Top-mass boundary</h2><p>Arms: (a) strict D-term boundary / (b) heavy-state threshold</p><p>What selects: Choice between unproved premises</p><p>Public: <a href=\"https://s6ygleee.github.io/torus-node/logic-chain.html#BR-4\">BR-4</a></p>",
+   "links": [],
+   "backlinks": [
+    "00 Start here"
+   ]
+  },
+  {
+   "id": "BR-5",
+   "title": "BR-5 Yukawa rule",
+   "kind": "branch-point",
+   "status": "conditional",
+   "importance": "medium",
+   "tags": [
+    "status/conditional",
+    "importance/medium",
+    "chain/branch"
+   ],
+   "html": "<h2>BR-5 Yukawa rule</h2><p>Arms: Overlap rule (four full-rank classes) / per-torus closure (removes lepton couplings)</p><p>What selects: Declared rule</p><p>Public: <a href=\"https://s6ygleee.github.io/torus-node/logic-chain.html#BR-5\">BR-5</a></p>",
+   "links": [],
+   "backlinks": [
+    "00 Start here"
+   ]
+  },
+  {
+   "id": "BR-6",
+   "title": "BR-6 Cosmological history",
+   "kind": "branch-point",
+   "status": "conditional",
+   "importance": "medium",
+   "tags": [
+    "status/conditional",
+    "importance/medium",
+    "chain/branch"
+   ],
+   "html": "<h2>BR-6 Cosmological history</h2><p>Arms: Wall suppressing / wall forming / no-axion class</p><p>What selects: Initial-data assumption; the wall-forming branch is disfavoured by the theta-quality bound</p><p>Public: <a href=\"https://s6ygleee.github.io/torus-node/logic-chain.html#BR-6\">BR-6</a></p>",
+   "links": [],
+   "backlinks": [
+    "00 Start here"
+   ]
+  },
+  {
+   "id": "EXP-ALPHA",
+   "title": "ALPHA plasma haloscope",
+   "kind": "experiment",
+   "status": "construction",
+   "importance": "",
+   "tags": [
+    "chain/experiment",
+    "experiment/construction"
+   ],
+   "html": "<h2>ALPHA plasma haloscope</h2><p>Axion dark matter, Phase I 40-80 micro-eV, later 80-200 micro-eV · Wright Laboratory, Yale University</p><p>Status: construction (checked 2026-12-06)</p><p>Does not reach the 358 micro-eV benchmark; listed for context</p><h3>Tests</h3><ul><li><a class=\"wl\" href=\"#PRED-004\">PRED-004</a></li></ul><h3>Sources</h3><ul><li><a href=\"https://cerncourier.com/a/in-pursuit-of-the-post-inflation-axion/\">CERN Courier, post-inflation axion searches</a></li></ul>",
+   "links": [
+    "PRED-004"
+   ],
+   "backlinks": [
+    "00 Start here",
+    "PRED-004"
+   ]
+  },
+  {
+   "id": "EXP-ESPRESSO",
+   "title": "ESPRESSO quasar spectroscopy",
+   "kind": "experiment",
+   "status": "published",
+   "importance": "",
+   "tags": [
+    "chain/experiment",
+    "experiment/published"
+   ],
+   "html": "<h2>ESPRESSO quasar spectroscopy</h2><p>Variation of the fine-structure constant · VLT, ESO Paranal</p><p>Status: published (checked 2026-12-06)</p><p>Delta alpha / alpha = 1.3 +- 1.4 ppm (Murphy 2022, cited in the manuscript)</p><h3>Tests</h3><ul><li><a class=\"wl\" href=\"#PRED-006\">PRED-006</a></li><li><a class=\"wl\" href=\"#PRED-007\">PRED-007</a></li></ul><h3>Sources</h3><ul><li><a href=\"https://www.preprints.org/manuscript/202611.0941/v2\">Preprint v2 benchmark table</a></li></ul>",
+   "links": [
+    "PRED-006",
+    "PRED-007"
+   ],
+   "backlinks": [
+    "00 Start here",
+    "PRED-006",
+    "PRED-007"
+   ]
+  },
+  {
+   "id": "EXP-MADMAX",
+   "title": "MADMAX dielectric haloscope",
+   "kind": "experiment",
+   "status": "prototype",
+   "importance": "",
+   "tags": [
+    "chain/experiment",
+    "experiment/prototype"
+   ],
+   "html": "<h2>MADMAX dielectric haloscope</h2><p>Axion dark matter, 40-400 micro-eV design range · Prototype tests at CERN; full setup in the Morpurgo magnet during LHC Long Shutdown 3</p><p>Status: prototype (checked 2026-12-06)</p><p>Design range includes 358 micro-eV; that end requires the full-scale booster</p><h3>Tests</h3><ul><li><a class=\"wl\" href=\"#PRED-004\">PRED-004</a></li></ul><h3>Sources</h3><ul><li><a href=\"https://arxiv.org/abs/2509.06398\">First searches with MADMAX, arXiv:2509.06398</a></li><li><a href=\"https://cerncourier.com/a/in-pursuit-of-the-post-inflation-axion/\">CERN Courier, post-inflation axion searches</a></li></ul>",
+   "links": [
+    "PRED-004"
+   ],
+   "backlinks": [
+    "00 Start here",
+    "PRED-004"
+   ]
+  },
+  {
+   "id": "EXP-TOP",
+   "title": "Top-quark mass at the LHC (ATLAS, CMS)",
+   "kind": "experiment",
+   "status": "running",
+   "importance": "",
+   "tags": [
+    "chain/experiment",
+    "experiment/running"
+   ],
+   "html": "<h2>Top-quark mass at the LHC (ATLAS, CMS)</h2><p>Top-quark mass · CERN, Geneva</p><p>Status: running (checked 2026-12-06)</p><p>Direct and pole-mass determinations; recent combinations near 172.5-172.8 GeV</p><h3>Tests</h3><ul><li><a class=\"wl\" href=\"#PRED-001\">PRED-001</a></li><li><a class=\"wl\" href=\"#PRED-002\">PRED-002</a></li><li><a class=\"wl\" href=\"#PRED-003\">PRED-003</a></li></ul><h3>Sources</h3><ul><li><a href=\"https://home.cern/atlas-and-cms-unite-weigh-top-quark/\">ATLAS and CMS combination</a></li><li><a href=\"https://arxiv.org/abs/2603.28865\">Pole-mass global fit, arXiv:2603.28865</a></li></ul>",
+   "links": [
+    "PRED-001",
+    "PRED-002",
+    "PRED-003"
+   ],
+   "backlinks": [
+    "00 Start here",
+    "PRED-001",
+    "PRED-002",
+    "PRED-003"
+   ]
+  },
+  {
+   "id": "LC-01",
+   "title": "LC-01 Poisson torus source",
+   "kind": "chain-step",
+   "status": "open",
+   "importance": "critical",
+   "tags": [
+    "status/open",
+    "importance/critical",
+    "chain/step"
+   ],
+   "html": "<h2>LC-01 Poisson torus source</h2><p>The microscopic source that should generate the node data.</p><h3>Evidence and limits</h3><p>The four source-completion requirements (summable relation domain, reversible measure, ordered-history transport, uniform tail control) and eight continuum conditions are not yet met. The relation skeleton does not determine the transport, state-field map, measure or RG block.</p><h3>Branches</h3><p>BR-1: whether this source produces the canonical finite model is open; other completions pass the same finite checks.</p><h3>Depends on</h3><ul><li>none</li></ul><h3>Leads to</h3><ul><li><a class=\"wl\" href=\"#LC-02\">LC-02</a> (identity unproved)</li></ul><h3>Predictions from here</h3><ul><li>none</li></ul><p>Public: <a href=\"https://s6ygleee.github.io/torus-node/logic-chain.html#LC-01\">LC-01</a> · Track: P0-01</p>",
+   "links": [
+    "LC-02"
+   ],
+   "backlinks": [
+    "00 Start here",
+    "LC-02"
+   ]
+  },
+  {
+   "id": "LC-02",
+   "title": "LC-02 Canonical finite model",
+   "kind": "chain-step",
+   "status": "proved",
+   "importance": "high",
+   "tags": [
+    "status/proved",
+    "importance/high",
+    "chain/step"
+   ],
+   "html": "<h2>LC-02 Canonical finite model</h2><p>The model definition of the manuscript. The Hecke domain restores the original source specification; it is not an extra axiom.</p><h3>Evidence and limits</h3><p>C_fin (finite selector, measure, reflection, blocking, metric rule, chiral module) is declared, not derived from the unrestricted torus data.</p><h3>Branches</h3><p>Dropping Axiom M gives the minimal model with a fixed background metric.</p><h3>Depends on</h3><ul><li><a class=\"wl\" href=\"#LC-01\">LC-01</a> (identity unproved)</li></ul><h3>Leads to</h3><ul><li><a class=\"wl\" href=\"#LC-03\">LC-03</a> (drop M)</li><li><a class=\"wl\" href=\"#LC-04\">LC-04</a> (finite proof)</li></ul><h3>Predictions from here</h3><ul><li>none</li></ul><p>Public: <a href=\"https://s6ygleee.github.io/torus-node/logic-chain.html#LC-02\">LC-02</a> · Track: P0-02</p>",
+   "links": [
+    "LC-01",
+    "LC-03",
+    "LC-04"
+   ],
+   "backlinks": [
+    "00 Start here",
+    "LC-01",
+    "LC-03",
+    "LC-04"
+   ]
+  },
+  {
+   "id": "LC-03",
+   "title": "LC-03 Minimal model",
+   "kind": "chain-step",
+   "status": "internal",
+   "importance": "low",
+   "tags": [
+    "status/internal",
+    "importance/low",
+    "chain/step"
+   ],
+   "html": "<h2>LC-03 Minimal model</h2><p>Branch without Axiom M; gravity is not dynamical.</p><h3>Evidence and limits</h3><p>The algebraic main line uses Axioms I, D and the finite D4 source only.</p><h3>Branches</h3><p>No Einstein-Hilbert term on this branch.</p><h3>Depends on</h3><ul><li><a class=\"wl\" href=\"#LC-02\">LC-02</a> (drop M)</li></ul><h3>Leads to</h3><ul><li>none</li></ul><h3>Predictions from here</h3><ul><li>none</li></ul><p>Public: <a href=\"https://s6ygleee.github.io/torus-node/logic-chain.html#LC-03\">LC-03</a></p>",
+   "links": [
+    "LC-02"
+   ],
+   "backlinks": [
+    "00 Start here",
+    "LC-02"
+   ]
+  },
+  {
+   "id": "LC-04",
+   "title": "LC-04 Finite theorems (Lean 4)",
+   "kind": "chain-step",
+   "status": "proved",
+   "importance": "medium",
+   "tags": [
+    "status/proved",
+    "importance/medium",
+    "chain/step"
+   ],
+   "html": "<h2>LC-04 Finite theorems (Lean 4)</h2><p>Results proved for the canonical finite model without continuum assumptions. The number of generations is vacuum data, not a prediction.</p><h3>Evidence and limits</h3><p>torus-node-lean4 v1.1.0 (doi:10.5281/zenodo.24229820). Semantic equivalence between prose and code is reviewed separately.</p><h3>Branches</h3><p>Block selection is a declared input.</p><h3>Depends on</h3><ul><li><a class=\"wl\" href=\"#LC-02\">LC-02</a> (finite proof)</li></ul><h3>Leads to</h3><ul><li><a class=\"wl\" href=\"#LC-05\">LC-05</a> (OS premises)</li><li><a class=\"wl\" href=\"#LC-06\">LC-06</a> (open)</li><li><a class=\"wl\" href=\"#LC-07\">LC-07</a> (intersections)</li></ul><h3>Predictions from here</h3><ul><li>none</li></ul><p>Public: <a href=\"https://s6ygleee.github.io/torus-node/logic-chain.html#LC-04\">LC-04</a> · Track: P0-03</p>",
+   "links": [
+    "LC-02",
+    "LC-05",
+    "LC-06",
+    "LC-07"
+   ],
+   "backlinks": [
+    "00 Start here",
+    "LC-02",
+    "LC-05",
+    "LC-06",
+    "LC-07"
+   ]
+  },
+  {
+   "id": "LC-05",
+   "title": "LC-05 OS reconstruction to Lorentz",
+   "kind": "chain-step",
+   "status": "conditional",
+   "importance": "high",
+   "tags": [
+    "status/conditional",
+    "importance/high",
+    "chain/step"
+   ],
+   "html": "<h2>LC-05 OS reconstruction to Lorentz</h2><p>Under stated premises: Lorentz signature, an Einstein-Hilbert term and the static-limit laws. Confinement follows from a vortex condition.</p><h3>Evidence and limits</h3><p>Requires physical reflection positivity and the model-specific Osterwalder-Schrader premise package.</p><h3>Branches</h3><p>If the premises fail, this segment stays conditional.</p><h3>Depends on</h3><ul><li><a class=\"wl\" href=\"#LC-04\">LC-04</a> (OS premises)</li></ul><h3>Leads to</h3><ul><li>none</li></ul><h3>Predictions from here</h3><ul><li><a class=\"wl\" href=\"#PRED-009\">PRED-009</a></li></ul><p>Public: <a href=\"https://s6ygleee.github.io/torus-node/logic-chain.html#LC-05\">LC-05</a> · Track: P1-02</p>",
+   "links": [
+    "LC-04",
+    "PRED-009"
+   ],
+   "backlinks": [
+    "00 Start here",
+    "LC-04",
+    "PRED-009"
+   ]
+  },
+  {
+   "id": "LC-06",
+   "title": "LC-06 Open gates",
+   "kind": "chain-step",
+   "status": "open",
+   "importance": "critical",
+   "tags": [
+    "status/open",
+    "importance/critical",
+    "chain/step"
+   ],
+   "html": "<h2>LC-06 Open gates</h2><p>Items the manuscript states as open.</p><h3>Evidence and limits</h3><p>SU(2) results do not transfer to SU(3) without a theorem; the source-to-Wilson universality bridge is open.</p><h3>Branches</h3><p>The numerical outputs below do not assume these gates are passed.</p><h3>Depends on</h3><ul><li><a class=\"wl\" href=\"#LC-04\">LC-04</a> (open)</li></ul><h3>Leads to</h3><ul><li>none</li></ul><h3>Predictions from here</h3><ul><li>none</li></ul><p>Public: <a href=\"https://s6ygleee.github.io/torus-node/logic-chain.html#LC-06\">LC-06</a> · Track: P1-07</p>",
+   "links": [
+    "LC-04"
+   ],
+   "backlinks": [
+    "00 Start here",
+    "LC-04"
+   ]
+  },
+  {
+   "id": "LC-07",
+   "title": "LC-07 Vacuum catalogue",
+   "kind": "chain-step",
+   "status": "proved",
+   "importance": "medium",
+   "tags": [
+    "status/proved",
+    "importance/medium",
+    "chain/step"
+   ],
+   "html": "<h2>LC-07 Vacuum catalogue</h2><p>Exhaustive integer enumeration of winding data: intersections, tadpoles, anomalies, Yukawa couplings.</p><h3>Evidence and limits</h3><p>sin^2 theta_W and alpha_3/alpha_2 were used as catalogue filters and are not counted as predictions.</p><h3>Branches</h3><p>BR-2: fixed reference moduli (V1) or observationally constrained moduli.</p><h3>Depends on</h3><ul><li><a class=\"wl\" href=\"#LC-04\">LC-04</a> (intersections)</li></ul><h3>Leads to</h3><ul><li><a class=\"wl\" href=\"#LC-08\">LC-08</a> (measured inputs)</li><li><a class=\"wl\" href=\"#LC-10\">LC-10</a> (fixed moduli)</li></ul><h3>Predictions from here</h3><ul><li>none</li></ul><p>Public: <a href=\"https://s6ygleee.github.io/torus-node/logic-chain.html#LC-07\">LC-07</a> · Track: P1-05</p>",
+   "links": [
+    "LC-04",
+    "LC-08",
+    "LC-10"
+   ],
+   "backlinks": [
+    "00 Start here",
+    "LC-04",
+    "LC-08",
+    "LC-10"
+   ]
+  },
+  {
+   "id": "LC-08",
+   "title": "LC-08 Constrained moduli",
+   "kind": "chain-step",
+   "status": "conditional",
+   "importance": "high",
+   "tags": [
+    "status/conditional",
+    "importance/high",
+    "chain/step"
+   ],
+   "html": "<h2>LC-08 Constrained moduli</h2><p>Moduli are constrained by measured couplings, a running prescription, a Higgs-stability boundary and a Yukawa rule.</p><h3>Evidence and limits</h3><p>Exact matching solutions exist in all ten classes; inside a class the solution set is two-dimensional. Finite-precision existence calculation, not interval certified.</p><h3>Branches</h3><p>BR-3: the held-out Planck-mass relation selects one class (row V11).</p><h3>Depends on</h3><ul><li><a class=\"wl\" href=\"#LC-07\">LC-07</a> (measured inputs)</li></ul><h3>Leads to</h3><ul><li><a class=\"wl\" href=\"#LC-09\">LC-09</a> (Planck-mass test)</li></ul><h3>Predictions from here</h3><ul><li>none</li></ul><p>Public: <a href=\"https://s6ygleee.github.io/torus-node/logic-chain.html#LC-08\">LC-08</a> · Track: P1-06</p>",
+   "links": [
+    "LC-07",
+    "LC-09"
+   ],
+   "backlinks": [
+    "00 Start here",
+    "LC-07",
+    "LC-09"
+   ]
+  },
+  {
+   "id": "LC-09",
+   "title": "LC-09 Selected class V11",
+   "kind": "chain-step",
+   "status": "conditional",
+   "importance": "high",
+   "tags": [
+    "status/conditional",
+    "importance/high",
+    "chain/step"
+   ],
+   "html": "<h2>LC-09 Selected class V11</h2><p>The only class in which the gravity-gauge relation (N_b = 5, n_f = 4 fixed in advance) reproduces the observed Planck mass.</p><h3>Evidence and limits</h3><p>Reproduced for about half of the gauge-matched points of that class. The selected point is fixed by data, not derived from the source.</p><h3>Branches</h3><p>BR-4 top-mass option, BR-5 Yukawa rule and BR-6 cosmological history split below this node.</p><h3>Depends on</h3><ul><li><a class=\"wl\" href=\"#LC-08\">LC-08</a> (Planck-mass test)</li></ul><h3>Leads to</h3><ul><li>none</li></ul><h3>Predictions from here</h3><ul><li><a class=\"wl\" href=\"#PRED-002\">PRED-002</a></li><li><a class=\"wl\" href=\"#PRED-003\">PRED-003</a></li><li><a class=\"wl\" href=\"#PRED-005\">PRED-005</a></li><li><a class=\"wl\" href=\"#PRED-010\">PRED-010</a></li><li><a class=\"wl\" href=\"#PRED-011\">PRED-011</a></li><li><a class=\"wl\" href=\"#PRED-012\">PRED-012</a></li></ul><p>Public: <a href=\"https://s6ygleee.github.io/torus-node/logic-chain.html#LC-09\">LC-09</a> · Track: P0-05</p>",
+   "links": [
+    "LC-08",
+    "PRED-002",
+    "PRED-003",
+    "PRED-005",
+    "PRED-010",
+    "PRED-011",
+    "PRED-012"
+   ],
+   "backlinks": [
+    "00 Start here",
+    "LC-08",
+    "PRED-002",
+    "PRED-003",
+    "PRED-005",
+    "PRED-010",
+    "PRED-011",
+    "PRED-012"
+   ]
+  },
+  {
+   "id": "LC-10",
+   "title": "LC-10 Fixed reference V1",
+   "kind": "chain-step",
+   "status": "internal",
+   "importance": "medium",
+   "tags": [
+    "status/internal",
+    "importance/medium",
+    "chain/step"
+   ],
+   "html": "<h2>LC-10 Fixed reference V1</h2><p>Benchmark vacuum at fixed reference moduli; not a uniquely selected physical vacuum.</p><h3>Evidence and limits</h3><p>Only V1 passes the fixed-reference stability test, but every class has stable points once moduli vary, so stability alone does not select V1.</p><h3>Branches</h3><p>Assumes a contracting history that keeps the axion angle uniform.</p><h3>Depends on</h3><ul><li><a class=\"wl\" href=\"#LC-07\">LC-07</a> (fixed moduli)</li></ul><h3>Leads to</h3><ul><li>none</li></ul><h3>Predictions from here</h3><ul><li><a class=\"wl\" href=\"#PRED-001\">PRED-001</a></li><li><a class=\"wl\" href=\"#PRED-004\">PRED-004</a></li><li><a class=\"wl\" href=\"#PRED-006\">PRED-006</a></li><li><a class=\"wl\" href=\"#PRED-007\">PRED-007</a></li><li><a class=\"wl\" href=\"#PRED-008\">PRED-008</a></li></ul><p>Public: <a href=\"https://s6ygleee.github.io/torus-node/logic-chain.html#LC-10\">LC-10</a> · Track: P0-05</p>",
+   "links": [
+    "LC-07",
+    "PRED-001",
+    "PRED-004",
+    "PRED-006",
+    "PRED-007",
+    "PRED-008"
+   ],
+   "backlinks": [
+    "00 Start here",
+    "LC-07",
+    "PRED-001",
+    "PRED-004",
+    "PRED-006",
+    "PRED-007",
+    "PRED-008"
+   ]
+  },
+  {
+   "id": "PRED-001",
+   "title": "PRED-001 m_t <= 172.89 GeV",
+   "kind": "prediction",
+   "status": "consistent",
+   "importance": "",
+   "tags": [
+    "status/consistent",
+    "chain/prediction"
+   ],
+   "html": "<h2>PRED-001 m_t &lt;= 172.89 GeV</h2><p>Route: V1 · from <a class=\"wl\" href=\"#LC-10\">LC-10</a></p><table><tr><td>Model value</td><td>&lt;= 172.89 GeV at alpha_s = 0.1180; +-0.32 GeV per +-0.0009</td></tr><tr><td>Comparison</td><td>172.57 +- 0.29 GeV cited in the manuscript (margin 1.1 sigma). A 2026 pole-mass fit gives 172.80 +- 0.26 GeV; pole and direct masses differ in definition.</td></tr><tr><td>Verdict</td><td>Consistent; margin narrowing</td></tr><tr><td>Conditions</td><td>LHC top-mass measurements continue.</td></tr></table><h3>Experiments</h3><ul><li><a class=\"wl\" href=\"#EXP-TOP\">EXP-TOP</a></li></ul><p>Public: <a href=\"https://s6ygleee.github.io/torus-node/logic-chain.html#PRED-001\">PRED-001</a></p>",
+   "links": [
+    "EXP-TOP",
+    "LC-10"
+   ],
+   "backlinks": [
+    "00 Start here",
+    "LC-10",
+    "EXP-TOP"
+   ]
+  },
+  {
+   "id": "PRED-002",
+   "title": "PRED-002 m_t <= 173.0-173.9 GeV",
+   "kind": "prediction",
+   "status": "consistent",
+   "importance": "",
+   "tags": [
+    "status/consistent",
+    "chain/prediction"
+   ],
+   "html": "<h2>PRED-002 m_t &lt;= 173.0-173.9 GeV</h2><p>Route: V11, option (b) · from <a class=\"wl\" href=\"#LC-09\">LC-09</a></p><table><tr><td>Model value</td><td>&lt;= 173.0-173.9 GeV; tan beta 1.2-1.5</td></tr><tr><td>Comparison</td><td>172.57 +- 0.29 GeV</td></tr><tr><td>Verdict</td><td>Consistent</td></tr><tr><td>Conditions</td><td>Assumes a heavy-state threshold at M* (plausible, not proved).</td></tr></table><h3>Experiments</h3><ul><li><a class=\"wl\" href=\"#EXP-TOP\">EXP-TOP</a></li></ul><p>Public: <a href=\"https://s6ygleee.github.io/torus-node/logic-chain.html#PRED-002\">PRED-002</a></p>",
+   "links": [
+    "EXP-TOP",
+    "LC-09"
+   ],
+   "backlinks": [
+    "00 Start here",
+    "LC-09",
+    "EXP-TOP"
+   ]
+  },
+  {
+   "id": "PRED-003",
+   "title": "PRED-003 m_t <= 174.31 GeV",
+   "kind": "prediction",
+   "status": "consistent",
+   "importance": "",
+   "tags": [
+    "status/consistent",
+    "chain/prediction"
+   ],
+   "html": "<h2>PRED-003 m_t &lt;= 174.31 GeV</h2><p>Route: V11, option (a) · from <a class=\"wl\" href=\"#LC-09\">LC-09</a></p><table><tr><td>Model value</td><td>&lt;= 174.31 GeV</td></tr><tr><td>Comparison</td><td>172.57 +- 0.29 GeV</td></tr><tr><td>Verdict</td><td>Consistent</td></tr><tr><td>Conditions</td><td>Assumes the unproved global lower bound M* &gt;= 5.906e8 GeV.</td></tr></table><h3>Experiments</h3><ul><li><a class=\"wl\" href=\"#EXP-TOP\">EXP-TOP</a></li></ul><p>Public: <a href=\"https://s6ygleee.github.io/torus-node/logic-chain.html#PRED-003\">PRED-003</a></p>",
+   "links": [
+    "EXP-TOP",
+    "LC-09"
+   ],
+   "backlinks": [
+    "00 Start here",
+    "LC-09",
+    "EXP-TOP"
+   ]
+  },
+  {
+   "id": "PRED-004",
+   "title": "PRED-004 Axion 358 micro-eV, E/N = 2/3",
+   "kind": "prediction",
+   "status": "untested",
+   "importance": "",
+   "tags": [
+    "status/untested",
+    "chain/prediction"
+   ],
+   "html": "<h2>PRED-004 Axion 358 micro-eV, E/N = 2/3</h2><p>Route: V1 · from <a class=\"wl\" href=\"#LC-10\">LC-10</a></p><table><tr><td>Model value</td><td>m_a about 358 micro-eV with f_a = M*</td></tr><tr><td>Comparison</td><td>Quoted ADMX and HAYSTAC searches cover other masses; 358 micro-eV lies in the proposed MADMAX range (40-400 micro-eV).</td></tr><tr><td>Verdict</td><td>Untested</td></tr><tr><td>Conditions</td><td>MADMAX full-scale reach is planned after installation during LHC Long Shutdown 3; no exclusion is claimed.</td></tr></table><h3>Experiments</h3><ul><li><a class=\"wl\" href=\"#EXP-MADMAX\">EXP-MADMAX</a></li><li><a class=\"wl\" href=\"#EXP-ALPHA\">EXP-ALPHA</a></li></ul><p>Public: <a href=\"https://s6ygleee.github.io/torus-node/logic-chain.html#PRED-004\">PRED-004</a></p>",
+   "links": [
+    "EXP-ALPHA",
+    "EXP-MADMAX",
+    "LC-10"
+   ],
+   "backlinks": [
+    "00 Start here",
+    "LC-10",
+    "EXP-ALPHA",
+    "EXP-MADMAX"
+   ]
+  },
+  {
+   "id": "PRED-005",
+   "title": "PRED-005 Axion ~0.1 neV as dark matter",
+   "kind": "prediction",
+   "status": "untested",
+   "importance": "",
+   "tags": [
+    "status/untested",
+    "chain/prediction"
+   ],
+   "html": "<h2>PRED-005 Axion ~0.1 neV as dark matter</h2><p>Route: V11 · from <a class=\"wl\" href=\"#LC-09\">LC-09</a></p><table><tr><td>Model value</td><td>m_a about 0.1 neV; theta_i about 1.6e-3 declared as initial data</td></tr><tr><td>Comparison</td><td>The manuscript infers no exclusion or sensitivity at this mass.</td></tr><tr><td>Verdict</td><td>Untested</td></tr><tr><td>Conditions</td><td>The dark-matter statement is conditional on the declared initial angle.</td></tr></table><h3>Experiments</h3><ul><li>none listed</li></ul><p>Public: <a href=\"https://s6ygleee.github.io/torus-node/logic-chain.html#PRED-005\">PRED-005</a></p>",
+   "links": [
+    "LC-09"
+   ],
+   "backlinks": [
+    "00 Start here",
+    "LC-09"
+   ]
+  },
+  {
+   "id": "PRED-006",
+   "title": "PRED-006 alpha, G vary with same sign",
+   "kind": "prediction",
+   "status": "consistent",
+   "importance": "",
+   "tags": [
+    "status/consistent",
+    "chain/prediction"
+   ],
+   "html": "<h2>PRED-006 alpha, G vary with same sign</h2><p>Route: V1 · from <a class=\"wl\" href=\"#LC-10\">LC-10</a></p><table><tr><td>Model value</td><td>ratio 1.04, 1.69 or 2.86; Delta alpha / alpha about k sqrt</td><td>Omega_k</td><td></td></tr><tr><td>Comparison</td><td>ESPRESSO 1.3 +- 1.4 ppm</td></tr><tr><td>Verdict</td><td>Consistent; weak discrimination</td></tr><tr><td>Conditions</td><td>Present precision does not discriminate.</td></tr></table><h3>Experiments</h3><ul><li><a class=\"wl\" href=\"#EXP-ESPRESSO\">EXP-ESPRESSO</a></li></ul><p>Public: <a href=\"https://s6ygleee.github.io/torus-node/logic-chain.html#PRED-006\">PRED-006</a></p>",
+   "links": [
+    "EXP-ESPRESSO",
+    "LC-10"
+   ],
+   "backlinks": [
+    "00 Start here",
+    "LC-10",
+    "EXP-ESPRESSO"
+   ]
+  },
+  {
+   "id": "PRED-007",
+   "title": "PRED-007 alpha sky dipole with a G dipole",
+   "kind": "prediction",
+   "status": "untested",
+   "importance": "",
+   "tags": [
+    "status/untested",
+    "chain/prediction"
+   ],
+   "html": "<h2>PRED-007 alpha sky dipole with a G dipole</h2><p>Route: V1 · from <a class=\"wl\" href=\"#LC-10\">LC-10</a></p><table><tr><td>Model value</td><td>D_alpha about 3.1 k sqrt</td><td>Omega_k</td><td></td></tr><tr><td>Comparison</td><td>The disputed 1e-5 claim would need</td><td>Omega_k</td><td>about 1e-11 to 2e-10.</td></tr><tr><td>Verdict</td><td>Untested</td></tr><tr><td>Conditions</td><td>At the stated curvature bound 3e-12, D_alpha is 1.3-5.2e-6.</td></tr></table><h3>Experiments</h3><ul><li><a class=\"wl\" href=\"#EXP-ESPRESSO\">EXP-ESPRESSO</a></li></ul><p>Public: <a href=\"https://s6ygleee.github.io/torus-node/logic-chain.html#PRED-007\">PRED-007</a></p>",
+   "links": [
+    "EXP-ESPRESSO",
+    "LC-10"
+   ],
+   "backlinks": [
+    "00 Start here",
+    "LC-10",
+    "EXP-ESPRESSO"
+   ]
+  },
+  {
+   "id": "PRED-008",
+   "title": "PRED-008 Second Higgs doublet ~1.6e10 GeV",
+   "kind": "prediction",
+   "status": "untested",
+   "importance": "",
+   "tags": [
+    "status/untested",
+    "chain/prediction"
+   ],
+   "html": "<h2>PRED-008 Second Higgs doublet ~1.6e10 GeV</h2><p>Route: V1 · from <a class=\"wl\" href=\"#LC-10\">LC-10</a></p><table><tr><td>Model value</td><td>tan beta about 1.0-1.2</td></tr><tr><td>Comparison</td><td>Not directly accessible</td></tr><tr><td>Verdict</td><td>Not testable now</td></tr><tr><td>Conditions</td><td>Beyond collider reach.</td></tr></table><h3>Experiments</h3><ul><li>none listed</li></ul><p>Public: <a href=\"https://s6ygleee.github.io/torus-node/logic-chain.html#PRED-008\">PRED-008</a></p>",
+   "links": [
+    "LC-10"
+   ],
+   "backlinks": [
+    "00 Start here",
+    "LC-10"
+   ]
+  },
+  {
+   "id": "PRED-009",
+   "title": "PRED-009 BH entropy ratio 1.05 +- 0.08",
+   "kind": "prediction",
+   "status": "internal",
+   "importance": "",
+   "tags": [
+    "status/internal",
+    "chain/prediction"
+   ],
+   "html": "<h2>PRED-009 BH entropy ratio 1.05 +- 0.08</h2><p>Route: induced G · from <a class=\"wl\" href=\"#LC-05\">LC-05</a></p><table><tr><td>Model value</td><td>1.05 +- 0.08</td></tr><tr><td>Comparison</td><td>Internal consistency check</td></tr><tr><td>Verdict</td><td>Consistent</td></tr><tr><td>Conditions</td><td>Finite-volume fit, not an exact theorem.</td></tr></table><h3>Experiments</h3><ul><li>none listed</li></ul><p>Public: <a href=\"https://s6ygleee.github.io/torus-node/logic-chain.html#PRED-009\">PRED-009</a></p>",
+   "links": [
+    "LC-05"
+   ],
+   "backlinks": [
+    "00 Start here",
+    "LC-05"
+   ]
+  },
+  {
+   "id": "PRED-010",
+   "title": "PRED-010 Quark masses and CKM",
+   "kind": "prediction",
+   "status": "failed",
+   "importance": "",
+   "tags": [
+    "status/failed",
+    "chain/prediction"
+   ],
+   "html": "<h2>PRED-010 Quark masses and CKM</h2><p>Route: V11 · from <a class=\"wl\" href=\"#LC-09\">LC-09</a></p><table><tr><td>Model value</td><td>Not reproduced</td></tr><tr><td>Comparison</td><td>Pre-registered criterion: chi^2 = 373, fails</td></tr><tr><td>Verdict</td><td>Not reproduced</td></tr><tr><td>Conditions</td><td>The quark layer is exhausted within the declared vacuum templates.</td></tr></table><h3>Experiments</h3><ul><li>none listed</li></ul><p>Public: <a href=\"https://s6ygleee.github.io/torus-node/logic-chain.html#PRED-010\">PRED-010</a></p>",
+   "links": [
+    "LC-09"
+   ],
+   "backlinks": [
+    "00 Start here",
+    "LC-09"
+   ]
+  },
+  {
+   "id": "PRED-011",
+   "title": "PRED-011 Neutrino masses and PMNS",
+   "kind": "prediction",
+   "status": "failed",
+   "importance": "",
+   "tags": [
+    "status/failed",
+    "chain/prediction"
+   ],
+   "html": "<h2>PRED-011 Neutrino masses and PMNS</h2><p>Route: V11 · from <a class=\"wl\" href=\"#LC-09\">LC-09</a></p><table><tr><td>Model value</td><td>Leading-order mixing is a permutation (0 or 90 degrees)</td></tr><tr><td>Comparison</td><td>Observed large mixing angles are not produced at leading order.</td></tr><tr><td>Verdict</td><td>No prediction</td></tr><tr><td>Conditions</td><td>Outside the present predictive scope.</td></tr></table><h3>Experiments</h3><ul><li>none listed</li></ul><p>Public: <a href=\"https://s6ygleee.github.io/torus-node/logic-chain.html#PRED-011\">PRED-011</a></p>",
+   "links": [
+    "LC-09"
+   ],
+   "backlinks": [
+    "00 Start here",
+    "LC-09"
+   ]
+  },
+  {
+   "id": "PRED-012",
+   "title": "PRED-012 Charged-lepton mass ratios",
+   "kind": "prediction",
+   "status": "internal",
+   "importance": "",
+   "tags": [
+    "status/internal",
+    "chain/prediction"
+   ],
+   "html": "<h2>PRED-012 Charged-lepton mass ratios</h2><p>Route: V11, overlap rule · from <a class=\"wl\" href=\"#LC-09\">LC-09</a></p><table><tr><td>Model value</td><td>kappa_2 about 0.5724, w about 0.2429</td></tr><tr><td>Comparison</td><td>Fitted to observed ratios</td></tr><tr><td>Verdict</td><td>Input fit</td></tr><tr><td>Conditions</td><td>Uniqueness in the separation y is not established.</td></tr></table><h3>Experiments</h3><ul><li>none listed</li></ul><p>Public: <a href=\"https://s6ygleee.github.io/torus-node/logic-chain.html#PRED-012\">PRED-012</a></p>",
+   "links": [
+    "LC-09"
+   ],
+   "backlinks": [
+    "00 Start here",
+    "LC-09"
+   ]
+  }
+ ]
+}
