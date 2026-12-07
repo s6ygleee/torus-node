@@ -182,7 +182,12 @@ def render(data: dict) -> None:
         path = ROOT / relative
         text = path.read_text(encoding="utf-8")
         text = re.sub(r'https://doi\.org/10\.20944/preprints202611\.0941\.v\d+', preprint_link, text)
-        text = re.sub(r'https://doi\.org/10\.5281/zenodo\.\d+', software_doi_url, text)
+        # Only the latest-version DOI is refreshed; the concept DOI and earlier
+        # version DOIs are protected references and must survive every run.
+        keep = {"https://doi.org/" + s["concept_doi"]} if s.get("concept_doi") else set()
+        keep.add("https://doi.org/10.5281/zenodo.23863514")
+        text = re.sub(r'https://doi\.org/10\.5281/zenodo\.\d+',
+                      lambda m: m.group(0) if m.group(0) in keep else software_doi_url, text)
         path.write_text(text, encoding="utf-8")
 
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
