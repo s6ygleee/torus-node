@@ -27,6 +27,19 @@
       "supplements": []
     },
     {
+      "id": "hp-24890913",
+      "kind": "paper",
+      "doi": "10.5281/zenodo.24890913",
+      "family": "10.5281/zenodo.24651294",
+      "date": "2026-12-06",
+      "version": "2.1",
+      "title": "A geometric and physical model for the Hilbert–Polya operator: the torus-node vacuum, the rate of realization and shape resonances",
+      "authors": [
+        "Lee, Youngik (Tom)"
+      ],
+      "supplements": []
+    },
+    {
       "id": "hp-24657363",
       "kind": "software",
       "doi": "10.5281/zenodo.24657363",
@@ -49,6 +62,21 @@
       "date": "2026-12-02",
       "version": "1.1.0",
       "title": "Hilbert-Polya operator in the torus-node model: partial Lean 4 formalization, reproduction scripts and interval certificates (v1.1.0)",
+      "authors": [
+        "Lee, Youngik (Tom)"
+      ],
+      "supplements": [
+        "10.5281/zenodo.24651295"
+      ]
+    },
+    {
+      "id": "hp-24890768",
+      "kind": "software",
+      "doi": "10.5281/zenodo.24890768",
+      "family": "10.5281/zenodo.24657362",
+      "date": "2026-12-06",
+      "version": "1.1.1",
+      "title": "Hilbert-Polya operator in the torus-node model: partial Lean 4 formalization, reproduction scripts and interval certificates (v1.1.1)",
       "authors": [
         "Lee, Youngik (Tom)"
       ],

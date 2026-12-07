@@ -18,12 +18,12 @@
     "doi": "10.5281/zenodo.24229820",
     "concept_doi": "10.5281/zenodo.23863513",
     "published_at": "2026-11-14T20:31:04.017494Z",
-    "modified_at": "2026-11-14T20:31:04.134249Z",
+    "modified_at": "2026-12-06T13:45:33.590371Z",
     "github_release_url": "https://github.com/s6ygleee/torus-node-lean4/releases/tag/v1.1.0",
     "repository_url": "https://github.com/s6ygleee/torus-node-lean4",
     "authors": [
       "Lee, Youngik (Tom)"
     ]
   },
-  "last_content_update": "2026-11-30"
+  "last_content_update": "2026-12-07"
 }

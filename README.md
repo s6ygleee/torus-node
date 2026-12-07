@@ -26,7 +26,7 @@ The current manuscript describes a finite conditional model. The unrestricted Po
 - Latest preprint: Version 2, posted 2026-11-16 (not peer reviewed): <https://www.preprints.org/manuscript/202611.0941>
 - Lean 4 and reproducibility repository: <https://github.com/s6ygleee/torus-node-lean4>
 - Archived Lean release: Version 1.1.0, published 2026-11-14 20:31 UTC: <https://doi.org/10.5281/zenodo.24229820>
-- Lean release concept DOI, resolving to the latest published version: <https://doi.org/10.5281/zenodo.23863513>
+- Lean release concept DOI, resolving to the latest published version: <https://doi.org/10.5281/zenodo.24229820>
 
 The originally supplied Zenodo identifier `10.5281/zenodo.23819696` returned “persistent identifier is not registered” when checked on 2026-11-15, so it is not presented as a publication on this site.
 
