@@ -42,7 +42,8 @@ jobs:
       - name: Check the public Obsidian vault matches the public data
         run: |
           python tools/export_obsidian_vault.py .
-          git diff --exit-code -- obsidian-vault assets/downloads
+          python tools/build_notes_data.py
+          git diff --exit-code -- obsidian-vault assets/downloads data/public/notes.json
 
       - name: Verify static catalog pages
         run: python scripts/render_public_catalog.py --check

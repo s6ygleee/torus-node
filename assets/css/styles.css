@@ -876,3 +876,14 @@ details.more { margin-top: .6rem; }
 details.more summary { cursor: pointer; color: var(--cyan-soft); font-size: .9rem; }
 .concept-visual img { aspect-ratio: auto; object-fit: contain; }
 @media (max-width: 760px) { .concept-visual img { aspect-ratio: auto; } }
+/* Live work board (mirror of the maintainer board) */
+.work-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+.wb-col { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: .8rem; }
+.wb-col h3 { font: 700 .78rem Inter, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 .6rem; }
+.wb-card { display: grid; gap: .15rem; padding: .6rem .7rem; margin-bottom: .5rem; border: 1px solid var(--line); border-left: 3px solid var(--muted); border-radius: 8px; color: var(--ink); text-decoration: none; }
+.wb-card:hover { border-color: var(--cyan); }
+.wb-card b { font-size: .82rem; color: var(--cyan-soft); }
+.wb-card span { font-size: .88rem; line-height: 1.35; }
+.wb-card small { color: var(--muted); font-size: .75rem; }
+.wb-card.prio-urgent { border-left-color: var(--rose); } .wb-card.prio-high { border-left-color: var(--gold); } .wb-card.prio-medium { border-left-color: var(--cyan); }
+@media (max-width: 900px) { .work-board { grid-template-columns: minmax(0, 1fr); } }
