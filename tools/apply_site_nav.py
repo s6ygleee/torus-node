@@ -23,7 +23,10 @@ SECTIONS = [
 SKIP = {"404.html"}
 NAV_RE = re.compile(r'<nav class="site-nav"[^>]*>.*?</nav>', re.S)
 MAP_RE = re.compile(r'\s*<!-- sitemap:start -->.*?<!-- sitemap:end -->', re.S)
-FOOTER_RE = re.compile(r'(<footer class="site-footer"><div class="shell">)')
+TABS_RE = re.compile(r'\s*<!-- tabs:start -->.*?<!-- tabs:end -->', re.S)
+HEADER_END_RE = re.compile(r'(<header class="site-header">.*?</header>)', re.S)
+SCRIPT = '<script src="assets/js/page-index.js" defer></script>'
+FULL_FOOTER_RE = re.compile(r'<footer class="site-footer">.*?</footer>', re.S)
 
 
 def section_of(page):
@@ -43,12 +46,32 @@ def nav_html(page):
 
 
 def sitemap_html():
-    cols = []
+    rows = []
     for label, _, pages in SECTIONS:
-        items = ''.join(f'<li><a href="{p}">{t}</a></li>' for p, t in pages)
-        cols.append(f'<div><h2>{label}</h2><ul>{items}</ul></div>')
+        links = ' '.join(f'<a href="{p}">{t}</a>' for p, t in pages)
+        rows.append(f'<p><b>{label}</b> {links}</p>')
+    rows.append('<p><b>Tools</b> <a href="https://github.com/s6ygleee/torus-node">GitHub</a> '
+                '<a href="assets/downloads/torus-node-public-vault.zip">Obsidian vault</a> '
+                '<a href="workflow.html#team-tools">Linear</a></p>')
     return ('\n<!-- sitemap:start --><nav class="footer-sitemap" aria-label="Site map">'
-            + ''.join(cols) + '</nav><!-- sitemap:end -->')
+            + ''.join(rows) + '</nav><!-- sitemap:end -->')
+
+
+def footer_html():
+    return ('<footer class="site-footer"><div class="shell">' + sitemap_html() +
+            '\n<div class="footer-note"><span>&copy; <span data-year></span> Youngik (Tom) Lee · Independent theoretical research; '
+            'no unverified affiliations or endorsements.</span><span><a href="data/public/logic-chain.json">Public data</a> · '
+            '<a href="https://github.com/s6ygleee/torus-node">Source</a> · <a href="CITATION.cff">Cite</a></span></div>'
+            '</div></footer>')
+
+
+def tabs_html(page):
+    for label, _, pages in SECTIONS:
+        names = [p for p, _ in pages]
+        if page in names:
+            links = ''.join(f'<a href="{p}"' + (' aria-current="page"' if p == page else '') + f'>{t}</a>' for p, t in pages)
+            return f'\n<!-- tabs:start --><nav class="section-tabs" aria-label="{label} pages"><div class="shell">{links}</div></nav><!-- tabs:end -->'
+    return ''
 
 
 def pages():
@@ -58,16 +81,23 @@ def pages():
 def apply(check_only=False):
     drift = []
     for path in pages():
-        text = path.read_bytes().decode('utf-8')
+        raw = path.read_bytes().decode('utf-8')
+        text = raw.replace('\r\n', '\n')
         new = text
         if NAV_RE.search(new):
             new = NAV_RE.sub(lambda _: nav_html(path.name), new, count=1)
         new = MAP_RE.sub('', new)
-        if FOOTER_RE.search(new):
-            new = FOOTER_RE.sub(lambda m: m.group(1) + sitemap_html(), new, count=1)
+        new = TABS_RE.sub('', new)
+        tabs = tabs_html(path.name)
+        if tabs and HEADER_END_RE.search(new):
+            new = HEADER_END_RE.sub(lambda m: m.group(1) + tabs, new, count=1)
+        if SCRIPT not in new and '</head>' in new:
+            new = new.replace('</head>', '  ' + SCRIPT + '\n</head>', 1)
+        new = FULL_FOOTER_RE.sub(lambda _: footer_html(), new, count=1)
         if new != text:
             drift.append(path.name)
-            if not check_only:
+        if new != raw and not check_only:
+            if True:
                 path.write_bytes(new.encode('utf-8'))
     return drift
 

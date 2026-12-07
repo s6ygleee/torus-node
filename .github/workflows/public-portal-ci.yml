@@ -39,6 +39,10 @@ jobs:
         run: python scripts/validate_logic_chain.py
       - name: Check one navigation and site map on every page
         run: python tools/apply_site_nav.py --check
+      - name: Check the public Obsidian vault matches the public data
+        run: |
+          python tools/export_obsidian_vault.py .
+          git diff --exit-code -- obsidian-vault assets/downloads
 
       - name: Verify static catalog pages
         run: python scripts/render_public_catalog.py --check
