@@ -1,0 +1,17 @@
+{
+  "id": "SUB-2026-001",
+  "kind": "computation",
+  "title": "Recompute the V1 axion mass benchmark",
+  "targets": ["PRED-004"],
+  "submitter": "s6ygleee",
+  "license": "CC-BY-4.0",
+  "ai_assistance": "Script drafted with AI assistance and checked by hand against the relation and table row in preprint v2.",
+  "claim": "With f_a = M* = 1.59e10 GeV and m_a = 5.70 micro-eV x 1e12 GeV / f_a, the V1 axion mass is 358.5 micro-eV, matching the tabulated 358 micro-eV.",
+  "limitations": "Calibration example for the submission gate. Reproduces arithmetic only; does not test the identification f_a = M*, the QCD coefficient uncertainty, or any experiment.",
+  "computation": {
+    "command": ["python", "run.py"],
+    "timeout_seconds": 60,
+    "output": "result.json",
+    "expected": [{"name": "m_a_micro_eV", "value": 358.0, "tolerance": 1.0}]
+  }
+}
