@@ -903,3 +903,4 @@ details.more summary { cursor: pointer; color: var(--cyan-soft); font-size: .9re
 .story em { grid-column: 2; font-style: normal; color: var(--muted); font-size: .86rem; line-height: 1.35; }
 .story span { grid-column: 3; grid-row: 1 / span 2; color: var(--st); font-size: .78rem; font-weight: 700; text-align: right; white-space: nowrap; }
 @media (max-width: 560px) { .story span { grid-column: 2; grid-row: auto; text-align: left; } }
+.concept-visual picture { display: block; }
