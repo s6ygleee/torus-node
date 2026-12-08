@@ -75,5 +75,21 @@ class SubmissionGateTests(unittest.TestCase):
             self.assertTrue(any("sorryAx" in e for e in errors))
 
 
+class LeanScanCommentTests(unittest.TestCase):
+    def test_words_inside_comments_are_not_flagged(self):
+        m = {k: v for k, v in computation().items() if k != "computation"}
+        m.update(kind="lean", lean={"repository": "https://github.com/example/repo", "commit": "b" * 40,
+                                    "build_targets": ["Pkg.Mod"], "declarations": ["Pkg.thm"]})
+        with tempfile.TemporaryDirectory() as tmp:
+            path = make(tmp, m)
+            src = Path(tmp) / "src"
+            (src / "lean" / "Pkg").mkdir(parents=True)
+            (src / "lean" / "Pkg" / "Mod.lean").write_text(
+                "/- This module has no sorry.\naxiom-free by design -/\ntheorem thm : True := trivial -- not sorry\n", encoding="utf-8")
+            log = Path(tmp) / "axioms.log"
+            log.write_text("'Pkg.thm' does not depend on any axioms\n", encoding="utf-8")
+            self.assertEqual(cs.lean_scan(path, src, log), [])
+
+
 if __name__ == "__main__":
     unittest.main()
