@@ -161,6 +161,22 @@
       svg.querySelectorAll('.lc-n').forEach(g => g.classList.toggle('sel', g.dataset.id === id));
       panelFor(panel, by[id]);
     };
+    // Narrow screens: the same chain as a vertical list of steps with their outputs.
+    const mobile = document.querySelector('[data-lc-mobile]');
+    if (mobile) {
+      const card = (n, sub) => {
+        const b = el('button', undefined, 'lc-mcard' + (sub ? ' sub' : ''));
+        b.type = 'button';
+        b.style.borderLeftColor = color(n.status);
+        b.append(el('b', n.id + ' ' + n.title), el('span', NAME[n.status] + (n.importance ? ' · ' + n.importance : '') + (n.verdict ? ' · ' + n.verdict : '')));
+        b.addEventListener('click', () => { show(n.id); panel.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+        return b;
+      };
+      const preds = id => data.predictions.filter(p => p.from === id).map(p => card(by[p.id], true));
+      const order = ['LC-01', 'LC-02', 'LC-03', 'LC-04', 'LC-05', 'LC-06', 'LC-07', 'LC-08', 'LC-09', 'LC-10'];
+      mobile.replaceChildren(...order.filter(id => by[id]).flatMap(id => [card(by[id], false), ...preds(id)]),
+        el('p', 'Branch points: ' + data.junctions.map(j => j.id + ' ' + j.at).join(' · '), 'lc-mnote'));
+    }
     svg.addEventListener('click', e => { const g = e.target.closest('.lc-n'); if (g) show(g.dataset.id); });
     svg.addEventListener('keydown', e => {
       const g = e.target.closest('.lc-n');
