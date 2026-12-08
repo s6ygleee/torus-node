@@ -29,6 +29,7 @@
   <script src="assets/js/torus-lab.js" defer></script>
   <script src="assets/js/emergence-lab.js" defer></script>
   <script src="assets/js/branch-lab.js" defer></script>
+  <script src="assets/js/forces-lab.js" defer></script>
   <script src="assets/js/page-index.js" defer></script>
 </head>
 <body>
@@ -36,11 +37,70 @@
   <header class="site-header"><div class="shell nav-wrap">
     <a class="brand" href="index.html"><img src="assets/images/torus-node-mark.svg" alt=""><span>Torus-Node<small>Research Initiative</small></span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span></button>
-    <nav class="site-nav" id="site-nav" aria-label="Primary navigation"><a href="logic-chain.html">Logic Chain</a><a href="research.html">Theory</a><a href="lab.html" aria-current="page">Lab</a><a href="workflow.html">Participate</a><a href="publications.html">Records</a><a href="about.html">About</a></nav>
+    <nav class="site-nav" id="site-nav" aria-label="Primary navigation"><a href="logic-chain.html">Status</a><a href="research.html">Theory</a><a href="lab.html" aria-current="page">Lab</a><a href="workflow.html">Contribute</a><a href="publications.html">Records</a><a href="about.html">About</a></nav>
   </div></header>
 <!-- tabs:start --><nav class="section-tabs" aria-label="Lab pages"><div class="shell"><a href="lab.html" aria-current="page">Interactive lab</a></div></nav><!-- tabs:end -->
+<!-- purpose:start --><div class="page-purpose"><div class="shell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7 15h10"/></svg><p><b>Interactive calculations: how forces and gravity arise, and what each branch predicts.</b> <span>Change the inputs and watch the result update.</span></p></div></div><!-- purpose:end -->
   <main id="main">
-    <header class="page-hero"><div class="shell"><p class="breadcrumbs"><a href="index.html">Home</a> / Lab</p><p class="eyebrow">Educational visualization</p><h1>Interactive Torus-Node lab</h1><p class="lede"><strong>Branch explorer, torus geometry explorer and node-to-field explorer.</strong> Torus geometry explorer: Change the two radii and viewing angles of an elementary embedded torus. All computation stays in this browser; no input is sent to a server or AI.</p></div></header>
+    <header class="page-hero"><div class="shell"><p class="breadcrumbs"><a href="index.html">Home</a> / Lab</p><p class="eyebrow">Educational visualization</p><h1>Interactive Torus-Node lab</h1><p class="lede"><strong>Four interactive tools.</strong> See where forces and gravity come from, test what each branch predicts against experiments, then explore torus geometry and the node-to-field stages. All computation stays in this browser; no input is sent to a server or AI.</p></div></header>
+    <section class="section compact" id="forces" data-forces-lab><div class="shell">
+      <div class="section-head"><div><span class="kicker">See it happen</span><h2>Where forces and gravity come from</h2></div><p>Two live calculations, in plain steps. Each panel states which part is proved for the finite model and which is a declared choice or still open.</p></div>
+      <style>
+        .fl-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.2rem}
+        @media(max-width:900px){.fl-grid{grid-template-columns:minmax(0,1fr)}}
+        .fl-steps{counter-reset:s;list-style:none;padding:0;margin:.4rem 0 1rem;display:grid;gap:.45rem}
+        .fl-steps li{counter-increment:s;position:relative;padding-left:34px;font-size:.93rem;line-height:1.45}
+        .fl-steps li::before{content:counter(s);position:absolute;left:0;top:0;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--cyan);color:#08152a;font-weight:700;font-size:.8rem}
+        .fl-grid svg{display:block;width:100%;height:auto;color:var(--ink)}#fl-ab,#fl-ba{max-width:330px}
+        .fl-t{fill:var(--muted);font-size:11px}.fl-d{fill:#08152a;font-weight:700;font-size:13px}
+        .fl-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:.4rem 0}
+        .fl-row label{font-size:.85rem;color:var(--muted)}
+        .fl-row select,.fl-card select{width:100%;margin-top:.2rem}
+        .fl-block{cursor:pointer}.fl-block:hover{stroke-width:2}
+        .fl-verdict{margin:.6rem 0 0;padding:.6rem .8rem;border-radius:8px;font-size:.92rem;line-height:1.45;border-left:3px solid var(--muted);background:rgba(159,195,222,.08)}
+        .fl-verdict.diff{border-left-color:var(--green)}.fl-verdict.same{border-left-color:var(--gold)}
+        .fl-result{font:600 1.15rem Georgia,serif;margin:.3rem 0 0}.fl-sub{color:var(--muted);font-size:.85rem}
+        .fl-field-wrap{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:.8rem;align-items:center}
+        .fl-field-wrap canvas{width:100%;aspect-ratio:1;image-rendering:pixelated;border-radius:8px;border:1px solid var(--line)}
+        .fl-scope{font-size:.8rem;color:var(--muted);margin-top:.6rem}
+      </style>
+      <div class="fl-grid">
+        <article class="card fl-card">
+          <h3>Gauge forces: when the order of moves matters</h3>
+          <ol class="fl-steps">
+            <li>A node can step along four directions. A <b>history</b> is the order of the four steps: 24 possible orders.</li>
+            <li>Combine two histories. If doing A then B differs from B then A, the symmetry is <b>non-commuting</b>, the kind that carries the strong and weak forces.</li>
+            <li>The 24 histories split exactly into matrix blocks of size 1, 1, 2, 3, 3 (1 + 1 + 4 + 9 + 9 = 24). Each block size gives a symmetry group U(1), U(2) or U(3).</li>
+          </ol>
+          <div class="fl-row"><label>History A<select id="fl-a"></select></label><label>History B<select id="fl-b"></select></label></div>
+          <svg id="fl-ab" viewBox="0 0 200 52"></svg>
+          <svg id="fl-ba" viewBox="0 0 200 52"></svg>
+          <p class="fl-verdict" id="fl-order" aria-live="polite"></p>
+          <div class="fl-field-wrap" style="margin-top:1rem">
+            <svg id="fl-blocks" viewBox="0 0 300 300" role="img" aria-label="The 24 by 24 history algebra split into diagonal blocks; click a block to select it"></svg>
+            <div><span class="fl-sub">Selected blocks give</span><p class="fl-result" id="fl-group"></p><p class="fl-sub" id="fl-gens"></p><button class="button" type="button" id="fl-reset">Use the manuscript's selection</button></div>
+          </div>
+          <p class="fl-verdict" id="fl-paper" aria-live="polite"></p>
+          <p class="fl-scope">Proved for the finite model (Lean): the block decomposition and the resulting finite gauge factors. Declared: which blocks are kept. Open: the continuum Yang-Mills dynamics of these fields.</p>
+        </article>
+        <article class="card fl-card">
+          <h3>Gravity: why the pull falls off as 1/r²</h3>
+          <ol class="fl-steps">
+            <li>Each node is linked to its neighbours on a lattice, the way the move system links them.</li>
+            <li>Put one unit of mass at the centre. Every node then settles to the average of its neighbours plus the source: this is the lattice version of the gravitational potential.</li>
+            <li>Measure how the pull decreases with distance. Change the number of space dimensions and compare with Newton.</li>
+          </ol>
+          <div class="fl-row"><label>Space dimensions<select id="fl-dim"><option value="2">2</option><option value="3" selected>3 (our world)</option><option value="4">4</option></select></label></div>
+          <div class="fl-field-wrap">
+            <canvas id="fl-field" aria-label="Potential around the mass on a slice through the lattice; brighter is deeper"></canvas>
+            <svg id="fl-plot" viewBox="0 0 300 170" role="img" aria-label="Measured pull against distance compared with Newton's inverse square law"></svg>
+          </div>
+          <p class="fl-verdict" id="fl-g-out" aria-live="polite"></p>
+          <p class="fl-scope">This computes the static limit only: in three space dimensions the lattice gives Newton's inverse-square pull. The model's four-dimensional selection (D4 moves) and the Einstein-Hilbert dynamics are proved for the finite model or hold under stated premises; the continuum limit is open (LC-01, LC-06).</p>
+        </article>
+      </div>
+    </div></section>
+
     <section class="section compact" id="branch-explorer" data-branch-lab><div class="shell">
       <div class="section-head"><div><span class="kicker">Paper explorer</span><h2>Choose a branch, see what it predicts, compare with experiments</h2></div><p>Every number comes from the preprint v2 tables and relations. Change the route and the inputs; the verdict updates.</p></div>
       <style>
@@ -134,7 +194,7 @@
     <section class="section compact"><div class="shell prose"><h2>Method and reproducibility</h2><p>The same deterministic inputs always produce the same wireframe. The script samples 16 longitudinal and 12 meridional curves and projects a rotated three-dimensional parametrization onto the canvas. There is no random seed because no random process is used.</p><p>Source: <a href="assets/js/torus-lab.js">torus-lab.js</a>. Known limitation: the drawing uses a simple orthographic projection and is for learning only.</p></div></section>
   </main>
   <footer class="site-footer"><div class="shell">
-<!-- sitemap:start --><nav class="footer-sitemap" aria-label="Site map"><p><b>Logic Chain</b> <a href="logic-chain.html">Axioms to predictions</a> <a href="control-center.html">Research map and gaps</a> <a href="notes.html">Research notes</a> <a href="roadmap.html">Roadmap and work board</a></p><p><b>Theory</b> <a href="research.html">The theory</a> <a href="research-briefs.html">Research briefs</a> <a href="open-problems.html">Open problems</a> <a href="knowledge.html">Knowledge graph</a></p><p><b>Lab</b> <a href="lab.html">Interactive lab</a></p><p><b>Participate</b> <a href="workflow.html">How it works</a> <a href="challenges.html">Open work</a> <a href="projects.html">Projects</a> <a href="contribute.html">Submit a result</a> <a href="community.html">Community</a></p><p><b>Records</b> <a href="publications.html">Publications</a> <a href="verification.html">Verification</a> <a href="research-record.html">Research record</a> <a href="connections.html">Related research</a> <a href="updates.html">Updates</a></p><p><b>About</b> <a href="about.html">About</a></p><p><b>Tools</b> <a href="https://github.com/s6ygleee/torus-node">GitHub</a> <a href="notes.html">Obsidian notes</a> <a href="roadmap.html#work-board">Linear work board</a></p></nav><!-- sitemap:end -->
+<!-- sitemap:start --><nav class="footer-sitemap" aria-label="Site map"><p><b>Status</b> <a href="logic-chain.html">Logic chain</a> <a href="control-center.html">Research map and gaps</a> <a href="notes.html">Research notes</a> <a href="roadmap.html">Roadmap and work board</a></p><p><b>Theory</b> <a href="research.html">The theory</a> <a href="research-briefs.html">Research briefs</a> <a href="open-problems.html">Open problems</a> <a href="knowledge.html">Knowledge graph</a></p><p><b>Lab</b> <a href="lab.html">Interactive lab</a></p><p><b>Contribute</b> <a href="workflow.html">How it works</a> <a href="challenges.html">Open work</a> <a href="projects.html">Projects</a> <a href="contribute.html">Submit a result</a> <a href="community.html">Community</a></p><p><b>Records</b> <a href="publications.html">Publications</a> <a href="verification.html">Verification</a> <a href="research-record.html">Research record</a> <a href="connections.html">Related research</a> <a href="updates.html">Updates</a></p><p><b>About</b> <a href="about.html">About</a></p><p><b>Tools</b> <a href="https://github.com/s6ygleee/torus-node">GitHub</a> <a href="notes.html">Obsidian notes</a> <a href="roadmap.html#work-board">Linear work board</a></p></nav><!-- sitemap:end -->
 <div class="footer-note"><span>&copy; <span data-year></span> Youngik (Tom) Lee · Independent theoretical research; no unverified affiliations or endorsements.</span><span><a href="data/public/logic-chain.json">Public data</a> · <a href="https://github.com/s6ygleee/torus-node">Source</a> · <a href="CITATION.cff">Cite</a></span></div></div></footer>
 </body>
 </html>
