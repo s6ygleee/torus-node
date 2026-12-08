@@ -10,13 +10,15 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tools'))
+from page_purpose import ICONS, PURPOSE  # noqa: E402
 
 # (top-level label, landing page, [(page, label), ...])
 SECTIONS = [
-    ("Logic Chain", "logic-chain.html", [("logic-chain.html", "Axioms to predictions"), ("control-center.html", "Research map and gaps"), ("notes.html", "Research notes"), ("roadmap.html", "Roadmap and work board")]),
+    ("Status", "logic-chain.html", [("logic-chain.html", "Logic chain"), ("control-center.html", "Research map and gaps"), ("notes.html", "Research notes"), ("roadmap.html", "Roadmap and work board")]),
     ("Theory", "research.html", [("research.html", "The theory"), ("research-briefs.html", "Research briefs"), ("open-problems.html", "Open problems"), ("knowledge.html", "Knowledge graph")]),
     ("Lab", "lab.html", [("lab.html", "Interactive lab")]),
-    ("Participate", "workflow.html", [("workflow.html", "How it works"), ("challenges.html", "Open work"), ("projects.html", "Projects"), ("contribute.html", "Submit a result"), ("community.html", "Community")]),
+    ("Contribute", "workflow.html", [("workflow.html", "How it works"), ("challenges.html", "Open work"), ("projects.html", "Projects"), ("contribute.html", "Submit a result"), ("community.html", "Community")]),
     ("Records", "publications.html", [("publications.html", "Publications"), ("verification.html", "Verification"), ("research-record.html", "Research record"), ("connections.html", "Related research"), ("updates.html", "Updates")]),
     ("About", "about.html", [("about.html", "About")]),
 ]
@@ -24,6 +26,7 @@ SKIP = {"404.html"}
 NAV_RE = re.compile(r'<nav class="site-nav"[^>]*>.*?</nav>', re.S)
 MAP_RE = re.compile(r'\s*<!-- sitemap:start -->.*?<!-- sitemap:end -->', re.S)
 TABS_RE = re.compile(r'\s*<!-- tabs:start -->.*?<!-- tabs:end -->', re.S)
+PURPOSE_RE = re.compile(r'\s*<!-- purpose:start -->.*?<!-- purpose:end -->', re.S)
 HEADER_END_RE = re.compile(r'(<header class="site-header">.*?</header>)', re.S)
 SCRIPT = '<script src="assets/js/page-index.js" defer></script>'
 FULL_FOOTER_RE = re.compile(r'<footer class="site-footer">.*?</footer>', re.S)
@@ -65,6 +68,14 @@ def footer_html():
             '</div></footer>')
 
 
+def purpose_html(page):
+    if page not in PURPOSE:
+        return ''
+    icon, what, do = PURPOSE[page]
+    return ('\n<!-- purpose:start --><div class="page-purpose"><div class="shell"><svg viewBox="0 0 24 24" aria-hidden="true">'
+            + ICONS[icon] + f'</svg><p><b>{what}</b> <span>{do}</span></p></div></div><!-- purpose:end -->')
+
+
 def tabs_html(page):
     for label, _, pages in SECTIONS:
         names = [p for p, _ in pages]
@@ -88,7 +99,8 @@ def apply(check_only=False):
             new = NAV_RE.sub(lambda _: nav_html(path.name), new, count=1)
         new = MAP_RE.sub('', new)
         new = TABS_RE.sub('', new)
-        tabs = tabs_html(path.name)
+        new = PURPOSE_RE.sub('', new)
+        tabs = tabs_html(path.name) + purpose_html(path.name)
         if tabs and HEADER_END_RE.search(new):
             new = HEADER_END_RE.sub(lambda m: m.group(1) + tabs, new, count=1)
         if SCRIPT not in new and '</head>' in new:

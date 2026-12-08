@@ -887,3 +887,19 @@ details.more summary { cursor: pointer; color: var(--cyan-soft); font-size: .9re
 .wb-card small { color: var(--muted); font-size: .75rem; }
 .wb-card.prio-urgent { border-left-color: var(--rose); } .wb-card.prio-high { border-left-color: var(--gold); } .wb-card.prio-medium { border-left-color: var(--cyan); }
 @media (max-width: 900px) { .work-board { grid-template-columns: minmax(0, 1fr); } }
+/* One-line page purpose strip */
+.page-purpose { border-bottom: 1px solid var(--line); background: rgba(105, 212, 208, .06); }
+.page-purpose .shell { display: flex; gap: .8rem; align-items: center; padding-block: .65rem; }
+.page-purpose svg { flex: none; width: 28px; height: 28px; fill: none; stroke: var(--cyan); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.page-purpose p { margin: 0; font-size: .92rem; line-height: 1.45; }
+.page-purpose b { color: var(--ink); font-weight: 650; }
+.page-purpose span { color: var(--cyan-soft); }
+/* Home: the project in five steps */
+.story { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; position: relative; }
+.story li a { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; grid-template-rows: auto auto; gap: .05rem .75rem; align-items: center; padding: .7rem .9rem; border: 1px solid var(--line); border-left: 4px solid var(--st); border-radius: 10px; background: var(--panel); color: var(--ink); text-decoration: none; }
+.story li a:hover, .story li a:focus-visible { border-color: var(--st); }
+.story svg { grid-row: span 2; width: 30px; height: 30px; fill: none; stroke: var(--st); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.story b { font-size: .98rem; }
+.story em { grid-column: 2; font-style: normal; color: var(--muted); font-size: .86rem; line-height: 1.35; }
+.story span { grid-column: 3; grid-row: 1 / span 2; color: var(--st); font-size: .78rem; font-weight: 700; text-align: right; white-space: nowrap; }
+@media (max-width: 560px) { .story span { grid-column: 2; grid-row: auto; text-align: left; } }
