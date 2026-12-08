@@ -81,12 +81,14 @@
 
   /* ---------- Part 2: nodes coupled to neighbours -> potential of a point mass ---------- */
   const solve = (dim) => {
-    const N = dim === 2 ? 81 : dim === 3 ? 33 : 15;
+    const N = dim === 2 ? 121 : dim === 3 ? 49 : 25;
     const size = N ** dim, c = (N - 1) / 2;
     const idx = co => co.reduce((s, v, i) => s + v * N ** i, 0);
-    let phi = new Float64Array(size), next = new Float64Array(size);
+    const phi = new Float64Array(size);
     const src = idx(Array(dim).fill(c));
-    const steps = dim === 2 ? 2500 : dim === 3 ? 700 : 260;
+    // Successive over-relaxation: converges in O(N) sweeps instead of O(N^2) for plain Jacobi.
+    const omega = 2 / (1 + Math.sin(Math.PI / N));
+    const steps = dim === 2 ? 600 : dim === 3 ? 260 : 150;
     const strides = Array.from({ length: dim }, (_, i) => N ** i);
     const coord = new Int16Array(size * dim);
     for (let k = 0; k < size; k++) { let r = k; for (let i = 0; i < dim; i++) { coord[k * dim + i] = r % N; r = Math.floor(r / N); } }
@@ -94,29 +96,48 @@
       for (let k = 0; k < size; k++) {
         let boundary = false, sum = 0;
         for (let i = 0; i < dim; i++) { const v = coord[k * dim + i]; if (v === 0 || v === N - 1) { boundary = true; break; } sum += phi[k - strides[i]] + phi[k + strides[i]]; }
-        next[k] = boundary ? 0 : (sum + (k === src ? 1 : 0)) / (2 * dim);
+        if (!boundary) phi[k] += omega * ((sum + (k === src ? 1 : 0)) / (2 * dim) - phi[k]);
       }
-      [phi, next] = [next, phi];
     }
     const prof = [];
-    for (let r = 1; r <= Math.floor(c * 0.6); r++) { const co = Array(dim).fill(c); co[0] = c + r; prof.push([r, phi[idx(co)]]); }
+    // Shell average over all directions (reduces lattice anisotropy): bins of width 1 around r.
+    const rmax = Math.floor(c * 0.6), sums = new Float64Array(rmax + 2), counts = new Float64Array(rmax + 2);
+    for (let k = 0; k < size; k++) {
+      let d2 = 0;
+      for (let i = 0; i < dim; i++) { const v = coord[k * dim + i] - c; d2 += v * v; }
+      const b = Math.round(Math.sqrt(d2));
+      if (b >= 1 && b <= rmax) { sums[b] += phi[k]; counts[b] += 1; }
+    }
+    for (let r = 1; r <= rmax; r++) prof.push([r, sums[r] / counts[r]]);
     // slice through the source for the picture
     const slice = [];
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const co = Array(dim).fill(c); co[0] = x; co[1] = y; slice.push(phi[idx(co)]); }
     return { N, prof, slice };
   };
   const fitExponent = prof => { // force F = -dphi/dr ~ r^-p, fit p from the middle range
-    const pts = prof.slice(1, -1).map(([r, v], i) => [r + .5, v - prof[i + 2]?.[1]]).filter(([, f]) => f > 0);
+    // Force between neighbouring radii; drop the innermost (lattice-scale) and outermost (box-boundary) points.
+    const forces = prof.slice(0, -1).map(([r, v], i) => [r + .5, v - prof[i + 1][1]]);
+    const pts = forces.slice(1, -1).filter(([, f]) => f > 0);
     const xs = pts.map(p => Math.log(p[0])), ys = pts.map(p => Math.log(p[1]));
     const mx = xs.reduce((a, b) => a + b) / xs.length, my = ys.reduce((a, b) => a + b) / ys.length;
     const slope = xs.reduce((s, x, i) => s + (x - mx) * (ys[i] - my), 0) / xs.reduce((s, x) => s + (x - mx) ** 2, 0);
     return -slope;
   };
+  // Run the lattice solve in a Web Worker so the page stays responsive; fall back to the main thread.
+  let worker = null, runId = 0;
+  try {
+    const src = 'const solve = ' + solve.toString() + '; onmessage = e => postMessage(solve(e.data));';
+    worker = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
+  } catch { worker = null; }
+  const compute = dim => worker
+    ? new Promise(resolve => { worker.onmessage = e => resolve(e.data); worker.postMessage(dim); })
+    : new Promise(resolve => setTimeout(() => resolve(solve(dim)), 30));
   const gravity = () => {
     const dim = +$('#fl-dim').value;
     $('#fl-g-out').textContent = 'Computing...';
-    setTimeout(() => {
-      const { N, prof, slice } = solve(dim);
+    const token = ++runId;
+    compute(dim).then(({ N, prof, slice }) => {
+      if (token !== runId) return; // a newer request superseded this one
       const cv = $('#fl-field'), ctx = cv.getContext('2d');
       cv.width = N; cv.height = N;
       const img = ctx.createImageData(N, N), max = Math.max(...slice);
@@ -131,10 +152,10 @@
       svg.append(sv('polyline', { points: pts.map(q => q.join(',')).join(' '), fill: 'none', stroke: 'var(--cyan)', 'stroke-width': 2 }));
       const newton = forces.map(([r]) => [30 + (r / forces[forces.length - 1][0]) * 260, 150 - ((forces[0][0] / r) ** 2) * 135]);
       svg.append(sv('polyline', { points: newton.map(q => q.join(',')).join(' '), fill: 'none', stroke: 'var(--gold)', 'stroke-dasharray': '4 3' }), sv('text', { x: 200, y: 40, class: 'fl-t', fill: 'var(--gold)' }, 'Newton 1/r²'));
-      const law = { 2: 'force ~ 1/r (too weak to bind planets in the usual way)', 3: 'force ~ 1/r²: Newton\'s inverse-square law', 4: 'force ~ 1/r³ (no stable orbits)' }[dim];
-      $('#fl-g-out').textContent = `${dim} space dimensions: measured force exponent ${p.toFixed(2)} (expected ${dim - 1}). ${law}.`;
+      const law = { 2: 'force ~ 1/r, not Newton\'s law', 3: 'force ~ 1/r²: Newton\'s inverse-square law', 4: 'force ~ 1/r³ (no stable orbits)' }[dim];
+      $('#fl-g-out').textContent = `${dim} space dimensions: measured force exponent ${p.toFixed(2)} (expected ${dim - 1}; a finite lattice agrees to about 10%). ${law}.`;
       $('#fl-g-out').className = 'fl-verdict ' + (dim === 3 ? 'diff' : 'same');
-    }, 30);
+    });
   };
   $('#fl-dim').addEventListener('change', gravity);
 
