@@ -47,6 +47,9 @@
     .lc .nowrap{white-space:nowrap}
     .lc-mobile{display:none;gap:.45rem}.lc-mcard{display:grid;gap:.15rem;text-align:left;width:100%;padding:.65rem .8rem;border:1px solid var(--line);border-left:4px solid var(--muted);border-radius:9px;background:var(--panel);color:var(--ink);font:inherit;cursor:pointer}.lc-mcard.sub{margin-left:1.2rem;width:calc(100% - 1.2rem)}.lc-mcard b{font-size:.92rem}.lc-mcard span{font-size:.8rem;color:var(--muted)}.lc-mnote{font-size:.82rem;color:var(--muted)}
     @media(max-width:700px){.lc-map,.lc-legend{display:none}.lc-mobile{display:grid}}
+    .lc-stage{fill:var(--ink);font:700 13px Inter,sans-serif}.lc-stage-sub{fill:var(--muted);font-size:10.5px}.lc-sub{font-size:10.5px;font-weight:600}.lc-jn .lc-jlbl{fill:var(--cyan-soft);font:500 10.5px Inter,sans-serif;paint-order:stroke;stroke:#08152a;stroke-width:4px}
+    .lc-map .dim{opacity:.16}.lc-map [data-id],.lc-map [data-from]{transition:opacity .15s}
+    @media(prefers-reduced-motion:reduce){.lc-map [data-id],.lc-map [data-from]{transition:none}}
     .lc-actions{margin-top:14px;font-size:14px;line-height:1.7}.lc-panel dd p{margin:0 0 6px}
     @media(max-width:600px){.lc table{font-size:13px}.lc .stack thead{display:none}.lc .stack tr{display:grid;padding-block:10px}.lc .stack td{border:0;padding:3px 0}.lc .stack td::before{content:attr(data-l) ": ";color:var(--muted)}}
   </style>
@@ -79,7 +82,7 @@
         <div>
           <div class="lc-anchors" hidden><span id="LC-01"></span><span id="LC-02"></span><span id="LC-03"></span><span id="LC-04"></span><span id="LC-05"></span><span id="LC-06"></span><span id="LC-07"></span><span id="LC-08"></span><span id="LC-09"></span><span id="LC-10"></span><span id="PRED-001"></span><span id="PRED-002"></span><span id="PRED-003"></span><span id="PRED-004"></span><span id="PRED-005"></span><span id="PRED-006"></span><span id="PRED-007"></span><span id="PRED-008"></span><span id="PRED-009"></span><span id="PRED-010"></span><span id="PRED-011"></span><span id="PRED-012"></span><span id="BR-1"></span><span id="BR-2"></span><span id="BR-3"></span><span id="BR-4"></span><span id="BR-5"></span><span id="BR-6"></span></div>
           <div class="lc-mobile" data-lc-mobile aria-label="Logic chain as a list"></div>
-          <div class="lc-map"><svg data-lc-svg viewBox="0 0 1240 680" role="img" aria-label="Route from the axioms through the canonical finite model, finite theorems and vacuum catalogue, splitting into the fixed reference V1 and the selected class V11, each leading to its predictions"></svg></div>
+          <div class="lc-map"><svg data-lc-svg viewBox="0 0 1240 740" role="img" aria-label="Route from the axioms through the canonical finite model, finite theorems and vacuum catalogue, splitting into the fixed reference V1 and the selected class V11, each leading to its predictions"></svg></div>
           <div class="lc-legend">
             <span><i style="border-color:var(--proved)"></i>Proved finite step</span>
             <span><i style="border-color:var(--conditional);border-top-style:dashed"></i>Conditional</span>

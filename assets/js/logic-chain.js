@@ -29,14 +29,32 @@
     const marker = s('marker', { id: 'lc-ar', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' });
     marker.append(s('path', { d: 'M0,0L10,5L0,10z', fill: 'context-stroke' }));
     defs.append(marker);
-    svg.replaceChildren(defs,
-      s('text', { class: 'lc-lbl', x: 1010, y: 18 }, 'Outputs of the V11 route'),
+
+    // Stage bands: read the board left to right.
+    const TOP = 54;
+    const STAGES = [
+      [0, 228, '1 · Source and model', 'where the cells come from'],
+      [228, 452, '2 · Proved finite core', 'checked in Lean'],
+      [452, 722, '3 · Bridges to physics', 'hold under stated premises'],
+      [722, 935, '4 · Vacuum selection', 'chosen by data, not derived'],
+      [935, 1240, '5 · Predictions and tests', 'compared with experiments'],
+    ];
+    const bands = STAGES.map(([x0, x1, title, sub], i) => {
+      const g = s('g', { class: 'lc-band' });
+      g.append(s('rect', { x: x0, y: 0, width: x1 - x0, height: 740, fill: i % 2 ? 'rgba(159,195,222,.035)' : 'rgba(159,195,222,.0)' }),
+        s('text', { x: x0 + 12, y: 22, class: 'lc-stage' }, title),
+        s('text', { x: x0 + 12, y: 39, class: 'lc-stage-sub' }, sub));
+      return g;
+    });
+    const board = s('g', { transform: `translate(0,${TOP})` });
+    svg.replaceChildren(defs, ...bands, board);
+    board.append(s('text', { class: 'lc-lbl', x: 1010, y: 18 }, 'Outputs of the V11 route'),
       s('text', { class: 'lc-lbl', x: 1010, y: 398 }, 'Outputs of the V1 route'));
 
     for (const p of preds) {
       const a = by[p.from];
       const x1 = a.x + a.w, y1 = a.y + a.h / 2, x2 = p.x, y2 = p.y + p.h / 2, mx = x1 + (x2 - x1) * 0.55;
-      svg.append(s('path', { d: `M${x1},${y1}C${mx},${y1} ${mx},${y2} ${x2},${y2}`, fill: 'none', stroke: color(p.status), 'stroke-width': 1.6, opacity: 0.75 }));
+      board.append(s('path', { d: `M${x1},${y1}C${mx},${y1} ${mx},${y2} ${x2},${y2}`, fill: 'none', stroke: color(p.status), 'stroke-width': 1.6, opacity: 0.75, 'data-from': p.from, 'data-to': p.id }));
     }
     for (const e of data.edges) {
       const a = by[e.from], b = by[e.to];
@@ -52,32 +70,74 @@
         const mx = (x1 + x2) / 2;
         d = `M${x1},${y1}C${mx},${y1} ${mx},${y2} ${x2},${y2}`;
       }
-      const path = s('path', { d, fill: 'none', stroke: e.status === 'proved' ? 'currentColor' : color(e.status), 'stroke-width': e.status === 'proved' ? 3 : 2.4, 'marker-end': 'url(#lc-ar)' });
+      const path = s('path', { d, fill: 'none', stroke: e.status === 'proved' ? 'currentColor' : color(e.status), 'stroke-width': e.status === 'proved' ? 3 : 2.4, 'marker-end': 'url(#lc-ar)', 'data-from': e.from, 'data-to': e.to });
       if (DASH[e.status]) path.setAttribute('stroke-dasharray', DASH[e.status]);
-      svg.append(path);
-      if (e.label) svg.append(s('text', { class: 'lc-lbl', x: vertical ? x1 + 8 : (x1 + x2) / 2, y: (y1 + y2) / 2 - 6, 'text-anchor': vertical ? 'start' : 'middle' }, e.label));
+      board.append(path);
+      if (e.label && (vertical || x2 - x1 >= 60)) { // very short links keep their meaning in the stage band
+        const lx = vertical ? x1 + 8 : (x1 + x2) / 2;
+        let ly = (y1 + y2) / 2 - 6;
+        if (data.junctions.some(j => Math.abs(j.x - lx) < 45 && Math.abs(j.y - ly) < 18)) ly += 26; // move clear of a branch diamond
+        board.append(s('text', { class: 'lc-lbl', x: lx, y: ly, 'text-anchor': vertical ? 'start' : 'middle', 'data-from': e.from, 'data-to': e.to }, e.label));
+      }
     }
     for (const n of all) {
       const g = s('g', { class: 'lc-n', tabindex: 0, role: 'button', 'data-id': n.id, 'aria-label': n.title + ': ' + NAME[n.status] });
       const rect = s('rect', { x: n.x, y: n.y, width: n.w, height: n.h, rx: 5, stroke: color(n.status) });
       if (!n.prediction && DASH[n.status]) rect.setAttribute('stroke-dasharray', DASH[n.status]);
-      g.append(rect);
+      g.append(rect, s('title', {}, n.title + ' — ' + NAME[n.status] + (n.verdict ? ' · ' + n.verdict : '')));
       if (n.prediction) {
-        g.append(s('circle', { cx: n.x + 14, cy: n.y + n.h / 2, r: 6, fill: color(n.status) }),
-          s('text', { x: n.x + 28, y: n.y + n.h / 2 + 4 }, n.title));
+        g.append(s('circle', { cx: n.x + 14, cy: n.y + 14, r: 6, fill: color(n.status) }),
+          s('text', { x: n.x + 28, y: n.y + 17 }, n.title),
+          s('text', { x: n.x + 28, y: n.y + 32, class: 'lc-sub', fill: color(n.status) }, n.verdict));
       } else {
         g.append(s('circle', { cx: n.x + n.w - 11, cy: n.y + 11, r: 5, fill: color(n.status) }),
           s('text', { class: 't', x: n.x + 10, y: n.y + 19 }, n.title),
           ...n.lines.map((line, i) => s('text', { x: n.x + 10, y: n.y + 36 + i * 15 }, line)));
       }
-      svg.append(g);
+      board.append(g);
     }
+    // Label offsets per branch point so names never sit on a box.
+    const LBL = { 'BR-1': [18, 4, 'start'], 'BR-2': [16, -12, 'start'], 'BR-3': [-18, 4, 'end'], 'BR-4': [-18, 4, 'end'], 'BR-5': [-12, 26, 'end'], 'BR-6': [-18, 4, 'end'] };
     for (const j of data.junctions) {
-      const g = s('g', { class: 'lc-jn' });
-      g.append(s('rect', { x: j.x - 13, y: j.y - 13, width: 26, height: 26, transform: `rotate(45 ${j.x} ${j.y})`, fill: 'var(--ink)' }),
-        s('text', { x: j.x, y: j.y + 4, 'text-anchor': 'middle' }, j.id.replace('BR-', 'B')));
-      svg.append(g);
+      const g = s('g', { class: 'lc-n lc-jn', tabindex: 0, role: 'button', 'data-id': j.id, 'aria-label': 'Branch point ' + j.id + ': ' + j.at });
+      g.append(s('rect', { x: j.x - 13, y: j.y - 13, width: 26, height: 26, transform: `rotate(45 ${j.x} ${j.y})`, style: 'fill:var(--ink);stroke:var(--panel)' }),
+        s('text', { x: j.x, y: j.y + 4, 'text-anchor': 'middle' }, j.id.replace('BR-', 'B')),
+        s('text', { x: j.x + (LBL[j.id] || [18, 4, 'start'])[0], y: j.y + (LBL[j.id] || [18, 4, 'start'])[1], 'text-anchor': (LBL[j.id] || [18, 4, 'start'])[2], class: 'lc-jlbl' }, j.at),
+        s('title', {}, j.id + ' · ' + j.at + ' — ' + j.arms));
+      board.append(g);
+      by[j.id] = { ...j, title: j.at, what: 'Arms: ' + j.arms, evidence: 'Chosen by: ' + j.selector, branches: 'This is a point where the route can split; each arm leads to different outputs.', track: '', lines: [] };
     }
+
+    // Hover or focus a box: keep its upstream route and downstream outputs, dim the rest.
+    const JOIN = { 'BR-1': ['LC-01', 'LC-02'], 'BR-2': ['LC-07', 'LC-08', 'LC-10'], 'BR-3': ['LC-08', 'LC-09'], 'BR-4': ['LC-09', 'PRED-002', 'PRED-003'], 'BR-5': ['LC-09', 'PRED-012', 'PRED-010', 'PRED-011'], 'BR-6': ['LC-09', 'PRED-005'] };
+    const links = [...data.edges.map(e => [e.from, e.to]), ...data.predictions.map(p => [p.from, p.id])];
+    const walk = (start, forward) => {
+      const seen = new Set([start]), todo = [start];
+      while (todo.length) {
+        const cur = todo.pop();
+        for (const [a, b] of links) {
+          const [from, to] = forward ? [a, b] : [b, a];
+          if (from === cur && !seen.has(to)) { seen.add(to); todo.push(to); }
+        }
+      }
+      return seen;
+    };
+    const related = id => {
+      const roots = JOIN[id] || [id];
+      const keep = new Set(JOIN[id] ? [id] : []);
+      roots.forEach(r => { walk(r, true).forEach(x => keep.add(x)); walk(r, false).forEach(x => keep.add(x)); });
+      return keep;
+    };
+    const focus = id => {
+      const keep = id ? related(id) : null;
+      if (keep) Object.entries(JOIN).forEach(([j, roots]) => { if (roots.some(r => keep.has(r))) keep.add(j); });
+      board.querySelectorAll('[data-id]').forEach(el => el.classList.toggle('dim', !!keep && !keep.has(el.dataset.id)));
+      board.querySelectorAll('[data-from]').forEach(el => el.classList.toggle('dim', !!keep && !(keep.has(el.dataset.from) && keep.has(el.dataset.to))));
+    };
+    board.addEventListener('mouseover', e => { const g = e.target.closest('.lc-n'); if (g) focus(g.dataset.id); });
+    board.addEventListener('mouseleave', () => focus(null));
+    board.addEventListener('focusin', e => { const g = e.target.closest('.lc-n'); if (g) focus(g.dataset.id); });
+    board.addEventListener('focusout', () => focus(null));
     return by;
   };
 
