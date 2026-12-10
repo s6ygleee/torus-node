@@ -904,3 +904,16 @@ details.more summary { cursor: pointer; color: var(--cyan-soft); font-size: .9re
 .story span { grid-column: 3; grid-row: 1 / span 2; color: var(--st); font-size: .78rem; font-weight: 700; text-align: right; white-space: nowrap; }
 @media (max-width: 560px) { .story span { grid-column: 2; grid-row: auto; text-align: left; } }
 .concept-visual picture { display: block; }
+/* Density pass: everything important within fewer screens */
+h2 { font-size: clamp(1.45rem, 2.3vw, 2.05rem); margin-bottom: .7rem; }
+.section { padding: 3.2rem 0; }
+.section.compact { padding: 2.2rem 0; }
+.section-head { margin-bottom: 1.2rem; gap: 1.6rem; }
+.section-head p { font-size: .95rem; }
+.card { padding: 1.15rem 1.2rem; }
+.card h3 { margin-bottom: .45rem; }
+.card p { margin-bottom: .4rem; }
+.grid { gap: .9rem; }
+.hero { min-height: 0; padding: 3rem 0 1.6rem; }
+.hero h1 { font-size: clamp(2.6rem, 5.2vw, 4.2rem); }
+.kicker { margin-bottom: .35rem; }
