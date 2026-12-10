@@ -12,6 +12,6 @@
     "repository": "https://github.com/s6ygleee/torus-node-lean4",
     "commit": "9774e56674c666d9c640a81d0d83b62c5173d0c4",
     "build_targets": ["PaperVerifier.TorusModel.FiniteRenyi"],
-    "declarations": ["TorusModel.Poisson.FiniteRenyi.eq_of_voidMass_eq"]
+    "declarations": ["TorusModel.Poisson.FiniteRenyi.no_such_theorem"]
   }
 }
