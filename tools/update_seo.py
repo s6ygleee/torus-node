@@ -31,6 +31,7 @@ PAGES = {
     "workflow.html": ('How It Works · Torus-Node', 'How the Torus-Node website, GitHub, Linear and Obsidian connect: explore the status, submit a Lean proof or calculation, pass the automatic gate, get reviewed.', "workflow.html"),
     "challenges.html": ('Open Challenges · Torus-Node', 'Bounded Torus-Node research challenges with stable IDs and GitHub submission routes.', "challenges.html"),
     "projects.html": ('Research Projects · Torus-Node', 'Torus-Node research projects, their scope, status and evidence.', "projects.html"),
+    "terminology.html": ('Terminology · Torus-Node', 'English explanations and Japanese, Russian and German search terms for Torus-Node research: emergent spacetime, D4, gauge structure, gravity, Lean verification and open problems.', "terminology.html"),
     "notes.html": ('Research Notes · Torus-Node', 'The public Torus-Node research notes in the browser: linked chain steps, predictions, branch points and experiments with backlinks, a local graph and live work status.', "notes.html"),
     "connections.html": ('Related Research · Torus-Node', 'How Torus-Node predictions connect to running experiments and recent related papers, refreshed weekly from arXiv.', "connections.html"),
 }
@@ -55,6 +56,7 @@ PAGE_KEYWORDS = {
     "workflow.html": ['Torus-Node submissions', 'Lean 4 verification', 'reproducible research', 'open collaboration'],
     "challenges.html": ['Torus-Node challenges', 'open research problems', 'Lean 4 contributions'],
     "projects.html": ['Torus-Node projects', 'research projects'],
+    "terminology.html": ['Torus-Node terminology', 'トーラス・ノードモデル', 'торус-узловая модель', 'Torus-Knoten-Modell', 'emergent spacetime'],
     "notes.html": ['Torus-Node research notes', 'Obsidian', 'linked notes', 'logic chain', 'predictions'],
     "connections.html": ['related research', 'top quark mass', 'axion haloscope', 'fine-structure constant variation', 'Torus-Node'],
 }
@@ -118,6 +120,7 @@ def graph(filename: str, title: str, description: str, url: str) -> dict:
         "workflow.html": 'How it works',
         "challenges.html": 'Open challenges',
         "projects.html": 'Projects',
+        "terminology.html": 'Terminology',
         "notes.html": 'Research notes',
         "connections.html": 'Related research',
     }

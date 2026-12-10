@@ -32,6 +32,7 @@ PURPOSE = {
     "research-briefs.html": ("doc", "Short, checkable research briefs.", "Pick a brief and verify one claim."),
     "open-problems.html": ("question", "Seven open problems that would move the model forward.", "Open a problem to see its assumptions and how to attack it."),
     "knowledge.html": ("graph", "Reviewed definitions, theorems and how they depend on each other.", "Filter by type and follow the dependencies."),
+    "terminology.html": ("book", "Key terms with Japanese, Russian and German search words.", "Find the English record for a term you searched in another language."),
     "lab.html": ("lab", "Interactive calculations: how forces and gravity arise, and what each branch predicts.", "Change the inputs and watch the result update."),
     "workflow.html": ("flow", "How the website, GitHub, Obsidian notes and the work board fit together.", "Find the right place to read, ask or submit."),
     "challenges.html": ("question", "Bounded tasks you can take on now.", "Choose a challenge and open it on GitHub."),
