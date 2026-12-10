@@ -75,6 +75,23 @@ class SubmissionGateTests(unittest.TestCase):
             self.assertTrue(any("sorryAx" in e for e in errors))
 
 
+class LeanAxiomReportTests(unittest.TestCase):
+    def test_unknown_declaration_error_is_not_mistaken_for_a_report(self):
+        m = {k: v for k, v in computation().items() if k != "computation"}
+        m.update(kind="lean", lean={"repository": "https://github.com/example/repo", "commit": "c" * 40,
+                                    "build_targets": ["Pkg.Mod"], "declarations": ["Pkg.missing"]})
+        with tempfile.TemporaryDirectory() as tmp:
+            path = make(tmp, m)
+            src = Path(tmp) / "src"
+            (src / "Pkg").mkdir(parents=True)
+            (src / "Pkg" / "Mod.lean").write_text("theorem ok : True := trivial\n", encoding="utf-8")
+            log = Path(tmp) / "axioms.log"
+            log.write_text("Sub.lean:2:14: error(lean.unknownIdentifier): Unknown constant `Pkg.missing`\n", encoding="utf-8")
+            errors = cs.lean_scan(path, src, log)
+            self.assertTrue(any("Lean errors" in e for e in errors))
+            self.assertTrue(any("no axiom report" in e for e in errors))
+
+
 class LeanScanCommentTests(unittest.TestCase):
     def test_words_inside_comments_are_not_flagged(self):
         m = {k: v for k, v in computation().items() if k != "computation"}
