@@ -1,0 +1,17 @@
+{
+  "id": "SUB-2026-002",
+  "kind": "lean",
+  "title": "Replay the finite void-mass uniqueness theorem from Lean release v1.1.0",
+  "targets": ["LC-04"],
+  "submitter": "s6ygleee",
+  "license": "Apache-2.0",
+  "ai_assistance": "Manifest prepared with AI assistance; the Lean source is the published v1.1.0 release.",
+  "claim": "TorusModel.Poisson.FiniteRenyi.eq_of_voidMass_eq builds at the pinned v1.1.0 commit and depends only on the standard axioms.",
+  "limitations": "Calibration of the Lean path of the submission gate. Checks one declaration at the pinned commit; it does not review the statement against the manuscript.",
+  "lean": {
+    "repository": "https://github.com/s6ygleee/torus-node-lean4",
+    "commit": "9774e56674c666d9c640a81d0d83b62c5173d0c4",
+    "build_targets": ["PaperVerifier.TorusModel.FiniteRenyi"],
+    "declarations": ["TorusModel.Poisson.FiniteRenyi.eq_of_voidMass_eq"]
+  }
+}
