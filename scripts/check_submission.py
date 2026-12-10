@@ -148,10 +148,13 @@ def lean_scan(path, src, axiom_log):
             if pattern.match(line.split("--", 1)[0]):
                 errors.append(f"{f.relative_to(src)}:{line_no}: {line.strip()[:120]}")
     log = Path(axiom_log).read_text(encoding="utf-8", errors="replace")
+    if re.search(r"(^|\s)error(\(|:)", log):
+        errors.append("the axiom report contains Lean errors")
     for decl in m["lean"]["declarations"]:
-        if f"'{decl}'" not in log and decl not in log:
+        report = re.search(r"'" + re.escape(decl) + r"' (depends on axioms: \[[^\]]*\]|does not depend on any axioms)", log)
+        if not report:
             errors.append(f"{decl}: no axiom report (declaration missing or not built)")
-    used = set(re.findall(r"\[([^\]]*)\]", log))
+    used = set(re.findall(r"depends on axioms: \[([^\]]*)\]", log))
     for group in used:
         for ax in (a.strip() for a in group.split(",")):
             if ax and ax not in STD_AXIOMS:
