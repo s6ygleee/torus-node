@@ -28,7 +28,8 @@ MAP_RE = re.compile(r'\s*<!-- sitemap:start -->.*?<!-- sitemap:end -->', re.S)
 TABS_RE = re.compile(r'\s*<!-- tabs:start -->.*?<!-- tabs:end -->', re.S)
 PURPOSE_RE = re.compile(r'\s*<!-- purpose:start -->.*?<!-- purpose:end -->', re.S)
 HEADER_END_RE = re.compile(r'(<header class="site-header">.*?</header>)', re.S)
-SCRIPT = '<script src="assets/js/page-index.js" defer></script>'
+SCRIPTS = ['<script src="assets/js/page-index.js" defer></script>',
+           '<script src="assets/js/id-glossary.js" defer></script>']
 FULL_FOOTER_RE = re.compile(r'<footer class="site-footer">.*?</footer>', re.S)
 
 
@@ -103,8 +104,9 @@ def apply(check_only=False):
         tabs = tabs_html(path.name) + purpose_html(path.name)
         if tabs and HEADER_END_RE.search(new):
             new = HEADER_END_RE.sub(lambda m: m.group(1) + tabs, new, count=1)
-        if SCRIPT not in new and '</head>' in new:
-            new = new.replace('</head>', '  ' + SCRIPT + '\n</head>', 1)
+        for script in SCRIPTS:
+            if script not in new and '</head>' in new:
+                new = new.replace('</head>', '  ' + script + '\n</head>', 1)
         new = FULL_FOOTER_RE.sub(lambda _: footer_html(), new, count=1)
         if new != text:
             drift.append(path.name)
