@@ -16,7 +16,7 @@ from page_purpose import ICONS, PURPOSE  # noqa: E402
 # (top-level label, landing page, [(page, label), ...])
 SECTIONS = [
     ("Status", "logic-chain.html", [("logic-chain.html", "Logic chain"), ("control-center.html", "Research map and gaps"), ("notes.html", "Research notes"), ("roadmap.html", "Roadmap and work board")]),
-    ("Theory", "research.html", [("research.html", "The theory"), ("research-briefs.html", "Research briefs"), ("open-problems.html", "Open problems"), ("knowledge.html", "Knowledge graph")]),
+    ("Theory", "research.html", [("research.html", "The theory"), ("research-briefs.html", "Research briefs"), ("open-problems.html", "Open problems"), ("knowledge.html", "Knowledge graph"), ("terminology.html", "Terminology")]),
     ("Lab", "lab.html", [("lab.html", "Interactive lab")]),
     ("Contribute", "workflow.html", [("workflow.html", "How it works"), ("challenges.html", "Open work"), ("projects.html", "Projects"), ("contribute.html", "Submit a result"), ("community.html", "Community")]),
     ("Records", "publications.html", [("publications.html", "Publications"), ("verification.html", "Verification"), ("research-record.html", "Research record"), ("connections.html", "Related research"), ("updates.html", "Updates")]),

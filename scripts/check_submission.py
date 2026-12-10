@@ -132,13 +132,20 @@ def lean_scan(path, src, axiom_log):
     if errors:
         return errors
     src = Path(src)
-    pattern = re.compile(r"^\s*(?:axiom\s|.*\bsorry\b|.*\badmit\b)", re.M)
-    for f in src.rglob("*.lean"):
-        if ".lake" in f.parts:
-            continue
-        for line_no, line in enumerate(f.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
-            stripped = line.split("--", 1)[0]
-            if pattern.match(stripped):
+    # Text scan of the submitted modules only; comments are removed first. The
+    # transitive dependency closure is covered by the #print axioms report below.
+    pattern = re.compile(r"^\s*(?:axiom\s|.*\bsorry\b|.*\badmit\b)")
+    files = []
+    for module in m["lean"]["build_targets"]:
+        rel = Path(*module.split(".")).with_suffix(".lean")
+        found = [p for p in (src / rel, src / "lean" / rel, src / "src" / rel) if p.exists()]
+        if not found:
+            errors.append(f"{module}: source file not found")
+        files += found[:1]
+    for f in files:
+        text = re.sub(r"/-.*?-/", lambda c: "\n" * c.group(0).count("\n"), f.read_text(encoding="utf-8", errors="replace"), flags=re.S)
+        for line_no, line in enumerate(text.splitlines(), 1):
+            if pattern.match(line.split("--", 1)[0]):
                 errors.append(f"{f.relative_to(src)}:{line_no}: {line.strip()[:120]}")
     log = Path(axiom_log).read_text(encoding="utf-8", errors="replace")
     for decl in m["lean"]["declarations"]:
