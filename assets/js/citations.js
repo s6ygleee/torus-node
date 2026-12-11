@@ -53,7 +53,7 @@
       <div class="table-scroll"><table class="cit-table">
         <thead><tr><th scope="col">Work and where it is published</th><th scope="col">External citations</th><th scope="col">Self</th><th scope="col">Views</th><th scope="col">Downloads</th></tr></thead>
         <tbody>${rows}</tbody></table></div>
-      <p class="cit-note">Found automatically by ORCID <a href="https://orcid.org/${esc(data.orcid)}">${esc(data.orcid)}</a> in Crossref (Preprints.org), DataCite (Zenodo) and arXiv; citing works from OpenAlex and DataCite. Checked ${esc(updated)}, refreshed weekly${data.history.length < 2 ? '; trend lines appear from the second check' : ''}. Preprints.org does not publish view counts.</p>${failed}${cand}`;
+      <p class="cit-note">Found automatically by ORCID <a href="https://orcid.org/${esc(data.orcid)}">${esc(data.orcid)}</a> in Crossref (Preprints.org), DataCite (Zenodo) and arXiv; citing works from INSPIRE-HEP (physics papers), OpenAlex and DataCite. Checked ${esc(updated)}, refreshed weekly${data.history.length < 2 ? '; trend lines appear from the second check' : ''}. Preprints.org does not publish view counts.</p>${failed}${cand}`;
   }
 
   fetch('data/public/citations.json', { cache: 'no-cache' })

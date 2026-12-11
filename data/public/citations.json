@@ -1,11 +1,12 @@
 {
   "schema_version": "2.0.0",
-  "updated_at": "2026-12-11T16:09:39+00:00",
+  "updated_at": "2026-12-11T16:47:54+00:00",
   "orcid": "0000-0002-8993-7726",
   "sources": [
     "Crossref",
     "DataCite",
     "Zenodo",
+    "INSPIRE-HEP",
     "OpenAlex",
     "arXiv"
   ],
@@ -15,25 +16,76 @@
       "arxiv": "1910.11431",
       "title": "Verifying the surjective relation between symmetric potential function and its Scattering Matrix in 1D",
       "date": "2019-10-25",
+      "authors": [
+        "Youngik Lee"
+      ],
       "category": "quant-ph"
     },
     {
       "arxiv": "2312.00835",
       "title": "Normal Frequency method for finding the existence of maximum clique of the clique-complex",
       "date": "2023-12-01",
+      "authors": [
+        "Youngik Lee"
+      ],
       "category": "physics.gen-ph"
     },
     {
       "arxiv": "1912.02183",
       "title": "Multi-Gaussian fitting Algorithm to determine multi-band photometry and photometric redshifts of LABOCA and Herschel sources in proto-cluster environments",
       "date": "2019-12-04",
+      "authors": [
+        "Youngik Lee"
+      ],
       "category": "astro-ph.IM"
     },
     {
       "arxiv": "1912.04046",
       "title": "Numerical Approach for Fermat's last theorem",
       "date": "2019-12-05",
+      "authors": [
+        "Youngik Lee"
+      ],
       "category": "math.GM"
+    },
+    {
+      "arxiv": "2304.09830",
+      "title": "$\\cal N$=2 SUSY and the Hexipentisteriruncicantitruncated 7-Simplex",
+      "date": "2023-04-19",
+      "authors": [
+        "Aleksander J. Cianciara",
+        "Zachary Coleman",
+        "S. James Gates",
+        "Youngik Tom Lee",
+        "Ziyang Zhang"
+      ],
+      "category": "hep-th"
+    },
+    {
+      "arxiv": "2408.09342",
+      "title": "A Précis: Minimal Four Color Holoraumy and Wolfram's \"New Kind of Science\" Paradigm",
+      "date": "2024-08-18",
+      "authors": [
+        "S. James Gates",
+        "Youngik",
+        "Lee"
+      ],
+      "category": "hep-th"
+    },
+    {
+      "arxiv": "2311.06842",
+      "title": "Unfolded Adinkra Properties of Supermultiplets (I)",
+      "date": "2023-11-12",
+      "authors": [
+        "Aleksander J. Cianciara",
+        "S. James Gates",
+        "Youngik",
+        "Lee",
+        "Ethan T. Levy",
+        "Tarek O. Razzaz",
+        "Jacob Richardson"
+      ],
+      "category": "hep-th"
     }
   ],
   "arxiv_candidates": [],
@@ -281,6 +333,39 @@
       "cls": "text",
       "records": [
         {
+          "doi": "10.48550/arxiv.2408.09342",
+          "title": "A Précis: Minimal Four Color Holoraumy and Wolfram's \"New Kind of Science\" Paradigm",
+          "cls": "text",
+          "server": "arXiv",
+          "date": "2024-08-18",
+          "category": "hep-th",
+          "authors": [
+            "S. James Gates",
+            "Youngik",
+            "Lee"
+          ],
+          "registry": 0
+        }
+      ],
+      "title": "A Précis: Minimal Four Color Holoraumy and Wolfram's \"New Kind of Science\" Paradigm",
+      "first": "2024-08-18",
+      "latest": "2024-08-18",
+      "id": "p-a-precis-minimal-four-color-holoraumy-and-wolfra",
+      "errors": [],
+      "citing": [],
+      "self_citing": [],
+      "citations": 0,
+      "self_citations": 0,
+      "registry_count": 0,
+      "usage": null,
+      "servers": [
+        "arXiv"
+      ]
+    },
+    {
+      "cls": "text",
+      "records": [
+        {
           "doi": "10.20944/preprints202405.1206.v1",
           "title": "Constructing Fermionic Particle Wave Equation on the Ring in a Novel Way",
           "cls": "text",
@@ -376,6 +461,9 @@
           "server": "arXiv",
           "date": "2023-12-01",
           "category": "physics.gen-ph",
+          "authors": [
+            "Youngik Lee"
+          ],
           "registry": 0
         }
       ],
@@ -398,12 +486,115 @@
       "cls": "text",
       "records": [
         {
+          "doi": "10.48550/arxiv.2311.06842",
+          "title": "Unfolded Adinkra Properties of Supermultiplets (I)",
+          "cls": "text",
+          "server": "arXiv",
+          "date": "2023-11-12",
+          "category": "hep-th",
+          "authors": [
+            "Aleksander J. Cianciara",
+            "S. James Gates",
+            "Youngik",
+            "Lee",
+            "Ethan T. Levy",
+            "Tarek O. Razzaz",
+            "Jacob Richardson"
+          ],
+          "registry": 0
+        }
+      ],
+      "title": "Unfolded Adinkra Properties of Supermultiplets (I)",
+      "first": "2023-11-12",
+      "latest": "2023-11-12",
+      "id": "p-unfolded-adinkra-properties-of-supermultiplets-i",
+      "errors": [],
+      "citing": [],
+      "self_citing": [
+        {
+          "title": "A Précis: Minimal Four Color Holoraumy and Wolfram's \"New Kind of Science\" Paradigm",
+          "doi": "10.48550/arxiv.2408.09342",
+          "year": 2024,
+          "venue": "arXiv 2408.09342",
+          "key": "inspire:2819157",
+          "self": true
+        }
+      ],
+      "citations": 0,
+      "self_citations": 1,
+      "registry_count": 0,
+      "usage": null,
+      "servers": [
+        "arXiv"
+      ]
+    },
+    {
+      "cls": "text",
+      "records": [
+        {
+          "doi": "10.48550/arxiv.2304.09830",
+          "title": "N=2 SUSY and the Hexipentisteriruncicantitruncated 7-Simplex",
+          "cls": "text",
+          "server": "arXiv",
+          "date": "2023-04-19",
+          "category": "hep-th",
+          "authors": [
+            "Aleksander J. Cianciara",
+            "Zachary Coleman",
+            "S. James Gates",
+            "Youngik Tom Lee",
+            "Ziyang Zhang"
+          ],
+          "registry": 0
+        }
+      ],
+      "title": "N=2 SUSY and the Hexipentisteriruncicantitruncated 7-Simplex",
+      "first": "2023-04-19",
+      "latest": "2023-04-19",
+      "id": "p-n-2-susy-and-the-hexipentisteriruncicantitruncat",
+      "errors": [],
+      "citing": [
+        {
+          "title": "Adinkras & Genomics in Sixteen Color Systems (I)",
+          "doi": "10.48550/arxiv.2503.13797",
+          "year": 2025,
+          "venue": "arXiv 2503.13797",
+          "key": "inspire:2901502",
+          "self": false,
+          "new": false
+        }
+      ],
+      "self_citing": [
+        {
+          "title": "A Précis: Minimal Four Color Holoraumy and Wolfram's \"New Kind of Science\" Paradigm",
+          "doi": "10.48550/arxiv.2408.09342",
+          "year": 2024,
+          "venue": "arXiv 2408.09342",
+          "key": "inspire:2819157",
+          "self": true
+        }
+      ],
+      "citations": 1,
+      "self_citations": 1,
+      "registry_count": 0,
+      "usage": null,
+      "servers": [
+        "arXiv"
+      ]
+    },
+    {
+      "cls": "text",
+      "records": [
+        {
           "doi": "10.48550/arxiv.1912.04046",
           "title": "Numerical Approach for Fermat's last theorem",
           "cls": "text",
           "server": "arXiv",
           "date": "2019-12-05",
           "category": "math.GM",
+          "authors": [
+            "Youngik Lee"
+          ],
           "registry": 0
         }
       ],
@@ -432,6 +623,9 @@
           "server": "arXiv",
           "date": "2019-12-04",
           "category": "astro-ph.IM",
+          "authors": [
+            "Youngik Lee"
+          ],
           "registry": 0
         }
       ],
@@ -460,6 +654,9 @@
           "server": "arXiv",
           "date": "2019-10-25",
           "category": "quant-ph",
+          "authors": [
+            "Youngik Lee"
+          ],
           "registry": 0
         }
       ],
@@ -503,6 +700,9 @@
           "views": 72,
           "downloads": 14
         },
+        "p-a-precis-minimal-four-color-holoraumy-and-wolfra": {
+          "citations": 0
+        },
         "p-constructing-fermionic-particle-wave-equation-on": {
           "citations": 0
         },
@@ -514,6 +714,12 @@
         },
         "p-normal-frequency-method-for-finding-the-existenc": {
           "citations": 0
+        },
+        "p-unfolded-adinkra-properties-of-supermultiplets-i": {
+          "citations": 0
+        },
+        "p-n-2-susy-and-the-hexipentisteriruncicantitruncat": {
+          "citations": 1
         },
         "p-numerical-approach-for-fermat-s-last-theorem": {
           "citations": 0
