@@ -83,6 +83,21 @@
       "supplements": [
         "10.5281/zenodo.24651295"
       ]
+    },
+    {
+      "id": "hp-24974331",
+      "kind": "software",
+      "doi": "10.5281/zenodo.24974331",
+      "family": "10.5281/zenodo.24657362",
+      "date": "2026-12-11",
+      "version": "1.2.0",
+      "title": "Hilbert-Polya operator in the torus-node model: partial Lean 4 formalization, reproduction scripts and interval certificates (v1.2.0)",
+      "authors": [
+        "Lee, Youngik (Tom)"
+      ],
+      "supplements": [
+        "10.5281/zenodo.24890913"
+      ]
     }
   ]
 }
