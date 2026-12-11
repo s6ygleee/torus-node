@@ -33,8 +33,10 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data/public/citations.json"
 ORCID = "0000-0002-8993-7726"
 AUTHOR_NAMES = ("youngik lee", "youngik (tom) lee", "lee youngik")
-# arXiv ids confirmed by the author as their own (2026-12-12)
-ARXIV_CONFIRMED = {"1910.11431", "1912.02183", "1912.04046", "2312.00835"}
+# arXiv ids confirmed by the author as their own (2026-12-12). The co-authored
+# hep-th papers list the name split ("Youngik", "Lee"), so they are read by id.
+ARXIV_CONFIRMED = {"1910.11431", "1912.02183", "1912.04046", "2312.00835",
+                   "2304.09830", "2311.06842", "2408.09342"}
 UA = {"User-Agent": "torus-node-portal-citation-tracker"}
 HISTORY_LIMIT = 400
 ATOM = {"a": "http://www.w3.org/2005/Atom"}
@@ -51,6 +53,7 @@ def clean(title):
     t = re.sub(r"<[^>]+>", "", t)
     t = re.sub(r"\\\(\s*(.*?)\s*\\\)", r"\1", t)
     t = t.replace("S_4", "S4")
+    t = re.sub(r"\$\\(?:cal|mathcal)\s*\{?(\w)\}?\$", r"\1", t).replace("$", "")
     return re.sub(r"\s*\(v\d+(\.\d+)*\)\s*$", "", " ".join(t.split()))
 
 
@@ -121,20 +124,28 @@ def datacite_works():
     return out
 
 
-def arxiv_candidates():
-    q = urllib.parse.urlencode({"search_query": 'au:"Youngik Lee"', "max_results": 50})
-    root = ET.fromstring(get("https://export.arxiv.org/api/query?" + q, raw=True))
+def arxiv_entries(params):
+    root = ET.fromstring(get("https://export.arxiv.org/api/query?" + urllib.parse.urlencode(params), raw=True))
     out = []
     for e in root.findall("a:entry", ATOM):
-        names = [" ".join(n.findtext("a:name", "", ATOM).lower().split()) for n in e.findall("a:author", ATOM)]
-        if not any(n in AUTHOR_NAMES for n in names):
-            continue
+        names = [" ".join(n.findtext("a:name", "", ATOM).replace(",", " ").split()) for n in e.findall("a:author", ATOM)]
         aid = e.findtext("a:id", "", ATOM).rsplit("/abs/", 1)[-1].split("v")[0]
         cat = e.find("{http://arxiv.org/schemas/atom}primary_category")
         out.append({"arxiv": aid, "title": " ".join(e.findtext("a:title", "", ATOM).split()),
-                    "date": e.findtext("a:published", "", ATOM)[:10],
+                    "date": e.findtext("a:published", "", ATOM)[:10], "authors": names,
                     "category": cat.get("term") if cat is not None else None})
     return out
+
+
+def arxiv_candidates():
+    """Name matches (to be confirmed) plus every confirmed id."""
+    found = [e for e in arxiv_entries({"search_query": 'au:"Youngik Lee"', "max_results": 50})
+             if any(n.lower() in AUTHOR_NAMES for n in e["authors"])]
+    missing = sorted(ARXIV_CONFIRMED - {e["arxiv"] for e in found})
+    if missing:
+        time.sleep(3)  # arXiv API courtesy delay
+        found += arxiv_entries({"id_list": ",".join(missing), "max_results": len(missing)})
+    return found
 
 
 def group(records):
@@ -193,6 +204,39 @@ def openalex_citing(dois):
     return out
 
 
+def inspire_citing(dois):
+    """Citing records from INSPIRE-HEP for arXiv versions it indexes, else None.
+
+    INSPIRE curates high-energy-physics references, so where it indexes a work its
+    list replaces OpenAlex, whose reference matching can attach unrelated papers.
+    """
+    recids = []
+    for doi in dois:
+        if not doi.startswith("10.48550/arxiv."):
+            continue
+        q = urllib.parse.urlencode({"q": "arxiv:" + doi.split("arxiv.", 1)[1], "fields": "control_number"})
+        hits = get("https://inspirehep.net/api/literature?" + q)["hits"]["hits"]
+        recids += [h["metadata"]["control_number"] for h in hits]
+        time.sleep(0.3)
+    if not recids:
+        return None
+    q = urllib.parse.urlencode({"q": " or ".join(f"refersto:recid:{r}" for r in recids), "size": 250,
+                                "fields": "titles,authors.full_name,authors.ids,arxiv_eprints,dois,preprint_date,control_number"})
+    out = []
+    for h in get("https://inspirehep.net/api/literature?" + q)["hits"]["hits"]:
+        m = h["metadata"]
+        arxiv = (m.get("arxiv_eprints") or [{}])[0].get("value")
+        ids = {i.get("value") for a in m.get("authors", []) for i in a.get("ids", [])}
+        names = " ".join(a["full_name"] for a in m.get("authors", [])).lower()
+        doi = (m.get("dois") or [{}])[0].get("value") or (("10.48550/arxiv." + arxiv) if arxiv else "")
+        out.append({"title": m["titles"][0]["title"], "doi": doi.lower(),
+                    "year": int(m["preprint_date"][:4]) if m.get("preprint_date") else None,
+                    "venue": "arXiv " + arxiv if arxiv else "INSPIRE", "key": "inspire:" + str(m["control_number"]),
+                    "self": ORCID in ids or "Youngik.Lee.1" in ids or arxiv in ARXIV_CONFIRMED
+                            or "lee, youngik" in names})
+    return out
+
+
 def zenodo_usage(concepts):
     views = downloads = 0
     for c in sorted(concepts):
@@ -220,8 +264,9 @@ def main():
         failures.append(f"arXiv discovery: {type(exc).__name__}")
     for c in candidates:
         if c["arxiv"] in ARXIV_CONFIRMED and records:
-            records.append({"doi": "10.48550/arxiv." + c["arxiv"].lower(), "title": c["title"], "cls": "text",
+            records.append({"doi": "10.48550/arxiv." + c["arxiv"].lower(), "title": clean(c["title"]), "cls": "text",
                             "server": "arXiv", "date": c["date"], "category": c.get("category"),
+                            "authors": c.get("authors", []),
                             "registry": 0, "registry_citing": []})
     if not records:  # nothing discovered: keep the last complete snapshot
         print("CITATIONS: discovery failed, snapshot kept:", failures)
@@ -234,7 +279,13 @@ def main():
         concepts = {r["concept"] for r in w["records"] if r.get("concept")}
         w["errors"] = []
         try:
-            citing = openalex_citing(dois)
+            citing = None
+            try:
+                citing = inspire_citing(dois)
+            except Exception as exc:
+                w["errors"].append(f"INSPIRE: {type(exc).__name__}")
+            if citing is None:
+                citing = openalex_citing(dois)
         except Exception as exc:
             w["errors"].append(f"OpenAlex: {type(exc).__name__}")
             citing = p.get("citing", []) + p.get("self_citing", [])
@@ -263,7 +314,7 @@ def main():
     point = {"date": day, "works": {w["id"]: {"citations": w["citations"], **(w["usage"] or {})} for w in works}}
     history = [h for h in old.get("history", []) if h["date"] != day] + [point]
     data = {"schema_version": "2.0.0", "updated_at": now.isoformat(), "orcid": ORCID,
-            "sources": ["Crossref", "DataCite", "Zenodo", "OpenAlex", "arXiv"],
+            "sources": ["Crossref", "DataCite", "Zenodo", "INSPIRE-HEP", "OpenAlex", "arXiv"],
             "failures": failures, "arxiv_matches": candidates,
             "arxiv_candidates": [c for c in candidates if c["arxiv"] not in ARXIV_CONFIRMED],
             "works": works, "history": history[-HISTORY_LIMIT:]}

@@ -22,6 +22,9 @@ AREAS = [
     ("hp", "Hilbert–Pólya operator model",
      "A geometric operator model for the zeros of the zeta function, with Lean 4 code and interval certificates.",
      "var(--violet)", r"hilbert"),
+    ("susy", "Supersymmetry and adinkras",
+     "Adinkra graphs, holoraumy and supermultiplet structure, with S. James Gates Jr. and co-authors.",
+     "#ff9f6b", r"susy|adinkra|holoraumy|supermultiplet"),
     ("torus", "Emergent spacetime and gauge structure",
      "A discrete torus-node model for spacetime, gravity and gauge groups, with a Lean 4 formal core.",
      "var(--cyan)", r"torus-node model|torus-node: |^torus-node"),
@@ -41,6 +44,7 @@ AREAS = [
 OTHER = ("other", "Other work", "", "var(--muted)", None)
 LINKS = [
     ("ORCID", "https://orcid.org/{orcid}"),
+    ("INSPIRE-HEP", "https://inspirehep.net/authors/2806404"),
     ("GitHub", "https://github.com/s6ygleee"),
     ("arXiv", "https://arxiv.org/search/?searchtype=author&query=Lee%2C+Youngik"),
     ("Zenodo", "https://zenodo.org/search?q=metadata.creators.person_or_org.identifiers.identifier%3A{orcid}"),
@@ -56,6 +60,12 @@ esc = lambda s: html.escape(str(s), quote=True)
 def area_of(work):
     t = work["title"].lower()
     return next((a for a in AREAS if re.search(a[4], t)), OTHER)
+
+
+def coauthors(work):
+    names = {n for r in work["records"] for n in r.get("authors", [])}
+    names = [n for n in sorted(names) if n.lower() not in ("youngik", "lee") and "youngik" not in n.lower()]
+    return ("with " + ", ".join(names)) if names else ""
 
 
 def link_of(work):
@@ -112,7 +122,7 @@ def render(data):
         mine = [w for w in works if area_of(w) is a]
         if not mine:
             continue
-        items = "".join(f'<li><a href="{esc(link_of(w))}">{esc(w["title"])}</a> <small>{w["first"][:4]} · {esc(" · ".join(w["servers"]))}{" · software" if w["cls"] == "software" else ""}</small></li>'
+        items = "".join(f'<li><a href="{esc(link_of(w))}">{esc(w["title"])}</a> <small>{w["first"][:4]} · {esc(" · ".join(w["servers"]))}{" · software" if w["cls"] == "software" else ""}{" · " + esc(coauthors(w)) if coauthors(w) else ""}</small></li>'
                         for w in sorted(mine, key=lambda w: w["first"], reverse=True))
         area_cards.append(f'<article class="card au-card" style="--c:{a[3]}"><h3><span class="au-dot" aria-hidden="true"></span>{esc(a[1])}</h3>'
                           f'{f"<p>{esc(a[2])}</p>" if a[2] else ""}<ul>{items}</ul></article>')
