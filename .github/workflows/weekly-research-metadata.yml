@@ -32,6 +32,8 @@ jobs:
       - name: Track citations and usage of every public work
         run: python tools/track_citations.py
         continue-on-error: true
+      - name: Render the author page from the tracked works
+        run: python tools/render_author.py
       - name: Watch related literature for logic-chain predictions
         run: python tools/watch_literature.py
         continue-on-error: true

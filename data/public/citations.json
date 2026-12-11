@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "updated_at": "2026-12-11T14:11:02+00:00",
+  "updated_at": "2026-12-11T16:09:39+00:00",
   "orcid": "0000-0002-8993-7726",
   "sources": [
     "Crossref",
@@ -10,28 +10,33 @@
     "arXiv"
   ],
   "failures": [],
-  "arxiv_candidates": [
+  "arxiv_matches": [
     {
       "arxiv": "1910.11431",
       "title": "Verifying the surjective relation between symmetric potential function and its Scattering Matrix in 1D",
-      "date": "2019-10-25"
+      "date": "2019-10-25",
+      "category": "quant-ph"
     },
     {
       "arxiv": "2312.00835",
       "title": "Normal Frequency method for finding the existence of maximum clique of the clique-complex",
-      "date": "2023-12-01"
+      "date": "2023-12-01",
+      "category": "physics.gen-ph"
     },
     {
       "arxiv": "1912.02183",
       "title": "Multi-Gaussian fitting Algorithm to determine multi-band photometry and photometric redshifts of LABOCA and Herschel sources in proto-cluster environments",
-      "date": "2019-12-04"
+      "date": "2019-12-04",
+      "category": "astro-ph.IM"
     },
     {
       "arxiv": "1912.04046",
       "title": "Numerical Approach for Fermat's last theorem",
-      "date": "2019-12-05"
+      "date": "2019-12-05",
+      "category": "math.GM"
     }
   ],
+  "arxiv_candidates": [],
   "works": [
     {
       "cls": "software",
@@ -360,6 +365,118 @@
       "servers": [
         "Preprints.org"
       ]
+    },
+    {
+      "cls": "text",
+      "records": [
+        {
+          "doi": "10.48550/arxiv.2312.00835",
+          "title": "Normal Frequency method for finding the existence of maximum clique of the clique-complex",
+          "cls": "text",
+          "server": "arXiv",
+          "date": "2023-12-01",
+          "category": "physics.gen-ph",
+          "registry": 0
+        }
+      ],
+      "title": "Normal Frequency method for finding the existence of maximum clique of the clique-complex",
+      "first": "2023-12-01",
+      "latest": "2023-12-01",
+      "id": "p-normal-frequency-method-for-finding-the-existenc",
+      "errors": [],
+      "citing": [],
+      "self_citing": [],
+      "citations": 0,
+      "self_citations": 0,
+      "registry_count": 0,
+      "usage": null,
+      "servers": [
+        "arXiv"
+      ]
+    },
+    {
+      "cls": "text",
+      "records": [
+        {
+          "doi": "10.48550/arxiv.1912.04046",
+          "title": "Numerical Approach for Fermat's last theorem",
+          "cls": "text",
+          "server": "arXiv",
+          "date": "2019-12-05",
+          "category": "math.GM",
+          "registry": 0
+        }
+      ],
+      "title": "Numerical Approach for Fermat's last theorem",
+      "first": "2019-12-05",
+      "latest": "2019-12-05",
+      "id": "p-numerical-approach-for-fermat-s-last-theorem",
+      "errors": [],
+      "citing": [],
+      "self_citing": [],
+      "citations": 0,
+      "self_citations": 0,
+      "registry_count": 0,
+      "usage": null,
+      "servers": [
+        "arXiv"
+      ]
+    },
+    {
+      "cls": "text",
+      "records": [
+        {
+          "doi": "10.48550/arxiv.1912.02183",
+          "title": "Multi-Gaussian fitting Algorithm to determine multi-band photometry and photometric redshifts of LABOCA and Herschel sources in proto-cluster environments",
+          "cls": "text",
+          "server": "arXiv",
+          "date": "2019-12-04",
+          "category": "astro-ph.IM",
+          "registry": 0
+        }
+      ],
+      "title": "Multi-Gaussian fitting Algorithm to determine multi-band photometry and photometric redshifts of LABOCA and Herschel sources in proto-cluster environments",
+      "first": "2019-12-04",
+      "latest": "2019-12-04",
+      "id": "p-multi-gaussian-fitting-algorithm-to-determine-mu",
+      "errors": [],
+      "citing": [],
+      "self_citing": [],
+      "citations": 0,
+      "self_citations": 0,
+      "registry_count": 0,
+      "usage": null,
+      "servers": [
+        "arXiv"
+      ]
+    },
+    {
+      "cls": "text",
+      "records": [
+        {
+          "doi": "10.48550/arxiv.1910.11431",
+          "title": "Verifying the surjective relation between symmetric potential function and its Scattering Matrix in 1D",
+          "cls": "text",
+          "server": "arXiv",
+          "date": "2019-10-25",
+          "category": "quant-ph",
+          "registry": 0
+        }
+      ],
+      "title": "Verifying the surjective relation between symmetric potential function and its Scattering Matrix in 1D",
+      "first": "2019-10-25",
+      "latest": "2019-10-25",
+      "id": "p-verifying-the-surjective-relation-between-symmet",
+      "errors": [],
+      "citing": [],
+      "self_citing": [],
+      "citations": 0,
+      "self_citations": 0,
+      "registry_count": 0,
+      "usage": null,
+      "servers": [
+        "arXiv"
+      ]
     }
   ],
   "history": [
@@ -393,6 +510,18 @@
           "citations": 0
         },
         "p-numerical-approach-on-collatz-conjecture": {
+          "citations": 0
+        },
+        "p-normal-frequency-method-for-finding-the-existenc": {
+          "citations": 0
+        },
+        "p-numerical-approach-for-fermat-s-last-theorem": {
+          "citations": 0
+        },
+        "p-multi-gaussian-fitting-algorithm-to-determine-mu": {
+          "citations": 0
+        },
+        "p-verifying-the-surjective-relation-between-symmet": {
           "citations": 0
         }
       }

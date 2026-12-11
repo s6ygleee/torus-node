@@ -965,3 +965,29 @@ svg[data-zoom].zoomed:active { cursor: grabbing; }
 .cit-note { color: var(--muted); font-size: .85rem; margin-top: .8rem; }
 .table-scroll { overflow-x: auto; }
 @media (max-width: 760px) { .cit-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cit-stats div:last-child { grid-column: span 2; } }
+
+/* Author page (tools/render_author.py) */
+.au-ids { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.au-id { padding: .35rem .9rem; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--ink); text-decoration: none; font-size: .88rem; font-weight: 600; }
+.au-id:hover, .au-id:focus-visible { border-color: var(--cyan); color: var(--cyan-soft); }
+.au-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.au-stats small { display: block; color: var(--muted); font-size: .75rem; margin-top: .2rem; }
+.au-timeline-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: .6rem; }
+.au-timeline { display: block; width: 100%; min-width: 860px; height: auto; }
+.au-grid { stroke: var(--line); }
+.au-lane { stroke: var(--line); stroke-dasharray: 2 5; }
+.au-year { fill: var(--muted); font-size: 12px; }
+.au-area { fill: var(--ink); font-size: 13px; }
+.au-timeline a circle, .au-timeline a rect { fill: var(--c); stroke: var(--navy-950); stroke-width: 2; }
+.au-timeline a:hover circle, .au-timeline a:hover rect, .au-timeline a:focus circle, .au-timeline a:focus rect { stroke: var(--ink); }
+.au-dot { display: inline-block; width: .6rem; height: .6rem; border-radius: 50%; background: var(--c); margin-right: .45rem; vertical-align: .05em; }
+.au-card { border-top: 3px solid var(--c); }
+.au-card h3 { font-size: 1.02rem; }
+.au-card p { color: var(--muted); font-size: .88rem; }
+.au-card ul { margin: .5rem 0 0; padding-left: 1rem; font-size: .88rem; }
+.au-card li + li { margin-top: .35rem; }
+.au-card small { color: var(--muted); }
+.au-table td:first-child { color: var(--muted); white-space: nowrap; }
+.au-code { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 760px) { .au-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .au-stats div:last-child { grid-column: span 2; } .au-code { grid-template-columns: minmax(0, 1fr); } }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

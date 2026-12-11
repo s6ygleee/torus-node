@@ -23,6 +23,7 @@ PAGES = {
     "contribute.html": ("Contribute · Torus-Node", "How to reproduce results, report errors, submit counterexamples, contribute Lean code, and propose research collaboration.", "contribute.html"),
     "updates.html": ("Research Updates · Torus-Node", "UTC-dated publication, software, verification, and portal updates for the Torus-Node research initiative.", "updates.html"),
     "about.html": ("About · Torus-Node", "About the independent Torus-Node Research Initiative and its initiating researcher, Youngik (Tom) Lee.", "about.html"),
+    "author.html": ("Youngik (Tom) Lee · Author · Torus-Node", "Youngik (Tom) Lee: author of the Torus-Node model and the Hilbert–Pólya operator model. Papers on arXiv, Preprints.org and Zenodo, research areas over time and Lean 4 repositories.", "author.html"),
     "logic-chain.html": ('Logic Chain · Torus-Node', 'The Torus-Node model from axioms to predictions: proved, conditional and open steps, ranked weak points, experimental status of each prediction and every branch point.', "logic-chain.html"),
     "control-center.html": ('Research Map · Torus-Node', 'Active Torus-Node research tracks, exact proof gaps, operational progress, public owners and verification records.', "control-center.html"),
     "roadmap.html": ('Roadmap · Torus-Node', 'Public Torus-Node milestones and their evidence; implementation progress is not scientific verification.', "roadmap.html"),
@@ -47,6 +48,7 @@ PAGE_KEYWORDS = {
     "contribute.html": ["research reproducibility", "counterexamples", "Lean 4 contributions"],
     "updates.html": ["Torus-Node research updates", "preprint version 2", "Lean 4 release", "Zenodo v1.1.0", "UTC publication dates"],
     "about.html": ["Torus-Node Research Initiative", "Torus-Node model", "Torus-Node theory", "torus theory", "grand unified theory", "GUT", "theory of everything", "TOE", "Youngik Tom Lee", "independent theoretical physics research"],
+    "author.html": ["Youngik Tom Lee", "Youngik Lee", "Torus-Node model author", "Hilbert-Polya operator", "Collatz conjecture numerical approach", "Lean 4 formal verification", "ORCID 0000-0002-8993-7726"],
     "logic-chain.html": ['Torus-Node logic chain', 'Torus-Node predictions', 'top quark mass bound', 'axion dark matter', 'falsification', 'emergent spacetime', 'quantum gravity'],
     "control-center.html": ['Torus-Node research map', 'proof gaps', 'research tracks', 'open science'],
     "roadmap.html": ['Torus-Node roadmap', 'research milestones'],
@@ -64,7 +66,9 @@ def graph(filename: str, title: str, description: str, url: str) -> dict:
         "@id": BASE + "#youngik-tom-lee",
         "name": "Youngik (Tom) Lee",
         "url": "https://github.com/s6ygleee",
-        "sameAs": ["https://github.com/s6ygleee"],
+        "sameAs": ["https://github.com/s6ygleee", "https://orcid.org/0000-0002-8993-7726"],
+        "identifier": "https://orcid.org/0000-0002-8993-7726",
+        "mainEntityOfPage": BASE + "author.html",
     }
     website = {
         "@type": "WebSite",
@@ -87,6 +91,10 @@ def graph(filename: str, title: str, description: str, url: str) -> dict:
         "dateModified": DATA["last_content_update"],
         "inLanguage": "en",
     }
+    if filename == "author.html":
+        webpage["@type"] = "ProfilePage"
+        webpage["mainEntity"] = {"@id": BASE + "#youngik-tom-lee"}
+        webpage["about"] = {"@id": BASE + "#youngik-tom-lee"}
     initiative = {
         "@type": "ResearchProject",
         "@id": BASE + "#initiative",
@@ -110,6 +118,7 @@ def graph(filename: str, title: str, description: str, url: str) -> dict:
         "community.html": "Research Community",
         "contribute.html": "Contribute",
         "about.html": "About",
+        "author.html": "Author",
         "logic-chain.html": 'Logic Chain',
         "control-center.html": 'Research Map',
         "roadmap.html": 'Roadmap',

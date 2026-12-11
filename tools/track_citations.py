@@ -33,7 +33,8 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data/public/citations.json"
 ORCID = "0000-0002-8993-7726"
 AUTHOR_NAMES = ("youngik lee", "youngik (tom) lee", "lee youngik")
-ARXIV_CONFIRMED: set = set()  # arXiv ids checked by the operator as the author's own
+# arXiv ids confirmed by the author as their own (2026-12-12)
+ARXIV_CONFIRMED = {"1910.11431", "1912.02183", "1912.04046", "2312.00835"}
 UA = {"User-Agent": "torus-node-portal-citation-tracker"}
 HISTORY_LIMIT = 400
 ATOM = {"a": "http://www.w3.org/2005/Atom"}
@@ -129,8 +130,10 @@ def arxiv_candidates():
         if not any(n in AUTHOR_NAMES for n in names):
             continue
         aid = e.findtext("a:id", "", ATOM).rsplit("/abs/", 1)[-1].split("v")[0]
+        cat = e.find("{http://arxiv.org/schemas/atom}primary_category")
         out.append({"arxiv": aid, "title": " ".join(e.findtext("a:title", "", ATOM).split()),
-                    "date": e.findtext("a:published", "", ATOM)[:10]})
+                    "date": e.findtext("a:published", "", ATOM)[:10],
+                    "category": cat.get("term") if cat is not None else None})
     return out
 
 
@@ -213,12 +216,13 @@ def main():
     try:
         candidates = arxiv_candidates()
     except Exception as exc:
-        candidates = old.get("arxiv_candidates", [])
+        candidates = old.get("arxiv_matches", old.get("arxiv_candidates", []))
         failures.append(f"arXiv discovery: {type(exc).__name__}")
     for c in candidates:
         if c["arxiv"] in ARXIV_CONFIRMED and records:
             records.append({"doi": "10.48550/arxiv." + c["arxiv"].lower(), "title": c["title"], "cls": "text",
-                            "server": "arXiv", "date": c["date"], "registry": 0, "registry_citing": []})
+                            "server": "arXiv", "date": c["date"], "category": c.get("category"),
+                            "registry": 0, "registry_citing": []})
     if not records:  # nothing discovered: keep the last complete snapshot
         print("CITATIONS: discovery failed, snapshot kept:", failures)
         return 0
@@ -260,12 +264,13 @@ def main():
     history = [h for h in old.get("history", []) if h["date"] != day] + [point]
     data = {"schema_version": "2.0.0", "updated_at": now.isoformat(), "orcid": ORCID,
             "sources": ["Crossref", "DataCite", "Zenodo", "OpenAlex", "arXiv"],
-            "failures": failures, "arxiv_candidates": [c for c in candidates if c["arxiv"] not in ARXIV_CONFIRMED],
+            "failures": failures, "arxiv_matches": candidates,
+            "arxiv_candidates": [c for c in candidates if c["arxiv"] not in ARXIV_CONFIRMED],
             "works": works, "history": history[-HISTORY_LIMIT:]}
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"CITATIONS: {len(works)} works ({len(records)} records), "
           f"{sum(w['citations'] for w in works)} external / {sum(w['self_citations'] for w in works)} self citations, "
-          f"{len(candidates)} arXiv candidates, failures: {failures or 'none'}")
+          f"{len(candidates)} arXiv matches ({len([c for c in candidates if c['arxiv'] not in ARXIV_CONFIRMED])} unconfirmed), failures: {failures or 'none'}")
     return 0
 
 
