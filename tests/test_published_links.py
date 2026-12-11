@@ -35,7 +35,8 @@ class PublishedLinkTests(unittest.TestCase):
         Anchors().feed((ROOT / 'research-record.html').read_text(encoding='utf-8'))
         required = {url for url in PROTECTED if '/releases/tag/' in url or '/preprints' in url}
         for record in ('23863514', '24229820', '24651294', '24651295', '24657362',
-                       '24657363', '24727595', '24727813'):
+                       '24657363', '24727595', '24727813', '24890768',
+                       '24890913', '24974331'):
             required.add('https://doi.org/10.5281/zenodo.' + record)
         self.assertEqual(required - destinations, set())
 

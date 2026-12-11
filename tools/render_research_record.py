@@ -111,7 +111,7 @@ def render_followups(records: list[dict]) -> str:
                         label="Manuscript" if kind == "paper" else "Software archive")
              for (family, kind), rows in families.items()]
     return ('<section class="follow-up-records" id="follow-up-records-title"><h2>Hilbert–Pólya papers and software</h2>'
-            '<p id="hilbert-polya-related-zenodo-24657362">The <a href="https://doi.org/10.5281/zenodo.24657362">software collection DOI</a> links all archived releases.</p>'
+            '<p id="hilbert-polya-related-zenodo-24657362">The <a href="https://doi.org/10.5281/zenodo.24657362">software collection DOI</a> links all archived releases. Source code and release tags: <a href="https://github.com/s6ygleee/hilbert-polya-lean4">github.com/s6ygleee/hilbert-polya-lean4</a>.</p>'
             '<div class="grid two">' + "".join(cards) + "</div></section>")
 
 
