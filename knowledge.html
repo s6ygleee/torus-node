@@ -27,6 +27,8 @@
   <link rel="stylesheet" href="assets/css/styles.css">
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/portal.js" defer></script>
+  <script src="assets/js/knowledge-map.js" defer></script>
+  <script src="assets/js/svg-zoom.js" defer></script>
   <script src="assets/js/page-index.js" defer></script>
   <script src="assets/js/id-glossary.js" defer></script>
 </head>
@@ -41,6 +43,26 @@
 <!-- purpose:start --><div class="page-purpose"><div class="shell"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="12" cy="18" r="2"/><path d="M8 6.5l8 .5M7 8l4 8M17 9l-4 7"/></svg><p><b>Reviewed definitions, theorems and how they depend on each other.</b> <span>Filter by type and follow the dependencies.</span></p></div></div><!-- purpose:end -->
   <main id="main">
     <header class="page-hero"><div class="shell"><p class="breadcrumbs"><a href="index.html">Home</a> / Knowledge</p><p class="eyebrow">Public nodes only</p><h1>Knowledge and evidence</h1><p class="lede">This graph exposes only approved nodes and links. It does not reveal private titles, identifiers, counts, backlinks, or attachments.</p><p data-catalog-status>Snapshot updated 2026-12-06T00:00:00+09:00</p></div></header>
+    <section class="section compact" id="knowledge-map"><div class="shell">
+      <style>
+        .km-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:.8rem}
+        @media(max-width:1000px){.km-wrap{grid-template-columns:minmax(0,1fr)}}
+        .km-map{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;overflow-x:auto}
+        .km-map svg{display:block;width:100%;min-width:760px;height:auto;color:var(--ink)}
+        .km-stage{fill:var(--ink);font:700 13px Inter,sans-serif}.km-sub{fill:var(--muted);font-size:10.5px}
+        .km-n{cursor:pointer}.km-n rect{fill:rgba(8,21,37,.96);stroke-width:1.8}.km-n:hover rect,.km-n:focus rect,.km-n.sel rect{stroke-width:3}.km-n:focus{outline:none}
+        .km-id{fill:var(--cyan-soft);font:700 11px Inter,sans-serif}.km-t{fill:var(--ink);font-size:13.5px;font-weight:600}.km-st{font-size:10.5px;font-weight:600}
+        .km-rel{fill:var(--muted);font-size:11px;paint-order:stroke;stroke:#08152a;stroke-width:4px}
+        .km-map .dim{opacity:.18}.km-map [data-id],.km-map [data-from]{transition:opacity .15s}
+        .km-panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem}
+        .km-panel h3{margin:.4rem 0}.km-chip{display:inline-block;padding:.1rem .6rem;border-radius:99px;color:#08152a;font-weight:700;font-size:.78rem}.km-meta{color:var(--muted);font-size:.88rem}
+      </style>
+      <div class="km-wrap">
+        <div class="km-map"><svg data-km-svg data-zoom viewBox="0 0 1200 300" role="img" aria-label="Knowledge graph read left to right: definitions, assumptions, theorems, evidence and open boundaries, with labelled relations"></svg></div>
+        <aside class="km-panel" data-km-panel aria-live="polite"></aside>
+      </div>
+      <p class="catalog-meta">Read left to right. Solid arrows: uses or source. Gold: read under an assumption. Red dashed: does not follow. Hover a box to keep only its connections; click it for details.</p>
+    </div></section>
     <section class="section compact"><div class="shell"><div class="callout"><strong>Reading rule.</strong> A source-level Lean declaration, semantic correspondence, independent replay, and physical validity are different checks.</div><!-- relations start --><section aria-labelledby="relation-heading"><h2 id="relation-heading">How the records relate</h2><ul class="relation-map"><li><a href="#THM-001">Encoded D4 root cardinality</a><span>depends on <b aria-hidden="true">&rarr;</b></span><a href="#DEF-001">Encoded D4 root type</a></li><li><a href="#THM-001">Encoded D4 root cardinality</a><span>is interpreted under <b aria-hidden="true">&rarr;</b></span><a href="#AX-001">Semantic correspondence of the D4 encoding</a></li><li><a href="#THM-001">Encoded D4 root cardinality</a><span>has source evidence <b aria-hidden="true">&rarr;</b></span><a href="#EV-003">D4Roots Lean source</a></li><li><a href="#OPEN-001">Unrestricted source-to-continuum identification</a><span>does not follow from <b aria-hidden="true">&rarr;</b></span><a href="#THM-001">Encoded D4 root cardinality</a></li></ul></section><!-- relations end --><div data-catalog="knowledge" data-source="data/public/graph.json"><!-- public catalog start -->
 <article class="card catalog-card" id="DEF-001">
 <span class="kicker">DEF-001</span>

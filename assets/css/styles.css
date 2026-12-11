@@ -932,3 +932,12 @@ h2 { font-size: clamp(1.45rem, 2.3vw, 2.05rem); margin-bottom: .7rem; }
 @media (max-width: 900px) { .home-explore-grid { grid-template-columns: minmax(0, 1fr); } }
 /* Plain-language tooltips for stable IDs */
 abbr.id-tip { text-decoration: underline dotted var(--cyan); text-underline-offset: 3px; cursor: help; }
+/* Diagram zoom controls */
+.zoom-host { position: relative; }
+.zoom-bar { display: flex; align-items: center; gap: .35rem; margin: 0 0 .4rem; }
+.zoom-bar button { min-width: 34px; height: 30px; padding: 0 .6rem; border: 1px solid var(--line-strong); border-radius: 7px; background: rgba(8, 21, 37, .9); color: var(--ink); font: 600 .9rem Inter, sans-serif; cursor: pointer; }
+.zoom-bar button:hover, .zoom-bar button:focus-visible { border-color: var(--cyan); }
+.zoom-bar span { color: var(--muted); font-size: .78rem; margin-left: .3rem; }
+svg[data-zoom] { touch-action: pan-y; }
+svg[data-zoom].zoomed { cursor: grab; touch-action: none; }
+svg[data-zoom].zoomed:active { cursor: grabbing; }
