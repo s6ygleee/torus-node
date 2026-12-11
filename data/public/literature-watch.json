@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-07T13:44:51+00:00",
+  "updated_at": "2026-12-11T14:11:33+00:00",
   "source": "arXiv API",
   "queries": [
     {
@@ -11,7 +11,7 @@
         "PRED-003"
       ],
       "query": "ti:\"top quark mass\"",
-      "checked": "2026-12-07T13:44:51+00:00",
+      "checked": "2026-12-11T14:11:33+00:00",
       "ok": true,
       "entries": [
         {
@@ -65,9 +65,16 @@
         "PRED-005"
       ],
       "query": "abs:haloscope AND abs:axion",
-      "checked": "2026-12-07T13:44:51+00:00",
+      "checked": "2026-12-11T14:11:33+00:00",
       "ok": true,
       "entries": [
+        {
+          "arxiv": "2612.09413v1",
+          "title": "Effect of the stochastic nature of the axion on cavity haloscope experiments",
+          "published": "2026-12-06",
+          "url": "https://arxiv.org/abs/2612.09413v1",
+          "new": true
+        },
         {
           "arxiv": "2612.02490v1",
           "title": "A General Signal-Agnostic Test for Narrow Signals on Unknown Backgrounds",
@@ -102,13 +109,6 @@
           "published": "2026-10-29",
           "url": "https://arxiv.org/abs/2610.40793v1",
           "new": false
-        },
-        {
-          "arxiv": "2610.40629v1",
-          "title": "A Lighter QCD-Axion from Small Instantons",
-          "published": "2026-10-29",
-          "url": "https://arxiv.org/abs/2610.40629v1",
-          "new": false
         }
       ]
     },
@@ -119,7 +119,7 @@
         "PRED-007"
       ],
       "query": "abs:\"fine-structure constant\" AND abs:quasar",
-      "checked": "2026-12-07T13:44:51+00:00",
+      "checked": "2026-12-11T14:11:33+00:00",
       "ok": true,
       "entries": [
         {
@@ -173,7 +173,7 @@
         "PRED-011"
       ],
       "query": "abs:\"intersecting brane\" AND abs:yukawa",
-      "checked": "2026-12-07T13:44:51+00:00",
+      "checked": "2026-12-11T14:11:33+00:00",
       "ok": true,
       "entries": [
         {

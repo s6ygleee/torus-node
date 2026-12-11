@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "updated_at": "2026-12-11T13:57:45+00:00",
+  "updated_at": "2026-12-11T14:11:02+00:00",
   "orcid": "0000-0002-8993-7726",
   "sources": [
     "Crossref",
@@ -9,10 +9,29 @@
     "OpenAlex",
     "arXiv"
   ],
-  "failures": [
-    "arXiv discovery: TimeoutError"
+  "failures": [],
+  "arxiv_candidates": [
+    {
+      "arxiv": "1910.11431",
+      "title": "Verifying the surjective relation between symmetric potential function and its Scattering Matrix in 1D",
+      "date": "2019-10-25"
+    },
+    {
+      "arxiv": "2312.00835",
+      "title": "Normal Frequency method for finding the existence of maximum clique of the clique-complex",
+      "date": "2023-12-01"
+    },
+    {
+      "arxiv": "1912.02183",
+      "title": "Multi-Gaussian fitting Algorithm to determine multi-band photometry and photometric redshifts of LABOCA and Herschel sources in proto-cluster environments",
+      "date": "2019-12-04"
+    },
+    {
+      "arxiv": "1912.04046",
+      "title": "Numerical Approach for Fermat's last theorem",
+      "date": "2019-12-05"
+    }
   ],
-  "arxiv_candidates": [],
   "works": [
     {
       "cls": "software",
