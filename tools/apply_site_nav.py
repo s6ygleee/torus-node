@@ -18,7 +18,7 @@ SECTIONS = [
     ("Status", "logic-chain.html", [("logic-chain.html", "Logic chain"), ("control-center.html", "Research map and gaps"), ("notes.html", "Research notes"), ("roadmap.html", "Roadmap and work board")]),
     ("Theory", "research.html", [("research.html", "The theory"), ("research-briefs.html", "Research briefs"), ("open-problems.html", "Open problems"), ("knowledge.html", "Knowledge graph"), ("terminology.html", "Terminology")]),
     ("Lab", "lab.html", [("lab.html", "Interactive lab")]),
-    ("Contribute", "workflow.html", [("workflow.html", "How it works"), ("challenges.html", "Open work"), ("projects.html", "Projects"), ("contribute.html", "Submit a result"), ("community.html", "Community")]),
+    ("Contribute", "contribute.html", [("contribute.html", "How to contribute"), ("challenges.html", "Open work"), ("projects.html", "Projects"), ("community.html", "Community")]),
     ("Records", "publications.html", [("publications.html", "Publications"), ("verification.html", "Verification"), ("research-record.html", "Research record"), ("connections.html", "Related research"), ("updates.html", "Updates")]),
     ("About", "about.html", [("about.html", "About")]),
 ]
