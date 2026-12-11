@@ -29,6 +29,9 @@ jobs:
       - name: Fetch DOI version families and software relationships
         run: python tools/sync_hilbert_polya_records.py
         continue-on-error: true
+      - name: Track citations and usage of every public work
+        run: python tools/track_citations.py
+        continue-on-error: true
       - name: Watch related literature for logic-chain predictions
         run: python tools/watch_literature.py
         continue-on-error: true
@@ -51,6 +54,6 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/public/literature-watch.json assets/data/*.json *.html feed.xml sitemap.xml README.md CITATION.cff docs/citations.md docs/theorem-assumption-map.md
+          git add data/public/literature-watch.json data/public/citations.json assets/data/*.json *.html feed.xml sitemap.xml README.md CITATION.cff docs/citations.md docs/theorem-assumption-map.md
           git commit -m "Update verified research metadata"
           git push
