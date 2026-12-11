@@ -941,3 +941,27 @@ abbr.id-tip { text-decoration: underline dotted var(--cyan); text-underline-offs
 svg[data-zoom] { touch-action: pan-y; }
 svg[data-zoom].zoomed { cursor: grab; touch-action: none; }
 svg[data-zoom].zoomed:active { cursor: grabbing; }
+
+/* Citation tracker (assets/js/citations.js) */
+.cit-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); margin-bottom: 1rem; }
+.cit-stats small { display: block; color: var(--muted); font-size: .75rem; margin-top: .2rem; }
+.cit-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.cit-table th, .cit-table td { border-bottom: 1px solid var(--line); padding: .7rem .6rem; text-align: left; vertical-align: top; }
+.cit-table thead th { color: var(--muted); font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.cit-table tbody th { font-weight: 600; }
+.cit-num { text-align: right !important; white-space: nowrap; }
+.cit-num b { font-size: 1.15rem; }
+.cit-spark { display: block; margin: .3rem 0 0 auto; fill: none; stroke: var(--cyan); stroke-width: 1.6; }
+.cit-kind { display: inline-block; font-size: .68rem; font-weight: 700; padding: .1rem .45rem; border-radius: 999px; margin-right: .3rem; vertical-align: .1em; }
+.cit-paper { background: rgba(105, 212, 208, .16); color: var(--cyan-soft); }
+.cit-software { background: rgba(185, 175, 231, .18); color: var(--violet); }
+.cit-chips { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; margin-top: .4rem; font-weight: 400; }
+.cit-chips small { color: var(--muted); }
+.cit-chip { font-size: .75rem; padding: .1rem .5rem; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--ink); text-decoration: none; }
+.cit-chip:hover, .cit-chip:focus-visible { border-color: var(--cyan); }
+.cit-list { margin: .5rem 0 0; padding-left: 1.1rem; font-weight: 400; }
+.cit-list small { color: var(--muted); }
+.cit-new { font-size: .68rem; font-weight: 700; color: var(--gold); margin-right: .35rem; text-transform: uppercase; }
+.cit-note { color: var(--muted); font-size: .85rem; margin-top: .8rem; }
+.table-scroll { overflow-x: auto; }
+@media (max-width: 760px) { .cit-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cit-stats div:last-child { grid-column: span 2; } }

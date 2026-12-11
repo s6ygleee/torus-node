@@ -1,0 +1,382 @@
+{
+  "schema_version": "2.0.0",
+  "updated_at": "2026-12-11T13:57:45+00:00",
+  "orcid": "0000-0002-8993-7726",
+  "sources": [
+    "Crossref",
+    "DataCite",
+    "Zenodo",
+    "OpenAlex",
+    "arXiv"
+  ],
+  "failures": [
+    "arXiv discovery: TimeoutError"
+  ],
+  "arxiv_candidates": [],
+  "works": [
+    {
+      "cls": "software",
+      "records": [
+        {
+          "doi": "10.5281/zenodo.24657363",
+          "title": "Hilbert-Polya operator in the torus-node model: partial Lean 4 formalization, reproduction scripts and interval certificates",
+          "cls": "software",
+          "server": "Zenodo",
+          "date": "2026-11-29",
+          "concept": "10.5281/zenodo.24657362",
+          "version": "1.0.0",
+          "registry": 1
+        },
+        {
+          "doi": "10.5281/zenodo.24727595",
+          "title": "Hilbert-Polya operator in the torus-node model: partial Lean 4 formalization, reproduction scripts and interval certificates",
+          "cls": "software",
+          "server": "Zenodo",
+          "date": "2026-12-02",
+          "concept": "10.5281/zenodo.24657362",
+          "version": "1.1.0",
+          "registry": 1
+        },
+        {
+          "doi": "10.5281/zenodo.24890768",
+          "title": "Hilbert-Polya operator in the torus-node model: partial Lean 4 formalization, reproduction scripts and interval certificates",
+          "cls": "software",
+          "server": "Zenodo",
+          "date": "2026-12-06",
+          "concept": "10.5281/zenodo.24657362",
+          "version": "1.1.1",
+          "registry": 3
+        },
+        {
+          "doi": "10.5281/zenodo.24974331",
+          "title": "Hilbert-Polya operator in the torus-node model: partial Lean 4 formalization, reproduction scripts and interval certificates",
+          "cls": "software",
+          "server": "Zenodo",
+          "date": "2026-12-11",
+          "concept": "10.5281/zenodo.24657362",
+          "version": "1.2.0",
+          "registry": 1
+        }
+      ],
+      "title": "Hilbert-Polya operator in the torus-node model: partial Lean 4 formalization, reproduction scripts and interval certificates",
+      "first": "2026-11-29",
+      "latest": "2026-12-11",
+      "id": "sw-hilbert-polya-operator-in-the-torus-node-model-p",
+      "errors": [],
+      "citing": [],
+      "self_citing": [
+        {
+          "title": "10.5281/zenodo.24651294",
+          "doi": "10.5281/zenodo.24651294",
+          "year": null,
+          "venue": "DataCite",
+          "key": "10.5281/zenodo.24651294",
+          "self": true
+        },
+        {
+          "title": "10.5281/zenodo.24651295",
+          "doi": "10.5281/zenodo.24651295",
+          "year": null,
+          "venue": "DataCite",
+          "key": "10.5281/zenodo.24651295",
+          "self": true
+        },
+        {
+          "title": "10.5281/zenodo.24890913",
+          "doi": "10.5281/zenodo.24890913",
+          "year": null,
+          "venue": "DataCite",
+          "key": "10.5281/zenodo.24890913",
+          "self": true
+        }
+      ],
+      "citations": 0,
+      "self_citations": 3,
+      "registry_count": 6,
+      "usage": {
+        "views": 18,
+        "downloads": 39
+      },
+      "servers": [
+        "Zenodo"
+      ]
+    },
+    {
+      "cls": "text",
+      "records": [
+        {
+          "doi": "10.5281/zenodo.24651295",
+          "title": "A geometric and physical model for the Hilbert–Polya operator: the torus-node vacuum, the rate of realization and shape resonances",
+          "cls": "text",
+          "server": "Zenodo",
+          "date": "2026-11-30",
+          "concept": "10.5281/zenodo.24651294",
+          "version": null,
+          "registry": 0
+        },
+        {
+          "doi": "10.5281/zenodo.24727813",
+          "title": "A geometric and physical model for the Hilbert–Polya operator: the torus-node vacuum, the rate of realization and shape resonances",
+          "cls": "text",
+          "server": "Zenodo",
+          "date": "2026-12-02",
+          "concept": "10.5281/zenodo.24651294",
+          "version": "2.0",
+          "registry": 0
+        },
+        {
+          "doi": "10.5281/zenodo.24890913",
+          "title": "A geometric and physical model for the Hilbert–Polya operator: the torus-node vacuum, the rate of realization and shape resonances",
+          "cls": "text",
+          "server": "Zenodo",
+          "date": "2026-12-06",
+          "concept": "10.5281/zenodo.24651294",
+          "version": "2.1",
+          "registry": 0
+        },
+        {
+          "doi": "10.20944/preprints202612.0926.v1",
+          "title": "A Geometric and Physical Model for the Hilbert–Pólya Operator: The Torus-Node Vacuum, the Rate of Realization and Shape Resonances",
+          "cls": "text",
+          "server": "Preprints.org",
+          "date": "2026-12-09",
+          "registry": 0
+        }
+      ],
+      "title": "A Geometric and Physical Model for the Hilbert–Pólya Operator: The Torus-Node Vacuum, the Rate of Realization and Shape Resonances",
+      "first": "2026-11-30",
+      "latest": "2026-12-09",
+      "id": "p-a-geometric-and-physical-model-for-the-hilbertpo",
+      "errors": [],
+      "citing": [],
+      "self_citing": [],
+      "citations": 0,
+      "self_citations": 0,
+      "registry_count": 0,
+      "usage": {
+        "views": 44,
+        "downloads": 54
+      },
+      "servers": [
+        "Preprints.org",
+        "Zenodo"
+      ]
+    },
+    {
+      "cls": "text",
+      "records": [
+        {
+          "doi": "10.5281/zenodo.23852123",
+          "title": "A Torus-Node Model for Emergent Spacetime, Gravity, and Gauge Structure",
+          "cls": "text",
+          "server": "Zenodo",
+          "date": "2026-11-02",
+          "concept": "10.5281/zenodo.23852122",
+          "version": null,
+          "registry": 0
+        },
+        {
+          "doi": "10.20944/preprints202611.0941.v1",
+          "title": "A Torus-Node Model for Emergent Spacetime, Gravity, and Gauge Structure: D4 Moves, Level-3 Commensurability, the S4 Ordered-History Algebra, and a Poisson-Source Interface",
+          "cls": "text",
+          "server": "Preprints.org",
+          "date": "2026-11-10",
+          "registry": 0
+        },
+        {
+          "doi": "10.20944/preprints202611.0941.v2",
+          "title": "A Torus-Node Model for Emergent Spacetime, Gravity, and Gauge Structure: D4 Moves, Level-3 Commensurability, the S4 Ordered-History Algebra, and a Poisson-Source Interface",
+          "cls": "text",
+          "server": "Preprints.org",
+          "date": "2026-11-17",
+          "registry": 0
+        }
+      ],
+      "title": "A Torus-Node Model for Emergent Spacetime, Gravity, and Gauge Structure: D4 Moves, Level-3 Commensurability, the S4 Ordered-History Algebra, and a Poisson-Source Interface",
+      "first": "2026-11-02",
+      "latest": "2026-11-17",
+      "id": "p-a-torus-node-model-for-emergent-spacetime-gravit",
+      "errors": [],
+      "citing": [],
+      "self_citing": [],
+      "citations": 0,
+      "self_citations": 0,
+      "registry_count": 0,
+      "usage": {
+        "views": 79,
+        "downloads": 16
+      },
+      "servers": [
+        "Preprints.org",
+        "Zenodo"
+      ]
+    },
+    {
+      "cls": "software",
+      "records": [
+        {
+          "doi": "10.5281/zenodo.23863514",
+          "title": "Torus-Node Model: Lean 4 formalisation and reproducibility data",
+          "cls": "software",
+          "server": "Zenodo",
+          "date": "2026-11-01",
+          "concept": "10.5281/zenodo.23863513",
+          "version": "1.0.0",
+          "registry": 0
+        },
+        {
+          "doi": "10.5281/zenodo.24229820",
+          "title": "A Torus-Node Model for Emergent Spacetime, Gravity, and Gauge Structure: D4 Moves, Level-3 Commensurability, the S4 Ordered-History Algebra, and a Poisson-Source Interface",
+          "cls": "software",
+          "server": "Zenodo",
+          "date": "2026-11-14",
+          "concept": "10.5281/zenodo.23863513",
+          "version": "1.1.0",
+          "registry": 0
+        }
+      ],
+      "title": "Torus-Node Model: Lean 4 formalisation and reproducibility data",
+      "first": "2026-11-01",
+      "latest": "2026-11-14",
+      "id": "sw-torus-node-model-lean-4-formalisation-and-reprod",
+      "errors": [],
+      "citing": [],
+      "self_citing": [],
+      "citations": 0,
+      "self_citations": 0,
+      "registry_count": 0,
+      "usage": {
+        "views": 72,
+        "downloads": 14
+      },
+      "servers": [
+        "Zenodo"
+      ]
+    },
+    {
+      "cls": "text",
+      "records": [
+        {
+          "doi": "10.20944/preprints202405.1206.v1",
+          "title": "Constructing Fermionic Particle Wave Equation on the Ring in a Novel Way",
+          "cls": "text",
+          "server": "Preprints.org",
+          "date": "2024-05-21",
+          "registry": 0
+        }
+      ],
+      "title": "Constructing Fermionic Particle Wave Equation on the Ring in a Novel Way",
+      "first": "2024-05-21",
+      "latest": "2024-05-21",
+      "id": "p-constructing-fermionic-particle-wave-equation-on",
+      "errors": [],
+      "citing": [],
+      "self_citing": [],
+      "citations": 0,
+      "self_citations": 0,
+      "registry_count": 0,
+      "usage": null,
+      "servers": [
+        "Preprints.org"
+      ]
+    },
+    {
+      "cls": "text",
+      "records": [
+        {
+          "doi": "10.20944/preprints202405.0952.v1",
+          "title": "Hyperbolic Primality Test and Catalan–Mersenne Number Conjecture",
+          "cls": "text",
+          "server": "Preprints.org",
+          "date": "2024-05-17",
+          "registry": 0
+        }
+      ],
+      "title": "Hyperbolic Primality Test and Catalan–Mersenne Number Conjecture",
+      "first": "2024-05-17",
+      "latest": "2024-05-17",
+      "id": "p-hyperbolic-primality-test-and-catalanmersenne-nu",
+      "errors": [],
+      "citing": [],
+      "self_citing": [],
+      "citations": 0,
+      "self_citations": 0,
+      "registry_count": 0,
+      "usage": null,
+      "servers": [
+        "Preprints.org"
+      ]
+    },
+    {
+      "cls": "text",
+      "records": [
+        {
+          "doi": "10.20944/preprints202404.1570.v1",
+          "title": "Numerical Approach on Collatz Conjecture",
+          "cls": "text",
+          "server": "Preprints.org",
+          "date": "2024-04-29",
+          "registry": 0
+        },
+        {
+          "doi": "10.20944/preprints202404.1570.v2",
+          "title": "Numerical Approach on Collatz Conjecture",
+          "cls": "text",
+          "server": "Preprints.org",
+          "date": "2024-05-07",
+          "registry": 0
+        }
+      ],
+      "title": "Numerical Approach on Collatz Conjecture",
+      "first": "2024-04-29",
+      "latest": "2024-05-07",
+      "id": "p-numerical-approach-on-collatz-conjecture",
+      "errors": [],
+      "citing": [],
+      "self_citing": [],
+      "citations": 0,
+      "self_citations": 0,
+      "registry_count": 0,
+      "usage": null,
+      "servers": [
+        "Preprints.org"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-11",
+      "works": {
+        "sw-hilbert-polya-operator-in-the-torus-node-model-p": {
+          "citations": 0,
+          "views": 18,
+          "downloads": 39
+        },
+        "p-a-geometric-and-physical-model-for-the-hilbertpo": {
+          "citations": 0,
+          "views": 44,
+          "downloads": 54
+        },
+        "p-a-torus-node-model-for-emergent-spacetime-gravit": {
+          "citations": 0,
+          "views": 79,
+          "downloads": 16
+        },
+        "sw-torus-node-model-lean-4-formalisation-and-reprod": {
+          "citations": 0,
+          "views": 72,
+          "downloads": 14
+        },
+        "p-constructing-fermionic-particle-wave-equation-on": {
+          "citations": 0
+        },
+        "p-hyperbolic-primality-test-and-catalanmersenne-nu": {
+          "citations": 0
+        },
+        "p-numerical-approach-on-collatz-conjecture": {
+          "citations": 0
+        }
+      }
+    }
+  ]
+}
