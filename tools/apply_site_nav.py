@@ -20,7 +20,7 @@ SECTIONS = [
     ("Lab", "lab.html", [("lab.html", "Interactive lab")]),
     ("Contribute", "contribute.html", [("contribute.html", "How to contribute"), ("challenges.html", "Open work"), ("projects.html", "Projects"), ("community.html", "Community")]),
     ("Records", "publications.html", [("publications.html", "Publications"), ("verification.html", "Verification"), ("research-record.html", "Research record"), ("connections.html", "Related research"), ("updates.html", "Updates")]),
-    ("About", "about.html", [("about.html", "About")]),
+    ("About", "about.html", [("about.html", "About"), ("author.html", "Author")]),
 ]
 SKIP = {"404.html"}
 NAV_RE = re.compile(r'<nav class="site-nav"[^>]*>.*?</nav>', re.S)

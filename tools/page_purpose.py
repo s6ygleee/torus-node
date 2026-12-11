@@ -44,4 +44,5 @@ PURPOSE = {
     "connections.html": ("graph", "Experiments and new papers related to our predictions.", "See who is testing what, refreshed weekly."),
     "updates.html": ("clock", "Dated log of releases and changes.", "Check what changed and when."),
     "about.html": ("info", "Who runs the initiative and how.", "Read the scope and contact routes."),
+    "author.html": ("info", "Who wrote the work and what it covers.", "Browse every paper and code record by area and year."),
 }
