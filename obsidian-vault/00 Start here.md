@@ -11,4 +11,4 @@ Open this folder in Obsidian (Open folder as vault). Every note is generated fro
 
 Graph view colours: red open, gold conditional, green proved or consistent, cyan untested, violet experiments.
 
-Write your own reasoning under "## Your notes" in any note; re-exports keep it. To submit a result, follow https://s6ygleee.github.io/torus-node/workflow.html
+Write your own reasoning under "## Your notes" in any note; re-exports keep it. To submit a result, follow https://s6ygleee.github.io/torus-node/contribute.html
