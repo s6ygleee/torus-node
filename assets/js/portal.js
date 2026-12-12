@@ -1,10 +1,10 @@
 (() => {
-  const root = document.querySelector('[data-catalog]');
-  if (!root) return;
-
+  const roots = document.querySelectorAll('[data-catalog]');
+  roots.forEach((root, index) => {
   const source = root.dataset.source;
   const type = root.dataset.catalog;
-  const status = document.querySelector('[data-catalog-status]');
+  // The page's snapshot line belongs to its last (primary) catalog.
+  const status = index === roots.length - 1 ? document.querySelector('[data-catalog-status]') : null;
 
   const element = (tag, className, text) => {
     const node = document.createElement(tag);
@@ -159,4 +159,5 @@
       root.replaceChildren(...snapshot);
       if (status) status.textContent = snapshotDate + ' ? Showing the saved catalog.';
     });
+  });
 })();

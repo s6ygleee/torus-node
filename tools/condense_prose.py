@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ["research.html", "open-problems.html", "research-briefs.html"]
+PAGES = ["research.html", "open-problems.html"]
 OV_RE = re.compile(r'\s*<!-- overview:start -->.*?<!-- overview:end -->', re.S)
 SEC_RE = re.compile(r'(<section class="research-item" id="([^"]+)">)(.*?)(</section>)', re.S)
 

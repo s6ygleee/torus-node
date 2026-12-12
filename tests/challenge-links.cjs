@@ -16,7 +16,8 @@ test('every challenge renders distinct participation and evidence links', async 
   const document = {
     URL: 'https://example.test/torus-node/challenges.html',
     createElement: node,
-    querySelector: selector => selector === '[data-catalog]' ? root : status
+    querySelector: selector => selector === '[data-catalog]' ? root : status,
+    querySelectorAll: selector => selector === '[data-catalog]' ? [root] : []
   };
   vm.runInNewContext(fs.readFileSync('assets/js/portal.js', 'utf8'), {
     document, URL, fetch: async () => ({ ok: true, json: async () => catalog })
