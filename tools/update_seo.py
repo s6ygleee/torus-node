@@ -9,6 +9,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://s6ygleee.github.io/torus-node/"
 IMAGE = BASE + "assets/images/torus-node-social.png"
+PAGE_IMAGES = {  # page-specific share images: (url, alt)
+    "hilbert-polya.html": (BASE + "assets/images/hilbert-polya-social.jpg",
+                           "A Hilbert-Polya operator from the torus-node model: the first eight zeta zeros on the critical line beside a flat torus"),
+}
 DATA = json.loads((ROOT / "assets/data/research-metadata.json").read_text(encoding="utf-8-sig"))
 
 PAGES = {
@@ -238,6 +242,7 @@ def render(filename: str, title: str, description: str, suffix: str) -> None:
                   lambda _: f'<meta name="description" content="{html.escape(description, quote=True)}">', text, count=1)
     marker_pattern = r'\s*<!-- SEO:START -->.*?<!-- SEO:END -->'
     text = re.sub(marker_pattern, "", text, flags=re.S)
+    image, image_alt = PAGE_IMAGES.get(filename, (IMAGE, "Torus-Node Research Initiative: Emergent Spacetime, Gravity, and Gauge Structure"))
     structured = json.dumps(graph(filename, title, description, url), ensure_ascii=False, separators=(",", ":"))
     block = f'''
   <!-- SEO:START -->
@@ -247,14 +252,14 @@ def render(filename: str, title: str, description: str, suffix: str) -> None:
   <meta property="og:description" content="{html.escape(description, quote=True)}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{url}">
-  <meta property="og:image" content="{IMAGE}">
+  <meta property="og:image" content="{image}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Torus-Node Research Initiative: Emergent Spacetime, Gravity, and Gauge Structure">
+  <meta property="og:image:alt" content="{html.escape(image_alt, quote=True)}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{html.escape(title, quote=True)}">
   <meta name="twitter:description" content="{html.escape(description, quote=True)}">
-  <meta name="twitter:image" content="{IMAGE}">
+  <meta name="twitter:image" content="{image}">
   <script type="application/ld+json">{structured}</script>
   <!-- SEO:END -->'''
     description_tag = re.search(r'<meta name="description"[^>]*>', text)

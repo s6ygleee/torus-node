@@ -71,6 +71,7 @@
     const submit = new URL(item.submission);
     submit.searchParams.set('title', '[' + item.id + '] ' + item.title);
     addLink(action, submit.href, 'Submit evidence on GitHub');
+    if (item.tracking_issue) addLink(action, item.tracking_issue, 'Discussion and progress: issue #' + item.tracking_issue.split('/').pop());
     card.append(action);
     return card;
   };

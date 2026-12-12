@@ -68,6 +68,8 @@ def entry(kind, row):
         join_url = row["submission"].partition("?")[0] + "?" + join_query + "&" + title
         parts.append("<p>" + link(join_url, "Ask a question or join this challenge") + "</p>")
         parts.append(link(row["submission"] + "&" + title, "Submit evidence on GitHub"))
+        if row.get("tracking_issue"):
+            parts.append("<p>" + link(row["tracking_issue"], "Discussion and progress: issue #" + row["tracking_issue"].rsplit("/", 1)[1]) + "</p>")
     elif kind == "projects":
         parts.append(link("challenges.html?project=" + row["id"], "Browse challenges"))
     elif kind == "knowledge":
