@@ -8,11 +8,12 @@ from pathlib import Path
 from urllib.parse import urlencode, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
+# kind: (data file, list key, host page). Projects and milestones share a page with another catalog.
 CATALOGS = {
-    "projects": ("projects", "items"),
-    "challenges": ("challenges", "items"),
-    "knowledge": ("graph", "nodes"),
-    "roadmap": ("roadmap", "milestones"),
+    "projects": ("projects", "items", "challenges"),
+    "challenges": ("challenges", "items", "challenges"),
+    "knowledge": ("graph", "nodes", "knowledge"),
+    "roadmap": ("roadmap", "milestones", "control-center"),
 }
 START = "<!-- public catalog start -->"
 END = "<!-- public catalog end -->"
@@ -80,14 +81,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    pending = []
-    for kind, (catalog, key) in CATALOGS.items():
+    pending = {}
+    for kind, (catalog, key, host) in CATALOGS.items():
         data = json.loads((ROOT / "data/public" / f"{catalog}.json").read_text(encoding="utf-8"))
-        page = ROOT / f"{kind}.html"
-        before = page.read_text(encoding="utf-8")
-        pattern = re.escape(START) + ".*?" + re.escape(END)
+        page = ROOT / f"{host}.html"
+        original = page.read_text(encoding="utf-8")
+        before = pending.get(page, original)
+        pattern = "(" + re.escape(f'data-catalog="{kind}"') + "[^>]*>)" + re.escape(START) + ".*?" + re.escape(END)
         rendered = "\n".join([START, *(entry(kind, row) for row in data[key]), END])
-        after, count = re.subn(pattern, lambda _: rendered, before, flags=re.S)
+        after, count = re.subn(pattern, lambda m: m.group(1) + rendered, before, flags=re.S)
         if count != 1:
             raise ValueError(f"{page.name}: expected one static catalog region")
         if kind == "knowledge":
@@ -95,16 +97,17 @@ def main():
                                      lambda _: relation_map(data), after, flags=re.S)
             if matches != 1:
                 raise ValueError("expected one knowledge relation map")
-        stamp = escape(data["updated_at"])
-        after, count = re.subn(r"<p data-catalog-status>[^<]*</p>",
-                               f"<p data-catalog-status>Snapshot updated {stamp}</p>", after)
-        if count != 1:
-            raise ValueError(f"{page.name}: missing snapshot date")
-        if before != after:
-            pending.append((page, after))
-    if args.check and pending:
-        parser.exit(1, "Stale static catalogs: " + ", ".join(p.name for p, _ in pending) + "\n")
-    for page, after in pending:
+        if kind == host:
+            stamp = escape(data["updated_at"])
+            after, count = re.subn(r"<p data-catalog-status>[^<]*</p>",
+                                   f"<p data-catalog-status>Snapshot updated {stamp}</p>", after)
+            if count != 1:
+                raise ValueError(f"{page.name}: missing snapshot date")
+        pending[page] = after
+    stale = {page: text for page, text in pending.items() if text != page.read_text(encoding="utf-8")}
+    if args.check and stale:
+        parser.exit(1, "Stale static catalogs: " + ", ".join(p.name for p in stale) + "\n")
+    for page, after in stale.items():
         page.write_text(after, encoding="utf-8")
 
 
