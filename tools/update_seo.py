@@ -22,6 +22,7 @@ PAGES = {
     "contribute.html": ("Contribute · Torus-Node", "Where to submit each kind of result: Lean proofs, reproductions, counterexamples, calculations and new theorems, with one GitHub form per type.", "contribute.html"),
     "updates.html": ("Research Updates · Torus-Node", "UTC-dated publication, software, verification, and portal updates for the Torus-Node research initiative.", "updates.html"),
     "about.html": ("About · Torus-Node", "About the independent Torus-Node Research Initiative and its initiating researcher, Youngik (Tom) Lee.", "about.html"),
+    "hilbert-polya.html": ("Hilbert–Pólya Operator from a Torus Model · Lean 4", "A candidate Hilbert–Pólya operator for the Riemann zeta zeros from the torus-node model: the argument in five steps, Lean 4 code, interval certificates, how to check.", "hilbert-polya.html"),
     "author.html": ("Youngik (Tom) Lee · Author · Torus-Node", "Youngik (Tom) Lee: author of the Torus-Node model and the Hilbert–Pólya operator model. Papers, research areas over time and Lean 4 code.", "author.html"),
     "logic-chain.html": ('Logic Chain · Torus-Node', 'The Torus-Node model from axioms to predictions: proved, conditional and open steps, ranked weak points and the experimental status of each prediction.', "logic-chain.html"),
     "control-center.html": ('Research Map · Torus-Node', 'Torus-Node research tracks, exact proof gaps, dated milestones, the live work board and verification records.', "control-center.html"),
@@ -45,6 +46,7 @@ PAGE_KEYWORDS = {
     "contribute.html": ["research reproducibility", "counterexamples", "Lean 4 contributions"],
     "updates.html": ["Torus-Node research updates", "preprint version 2", "Lean 4 release", "Zenodo v1.1.0", "UTC publication dates"],
     "about.html": ["Torus-Node Research Initiative", "Torus-Node model", "Torus-Node theory", "torus theory", "grand unified theory", "GUT", "theory of everything", "TOE", "Youngik Tom Lee", "independent theoretical physics research"],
+    "hilbert-polya.html": ["Hilbert-Polya operator", "Hilbert–Pólya conjecture", "Riemann zeta zeros", "Riemann hypothesis", "Weil positivity", "spectral interpretation of zeta zeros", "Lean 4", "interval arithmetic", "torus-node model"],
     "author.html": ["Youngik Tom Lee", "Youngik Lee", "Torus-Node model author", "Hilbert-Polya operator", "Collatz conjecture numerical approach", "Lean 4 formal verification", "ORCID 0000-0002-8993-7726"],
     "logic-chain.html": ['Torus-Node logic chain', 'Torus-Node predictions', 'top quark mass bound', 'axion dark matter', 'falsification', 'emergent spacetime', 'quantum gravity'],
     "control-center.html": ['Torus-Node research map', 'proof gaps', 'research tracks', 'open science'],
@@ -104,6 +106,30 @@ def graph(filename: str, title: str, description: str, url: str) -> dict:
         "founder": {"@id": BASE + "#youngik-tom-lee"},
     }
     items = [website, webpage, initiative, person]
+    if filename == "hilbert-polya.html":
+        article = {
+            "@type": "ScholarlyArticle",
+            "@id": url + "#paper",
+            "headline": "A geometric and physical model for the Hilbert–Pólya operator: the torus-node vacuum, the rate of realization and shape resonances",
+            "author": {"@id": BASE + "#youngik-tom-lee"},
+            "datePublished": "2026-11-30",
+            "identifier": "https://doi.org/10.5281/zenodo.24651294",
+            "sameAs": ["https://doi.org/10.5281/zenodo.24890913", "https://doi.org/10.20944/preprints202612.0926.v1"],
+            "keywords": PAGE_KEYWORDS[filename],
+        }
+        code = {
+            "@type": "SoftwareSourceCode",
+            "@id": url + "#code",
+            "name": "Hilbert-Polya operator in the torus-node model: partial Lean 4 formalization, reproduction scripts and interval certificates",
+            "author": {"@id": BASE + "#youngik-tom-lee"},
+            "codeRepository": "https://github.com/s6ygleee/hilbert-polya-lean4",
+            "identifier": "https://doi.org/10.5281/zenodo.24657362",
+            "programmingLanguage": ["Lean 4", "Python"],
+            "license": "https://opensource.org/licenses/MIT",
+            "isBasedOn": {"@id": url + "#paper"},
+        }
+        webpage["mainEntity"] = {"@id": url + "#paper"}
+        items += [article, code]
     breadcrumb_names = {
         "research.html": "Research",
         "research-briefs.html": "Research briefs",
@@ -116,6 +142,7 @@ def graph(filename: str, title: str, description: str, url: str) -> dict:
         "contribute.html": "Contribute",
         "about.html": "About",
         "author.html": "Author",
+        "hilbert-polya.html": "Hilbert–Pólya operator",
         "logic-chain.html": 'Logic Chain',
         "control-center.html": 'Research Map',
         "roadmap.html": 'Roadmap',
