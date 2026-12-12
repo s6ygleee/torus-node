@@ -17,6 +17,7 @@
       "success_criteria": ["A source-cited implication proof, missing-premise result, or explicit counterexample."],
       "failure_record": "Document unsuccessful approaches and the exact obstruction.",
       "submission": "https://github.com/s6ygleee/torus-node/issues/new?template=counterexample-or-error.yml",
+      "tracking_issue": "https://github.com/s6ygleee/torus-node/issues/25",
       "verification_status": "not_reviewed"
     },
     {
@@ -33,6 +34,7 @@
       "success_criteria": ["Exact source hash, environment, commands, full result and limitations are attached."],
       "failure_record": "A reproducible toolchain or checker failure is a valid result.",
       "submission": "https://github.com/s6ygleee/torus-node/issues/new?template=mathematical-verification.yml",
+      "tracking_issue": "https://github.com/s6ygleee/torus-node/issues/26",
       "verification_status": "not_reviewed"
     },
     {
@@ -49,6 +51,7 @@
       "success_criteria": ["A deterministic regression test or a reproducible vulnerability report."],
       "failure_record": "Keep non-working attack fixtures with an explanation when useful.",
       "submission": "https://github.com/s6ygleee/torus-node/issues/new?template=counterexample-or-error.yml",
+      "tracking_issue": "https://github.com/s6ygleee/torus-node/issues/27",
       "verification_status": "not_reviewed"
     }
   ]
