@@ -9,6 +9,7 @@ SOURCES = [
     ROOT / 'README.md',
     ROOT / 'publications.html',
     ROOT / 'updates.html',
+    ROOT / 'research-record.html',
     ROOT / 'verification.html',
     ROOT / 'CITATION.cff',
 ]
