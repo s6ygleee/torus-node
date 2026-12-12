@@ -991,3 +991,23 @@ svg[data-zoom].zoomed:active { cursor: grabbing; }
 .au-code { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 760px) { .au-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .au-stats div:last-child { grid-column: span 2; } .au-code { grid-template-columns: minmax(0, 1fr); } }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Visitor journey (home) and submission router (contribute) */
+.journey { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; counter-reset: none; }
+.journey a { display: flex; flex-direction: column; gap: .35rem; height: 100%; padding: 1rem 1.1rem; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--panel); color: var(--text); text-decoration: none; position: relative; transition: border-color .15s, transform .15s; }
+.journey li:not(:last-child) a::after { content: "\2192"; position: absolute; right: -.75rem; top: 50%; transform: translateY(-50%); color: var(--gold); font-weight: 700; z-index: 1; }
+.journey a:hover, .journey a:focus-visible { border-color: var(--cyan); transform: translateY(-2px); }
+.journey .kicker { margin: 0; }
+.journey b { font-size: 1.02rem; }
+.journey em { font-style: normal; color: var(--muted); font-size: .9rem; }
+.router { display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem; margin: 1rem 0; }
+.route-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .75rem 1rem; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--panel); color: var(--text); text-decoration: none; }
+.route-row:hover, .route-row:focus-visible { border-color: var(--cyan); }
+.route-row span { color: var(--cyan-soft); font-size: .85rem; text-align: right; }
+.route-row span::after { content: " \2192"; }
+@media (max-width: 860px) {
+  .journey { grid-template-columns: 1fr 1fr; }
+  .journey li a::after { display: none; }
+  .router { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) { .journey { grid-template-columns: 1fr; } .route-row { flex-direction: column; align-items: flex-start; } .route-row span { text-align: left; } }

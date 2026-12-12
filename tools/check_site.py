@@ -65,9 +65,9 @@ def main() -> int:
     parsed: dict[Path, Document] = {}
 
     expected = {
-        "index.html", "research.html", "research-briefs.html", "publications.html", "verification.html",
+        "index.html", "research.html", "publications.html", "verification.html",
         "open-problems.html", "community.html", "contribute.html", "about.html", "updates.html", "404.html",
-        "projects.html", "challenges.html", "knowledge.html", "roadmap.html", "lab.html",
+        "challenges.html", "knowledge.html", "lab.html", "control-center.html",
     }
     missing_pages = sorted(expected - {path.name for path in html_files})
     if missing_pages:
@@ -88,6 +88,8 @@ def main() -> int:
             errors.append(f"{file.name}: missing title")
         if not doc.viewport:
             errors.append(f"{file.name}: missing viewport metadata")
+        if 'http-equiv="refresh"' in raw:  # moved-page stub
+            continue
         if file.name != "404.html" and not doc.description:
             errors.append(f"{file.name}: missing description metadata")
         if file.name not in {"index.html", "404.html"} and "BreadcrumbList" not in raw:

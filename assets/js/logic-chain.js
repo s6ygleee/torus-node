@@ -158,7 +158,7 @@
     if (tasks.length) {
       const dd = el('dd');
       tasks.forEach(w => dd.append(el('p', w.public_id + ': ' + w.status.replace('_', ' ') + ', ' + w.priority + ' priority (updated ' + w.updated + ')')));
-      dd.append(link('Live work board', 'roadmap.html#work-board'));
+      dd.append(link('Live work board', 'control-center.html#work-board'));
       dl.append(el('dt', 'Work status'), dd);
     }
     if (n.track) { const dd = el('dd'); dd.append(link('Research track ' + n.track, 'control-center.html#' + n.track)); dl.append(el('dt', 'Work on it'), dd); }

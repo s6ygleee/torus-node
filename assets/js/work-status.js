@@ -3,7 +3,7 @@
   if (!board) return;
   const COLS = [['in_progress', 'In progress'], ['ready', 'Ready'], ['backlog', 'Backlog'], ['done', 'Done']];
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
-  const href = id => /^(LC|PRED|BR)-/.test(id) ? 'logic-chain.html#' + id : /^P[01]-/.test(id) ? 'control-center.html#' + id : /^TN-C/.test(id) ? 'challenges.html#' + id : 'projects.html#' + id;
+  const href = id => /^(LC|PRED|BR)-/.test(id) ? 'logic-chain.html#' + id : /^P[01]-/.test(id) ? 'control-center.html#' + id : /^TN-C/.test(id) ? 'challenges.html#' + id : 'challenges.html#' + id;
   fetch('data/public/work-status.json').then(r => r.json()).then(d => {
     board.replaceChildren(...COLS.map(([key, label]) => {
       const items = d.items.filter(i => i.status === key);

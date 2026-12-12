@@ -12,27 +12,24 @@ IMAGE = BASE + "assets/images/torus-node-social.png"
 DATA = json.loads((ROOT / "assets/data/research-metadata.json").read_text(encoding="utf-8-sig"))
 
 PAGES = {
-    "index.html": ("Torus-Node Model Research | Emergent Spacetime & Quantum Gravity", "Independent Torus-Node model and torus theory research on emergent spacetime, quantum gravity, gauge structure, grand unified theory (GUT), and theory of everything (TOE).", ""),
-    "research.html": ("Torus-Node Theory | Torus Theory, GUT & TOE", "Torus theory and the Torus-Node theory framework: emergent spacetime, quantum gravity, gauge structure, grand unified theory (GUT), and theory of everything (TOE) research boundaries.", "research.html"),
-    "research-briefs.html": ("Research Briefs | Torus-Node Model, D4 Stability & GUT/TOE Context", "Short, testable research briefs for the Torus-Node model: D4 spectral stability, finite reflection positivity, S4 gauge representations, Lean 4 verification, and carefully bounded GUT and TOE context.", "research-briefs.html"),
+    "index.html": ("Torus-Node Model | Emergent Spacetime & Quantum Gravity", "Torus-Node: finite torus cells rebuilding spacetime, gauge forces and gravity. Lean-checked results, open problems, and how to submit proofs or counterexamples.", ""),
+    "research.html": ("Torus-Node Theory | Torus Theory, GUT & TOE", "The Torus-Node theory: emergent spacetime, quantum gravity and gauge structure from torus nodes, with explicit GUT and TOE research boundaries.", "research.html"),
     "publications.html": ("Publications · Torus-Node", "Verified publication metadata, software records, and citation guidance for the Torus-Node research program.", "publications.html"),
     "research-record.html": ("Research Record · Torus-Node", "A versioned provenance network connecting Torus-Node publications, formal releases, and independent research by other authors through explicit references.", "research-record.html"),
     "verification.html": ("Verification · Torus-Node", "Verification scope, Lean 4 resources, reproducibility workflow, and limitations for the Torus-Node research program.", "verification.html"),
-    "open-problems.html": ("Open Research Problems · Torus-Node", "Open mathematical and physical research problems in continuum reconstruction, reflection positivity, gauge structure, gravity, and phenomenology.", "open-problems.html"),
+    "open-problems.html": ("Open Research Problems · Torus-Node", "Seven open Torus-Node problems, with three starter targets (D4 stability, reflection positivity, S4 gauge representations) and how to verify a result.", "open-problems.html"),
     "community.html": ("Research Community · Torus-Node", "GitHub Discussions, Issues, Pull Requests, and evidence-based scientific exchange for the Torus-Node research program.", "community.html"),
-    "contribute.html": ("Contribute · Torus-Node", "How to reproduce results, report errors, submit counterexamples, contribute Lean code, and propose research collaboration.", "contribute.html"),
+    "contribute.html": ("Contribute · Torus-Node", "Where to submit each kind of result: Lean proofs, reproductions, counterexamples, calculations and new theorems, with one GitHub form per type.", "contribute.html"),
     "updates.html": ("Research Updates · Torus-Node", "UTC-dated publication, software, verification, and portal updates for the Torus-Node research initiative.", "updates.html"),
     "about.html": ("About · Torus-Node", "About the independent Torus-Node Research Initiative and its initiating researcher, Youngik (Tom) Lee.", "about.html"),
-    "author.html": ("Youngik (Tom) Lee · Author · Torus-Node", "Youngik (Tom) Lee: author of the Torus-Node model and the Hilbert–Pólya operator model. Papers on arXiv, Preprints.org and Zenodo, research areas over time and Lean 4 repositories.", "author.html"),
-    "logic-chain.html": ('Logic Chain · Torus-Node', 'The Torus-Node model from axioms to predictions: proved, conditional and open steps, ranked weak points, experimental status of each prediction and every branch point.', "logic-chain.html"),
-    "control-center.html": ('Research Map · Torus-Node', 'Active Torus-Node research tracks, exact proof gaps, operational progress, public owners and verification records.', "control-center.html"),
-    "roadmap.html": ('Roadmap · Torus-Node', 'Public Torus-Node milestones and their evidence; implementation progress is not scientific verification.', "roadmap.html"),
+    "author.html": ("Youngik (Tom) Lee · Author · Torus-Node", "Youngik (Tom) Lee: author of the Torus-Node model and the Hilbert–Pólya operator model. Papers, research areas over time and Lean 4 code.", "author.html"),
+    "logic-chain.html": ('Logic Chain · Torus-Node', 'The Torus-Node model from axioms to predictions: proved, conditional and open steps, ranked weak points and the experimental status of each prediction.', "logic-chain.html"),
+    "control-center.html": ('Research Map · Torus-Node', 'Torus-Node research tracks, exact proof gaps, dated milestones, the live work board and verification records.', "control-center.html"),
     "knowledge.html": ('Knowledge Graph · Torus-Node', 'Reviewed Torus-Node definitions, assumptions, theorems, open boundaries and evidence relations.', "knowledge.html"),
     "lab.html": ('Interactive Lab · Torus-Node', 'Explore Torus-Node branches and predictions interactively: top-mass bounds, axion mass against haloscope ranges, torus geometry and node-to-field stages.', "lab.html"),
-    "challenges.html": ('Open Challenges · Torus-Node', 'Bounded Torus-Node research challenges with stable IDs and GitHub submission routes.', "challenges.html"),
-    "projects.html": ('Research Projects · Torus-Node', 'Torus-Node research projects, their scope, status and evidence.', "projects.html"),
-    "terminology.html": ('Terminology · Torus-Node', 'English explanations and Japanese, Russian and German search terms for Torus-Node research: emergent spacetime, D4, gauge structure, gravity, Lean verification and open problems.', "terminology.html"),
-    "notes.html": ('Research Notes · Torus-Node', 'The public Torus-Node research notes in the browser: linked chain steps, predictions, branch points and experiments with backlinks, a local graph and live work status.', "notes.html"),
+    "challenges.html": ('Open Challenges · Torus-Node', 'Three Torus-Node projects and their bounded challenges, with stable IDs, prerequisites and GitHub submission routes.', "challenges.html"),
+    "terminology.html": ('Terminology · Torus-Node', 'Torus-Node terms explained in English, with Japanese, Russian and German search terms: emergent spacetime, D4, gauge structure, gravity and Lean verification.', "terminology.html"),
+    "notes.html": ('Research Notes · Torus-Node', 'Public Torus-Node research notes in the browser: chain steps, predictions, branch points and experiments with backlinks and a local graph.', "notes.html"),
     "connections.html": ('Related Research · Torus-Node', 'How Torus-Node predictions connect to running experiments and recent related papers, refreshed weekly from arXiv.', "connections.html"),
 }
 
@@ -209,6 +206,9 @@ def render(filename: str, title: str, description: str, suffix: str) -> None:
     url = BASE + suffix
     text = re.sub(r'\s*<meta property="og:[^>]+>', "", text)
     text = re.sub(r'\s*<meta name="twitter:[^>]+>', "", text)
+    text = re.sub(r'<title>.*?</title>', lambda _: f'<title>{html.escape(title, quote=False)}</title>', text, count=1, flags=re.S)
+    text = re.sub(r'<meta name="description" content="[^"]*">',
+                  lambda _: f'<meta name="description" content="{html.escape(description, quote=True)}">', text, count=1)
     marker_pattern = r'\s*<!-- SEO:START -->.*?<!-- SEO:END -->'
     text = re.sub(marker_pattern, "", text, flags=re.S)
     structured = json.dumps(graph(filename, title, description, url), ensure_ascii=False, separators=(",", ":"))

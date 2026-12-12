@@ -15,14 +15,14 @@ from page_purpose import ICONS, PURPOSE  # noqa: E402
 
 # (top-level label, landing page, [(page, label), ...])
 SECTIONS = [
-    ("Status", "logic-chain.html", [("logic-chain.html", "Logic chain"), ("control-center.html", "Research map and gaps"), ("notes.html", "Research notes"), ("roadmap.html", "Roadmap and work board")]),
-    ("Theory", "research.html", [("research.html", "The theory"), ("research-briefs.html", "Research briefs"), ("open-problems.html", "Open problems"), ("knowledge.html", "Knowledge graph"), ("terminology.html", "Terminology")]),
+    ("Status", "logic-chain.html", [("logic-chain.html", "Logic chain"), ("control-center.html", "Research map, milestones and work board"), ("notes.html", "Research notes")]),
+    ("Theory", "research.html", [("research.html", "The theory"), ("open-problems.html", "Open problems"), ("knowledge.html", "Knowledge graph"), ("terminology.html", "Terminology")]),
     ("Lab", "lab.html", [("lab.html", "Interactive lab")]),
-    ("Contribute", "contribute.html", [("contribute.html", "How to contribute"), ("challenges.html", "Open work"), ("projects.html", "Projects"), ("community.html", "Community")]),
+    ("Contribute", "contribute.html", [("contribute.html", "How to contribute"), ("challenges.html", "Open work and projects"), ("community.html", "Community")]),
     ("Records", "publications.html", [("publications.html", "Publications"), ("verification.html", "Verification"), ("research-record.html", "Research record"), ("connections.html", "Related research"), ("updates.html", "Updates")]),
     ("About", "about.html", [("about.html", "About"), ("author.html", "Author")]),
 ]
-SKIP = {"404.html"}
+SKIP = {"404.html", "research-briefs.html", "projects.html", "roadmap.html"}  # moved-page stubs
 NAV_RE = re.compile(r'<nav class="site-nav"[^>]*>.*?</nav>', re.S)
 MAP_RE = re.compile(r'\s*<!-- sitemap:start -->.*?<!-- sitemap:end -->', re.S)
 TABS_RE = re.compile(r'\s*<!-- tabs:start -->.*?<!-- tabs:end -->', re.S)
@@ -56,7 +56,7 @@ def sitemap_html():
         rows.append(f'<p><b>{label}</b> {links}</p>')
     rows.append('<p><b>Tools</b> <a href="https://github.com/s6ygleee/torus-node">GitHub</a> '
                 '<a href="notes.html">Obsidian notes</a> '
-                '<a href="roadmap.html#work-board">Linear work board</a></p>')
+                '<a href="control-center.html#work-board">Linear work board</a></p>')
     return ('\n<!-- sitemap:start --><nav class="footer-sitemap" aria-label="Site map">'
             + ''.join(rows) + '</nav><!-- sitemap:end -->')
 
