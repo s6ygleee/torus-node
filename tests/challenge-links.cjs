@@ -34,7 +34,10 @@ test('every challenge renders distinct participation and evidence links', async 
       child.textContent === 'Verification status: ' + item.verification_status.replaceAll('_', ' ')));
 
     const actions = card.children.find(child => child.className === 'actions');
-    const urls = actions.children.map(link => new URL(link.href));
+    const all = actions.children.map(link => new URL(link.href));
+    const tracking = all.filter(url => /\/issues\/[0-9]+$/.test(url.pathname));
+    assert.deepEqual(tracking.map(url => url.href), item.tracking_issue ? [item.tracking_issue] : []);
+    const urls = all.filter(url => !tracking.includes(url));
     assert.equal(urls.length, 2);
     assert.equal(urls[0].searchParams.get('challenge'), item.id);
     const templates = urls.map(url => url.searchParams.get('template'));
