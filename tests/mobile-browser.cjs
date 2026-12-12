@@ -72,10 +72,10 @@ async function run(browser) {
     await call('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, mobile: true, deviceScaleFactor: 2 });
     await call('Page.navigate', { url: base + 'challenges.html?project=TN-P002' });
     for (let i = 0; i < 100; i++) {
-      if (await evaluate("document.querySelectorAll('.catalog-card').length === 1 && !!document.getElementById('TN-C002')")) break;
+      if (await evaluate("document.querySelectorAll('[data-catalog=challenges] .catalog-card').length === 1 && !!document.getElementById('TN-C002')")) break;
       await delay(100);
     }
-    assert.equal(await evaluate("document.querySelectorAll('.catalog-card').length"), 1);
+    assert.equal(await evaluate("document.querySelectorAll('[data-catalog=challenges] .catalog-card').length"), 1);
     assert.ok(await evaluate("!!document.querySelector('#TN-C002 a[href*=challenge-participation]')"));
     assert.ok(await evaluate("document.documentElement.scrollWidth <= 390"), 'mobile horizontal overflow');
     assert.ok(await evaluate("document.querySelector('.nav-toggle').click(); document.querySelector('.nav-toggle').getAttribute('aria-expanded') === 'true'"));
