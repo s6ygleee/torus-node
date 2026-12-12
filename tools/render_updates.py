@@ -8,7 +8,6 @@ import json
 import re
 from pathlib import Path
 
-from version_history import work_cards
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "assets/data/research-records.json"
@@ -43,8 +42,15 @@ def time_tag(value: str) -> str:
 def render_page(registry: dict) -> None:
     series_by_date = sorted(registry["series"],
                             key=lambda s: max(sort_key(r) for r in s["versions"]), reverse=True)
-    cards = "\n".join(work_cards(s["versions"], fallback_title=s["title"],
-                                 label=s["label"]) for s in series_by_date)
+    # Full version tables live only on research-record.html; here each series shows its latest version.
+    def latest_card(series: dict) -> str:
+        latest = max(series["versions"], key=sort_key)
+        return (f'          <article class="card"><span class="tag preprint">{html.escape(series["label"])}</span>'
+                f'<h3>{html.escape(series["title"])}</h3>'
+                f'<p>Version {html.escape(latest["version"])} · {html.escape(latest["venue"])} · {time_tag(latest["published_at"])}</p>'
+                f'<p><a href="{html.escape(latest["url"], quote=True)}">{html.escape(latest["doi"])}</a> · '
+                f'<a href="research-record.html#{html.escape(series["id"], quote=True)}">All {len(series["versions"])} versions</a></p></article>')
+    cards = "\n".join(latest_card(s) for s in series_by_date)
     text = UPDATES.read_text(encoding="utf-8")
     pattern = r"<!-- AUTO:UPDATES_RECORDS:START -->.*?<!-- AUTO:UPDATES_RECORDS:END -->"
     replacement = "<!-- AUTO:UPDATES_RECORDS:START -->" + chr(10) + cards + chr(10) + "<!-- AUTO:UPDATES_RECORDS:END -->"
