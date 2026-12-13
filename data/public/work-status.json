@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-13T07:38:57+00:00",
+  "updated_at": "2026-12-13T07:54:32+00:00",
   "source": "Maintainer work board (allowlisted public fields only)",
   "items": [
     {
@@ -57,39 +57,39 @@
       "status": "backlog",
       "priority": "urgent",
       "project": "Lean v1.1.0 Reproduction Audit",
-      "updated": "2026-12-06"
+      "updated": "2026-12-13"
     },
     {
       "public_id": "TN-P003",
       "title": "Build the public research control center and verification feed",
-      "status": "in_progress",
+      "status": "done",
       "priority": "urgent",
       "project": "30-Day Internal Operations & Public MVP Preparation",
-      "updated": "2026-12-08"
+      "updated": "2026-12-13"
     },
     {
       "public_id": "TN-P003",
       "title": "Validate the default-deny public export and portal regression gate",
-      "status": "backlog",
+      "status": "done",
       "priority": "urgent",
       "project": "30-Day Internal Operations & Public MVP Preparation",
-      "updated": "2026-12-06"
+      "updated": "2026-12-13"
     },
     {
       "public_id": "TN-P003",
       "title": "Implement external submission evidence gates",
-      "status": "in_progress",
+      "status": "done",
       "priority": "urgent",
       "project": "30-Day Internal Operations & Public MVP Preparation",
-      "updated": "2026-12-06"
+      "updated": "2026-12-13"
     },
     {
       "public_id": "TN-P003",
       "title": "Configure Linear visual control views and GitHub workflow",
-      "status": "backlog",
+      "status": "in_progress",
       "priority": "urgent",
       "project": "30-Day Internal Operations & Public MVP Preparation",
-      "updated": "2026-12-06"
+      "updated": "2026-12-13"
     },
     {
       "public_id": "TN-P003",
