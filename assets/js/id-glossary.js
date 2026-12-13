@@ -11,6 +11,16 @@
   const info = {};
   const kindOf = id => id.startsWith('TN-OP') ? KIND['TN-OP'] : KIND[id.slice(0, id.startsWith('TN-') ? 4 : id.indexOf('-') === 2 ? 2 : id.indexOf('-'))] || 'ID';
 
+  // Load the ID data only when the page shows an ID (now or after a catalog renders).
+  const HAS_ID = /\b(LC-\d{2}|PRED-\d{3}|BR-\d|P[01]-\d{2}|TN-OP-\d{2}|TN-[A-Z]\d{3})\b/;
+  if (!HAS_ID.test(main.textContent)) {
+    const wait = new MutationObserver(() => { if (HAS_ID.test(main.textContent)) { wait.disconnect(); load(); } });
+    wait.observe(main, { childList: true, subtree: true, characterData: true });
+    return;
+  }
+  load();
+
+  function load() {
   const get = url => fetch(url).then(r => r.ok ? r.json() : null).catch(() => null);
   Promise.all([get('data/public/logic-chain.json'), get('data/public/control-center.json'), get('data/public/challenges.json'), get('data/public/projects.json')]).then(([chain, cc, ch, pr]) => {
     if (chain) {
@@ -25,6 +35,7 @@
     let timer = null;
     new MutationObserver(() => { clearTimeout(timer); timer = setTimeout(() => annotate(main), 150); }).observe(main, { childList: true, subtree: true });
   });
+  }
 
   function annotate(root) {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
