@@ -90,8 +90,7 @@ button, input, select { font: inherit; }
   top: 0;
   z-index: 20;
   border-bottom: 1px solid var(--line);
-  background: rgba(5, 10, 18, 0.88);
-  backdrop-filter: blur(18px);
+  background: rgba(5, 10, 18, 0.96); /* opaque instead of backdrop blur: blur cost ~0.5 s main-thread on mobile */
 }
 
 .nav-wrap {
