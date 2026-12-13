@@ -64,7 +64,7 @@ def sitemap_html():
 def footer_html():
     return ('<footer class="site-footer"><div class="shell">' + sitemap_html() +
             '\n<div class="footer-note"><span>&copy; <span data-year></span> Youngik (Tom) Lee · Independent theoretical research; '
-            'no unverified affiliations or endorsements.</span><span><a href="data/public/logic-chain.json">Public data</a> · '
+            'no unverified affiliations or endorsements. Text and data <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code MIT.</span><span><a href="data/public/logic-chain.json">Public data</a> · '
             '<a href="https://github.com/s6ygleee/torus-node">Source</a> · <a href="CITATION.cff">Cite</a></span></div>'
             '</div></footer>')
 
