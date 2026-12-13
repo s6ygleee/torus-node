@@ -69,7 +69,7 @@ def graph(filename: str, title: str, description: str, url: str) -> dict:
         "@id": BASE + "#youngik-tom-lee",
         "name": "Youngik (Tom) Lee",
         "url": "https://github.com/s6ygleee",
-        "sameAs": ["https://github.com/s6ygleee", "https://orcid.org/0000-0002-8993-7726"],
+        "sameAs": ["https://github.com/s6ygleee", "https://orcid.org/0000-0002-8993-7726", "https://inspirehep.net/authors/2806404", "https://www.researchgate.net/profile/Youngik-Lee", "https://sciprofiles.com/profile/3534191"],
         "identifier": "https://orcid.org/0000-0002-8993-7726",
         "mainEntityOfPage": BASE + "author.html",
     }

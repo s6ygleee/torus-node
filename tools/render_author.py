@@ -45,6 +45,8 @@ OTHER = ("other", "Other work", "", "var(--muted)", None)
 LINKS = [
     ("ORCID", "https://orcid.org/{orcid}"),
     ("INSPIRE-HEP", "https://inspirehep.net/authors/2806404"),
+    ("ResearchGate", "https://www.researchgate.net/profile/Youngik-Lee"),
+    ("SciProfiles", "https://sciprofiles.com/profile/3534191"),
     ("GitHub", "https://github.com/s6ygleee"),
     ("arXiv", "https://arxiv.org/search/?searchtype=author&query=Lee%2C+Youngik"),
     ("Zenodo", "https://zenodo.org/search?q=metadata.creators.person_or_org.identifiers.identifier%3A{orcid}"),
