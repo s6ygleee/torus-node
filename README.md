@@ -81,4 +81,4 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT
 
 ## Content and code
 
-No repository-wide license is inferred by this portal. Contributors retain rights to their contributions subject to the terms they explicitly provide. The separate Lean archive carries its own license information.
+Code is released under the MIT License; text, figures and data under CC BY 4.0 (see `LICENSE`). Contributions stay attributed to their authors and are accepted under the same terms unless stated otherwise. The separate Lean repositories carry their own licenses.

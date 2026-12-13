@@ -81,6 +81,7 @@ def graph(filename: str, title: str, description: str, url: str) -> dict:
         "description": "Emergent Spacetime, Gravity, and Gauge Structure",
         "inLanguage": "en",
         "publisher": {"@id": BASE + "#youngik-tom-lee"},
+        "license": "https://creativecommons.org/licenses/by/4.0/",
     }
     webpage = {
         "@type": "WebPage",
