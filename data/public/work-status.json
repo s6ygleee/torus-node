@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-07T15:30:40+00:00",
+  "updated_at": "2026-12-13T07:38:57+00:00",
   "source": "Maintainer work board (allowlisted public fields only)",
   "items": [
     {
@@ -65,7 +65,7 @@
       "status": "in_progress",
       "priority": "urgent",
       "project": "30-Day Internal Operations & Public MVP Preparation",
-      "updated": "2026-12-06"
+      "updated": "2026-12-08"
     },
     {
       "public_id": "TN-P003",
