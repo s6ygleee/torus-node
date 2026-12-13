@@ -1,4 +1,5 @@
-(() => {
+// Runs when the browser is idle so tooltips never delay first paint or input.
+(window.requestIdleCallback || (run => setTimeout(run, 200)))(() => {
   // Explain stable IDs (LC-09, PRED-001, BR-3, P0-01, TN-C002, TN-OP-01) wherever they
   // appear in page text: a dotted underline with a plain-language tooltip.
   const main = document.querySelector('main');
@@ -54,4 +55,4 @@
       t.replaceWith(frag);
     });
   }
-})();
+});
