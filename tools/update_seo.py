@@ -10,6 +10,12 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://s6ygleee.github.io/torus-node/"
 IMAGE = BASE + "assets/images/torus-node-social.png"
 PAGE_IMAGES = {  # page-specific share images: (url, alt)
+    "index.html": (BASE + "assets/images/home-social.jpg",
+                   "Torus-Node in five steps: flat torus cells, four directions, gauge forces, gravity and numbers to test, each with its proof status"),
+    "logic-chain.html": (BASE + "assets/images/logic-chain-social.jpg",
+                         "The Torus-Node logic chain: 10 steps from axioms to predictions marked proved or conditional, with branch points"),
+    "lab.html": (BASE + "assets/images/lab-social.jpg",
+                 "Torus-Node interactive lab: a torus with sliders for the top-quark mass bound and the axion mass against haloscope ranges"),
     "hilbert-polya.html": (BASE + "assets/images/hilbert-polya-social.jpg",
                            "A Hilbert-Polya operator from the torus-node model: the first eight zeta zeros on the critical line beside a flat torus"),
 }
