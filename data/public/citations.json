@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "updated_at": "2026-12-11T16:47:54+00:00",
+  "updated_at": "2026-12-14T19:33:42+00:00",
   "orcid": "0000-0002-8993-7726",
   "sources": [
     "Crossref",
@@ -170,8 +170,8 @@
       "self_citations": 3,
       "registry_count": 6,
       "usage": {
-        "views": 18,
-        "downloads": 39
+        "views": 20,
+        "downloads": 48
       },
       "servers": [
         "Zenodo"
@@ -231,7 +231,7 @@
       "registry_count": 0,
       "usage": {
         "views": 44,
-        "downloads": 54
+        "downloads": 58
       },
       "servers": [
         "Preprints.org",
@@ -279,7 +279,7 @@
       "self_citations": 0,
       "registry_count": 0,
       "usage": {
-        "views": 79,
+        "views": 81,
         "downloads": 16
       },
       "servers": [
@@ -322,8 +322,8 @@
       "self_citations": 0,
       "registry_count": 0,
       "usage": {
-        "views": 72,
-        "downloads": 14
+        "views": 83,
+        "downloads": 17
       },
       "servers": [
         "Zenodo"
@@ -699,6 +699,61 @@
           "citations": 0,
           "views": 72,
           "downloads": 14
+        },
+        "p-a-precis-minimal-four-color-holoraumy-and-wolfra": {
+          "citations": 0
+        },
+        "p-constructing-fermionic-particle-wave-equation-on": {
+          "citations": 0
+        },
+        "p-hyperbolic-primality-test-and-catalanmersenne-nu": {
+          "citations": 0
+        },
+        "p-numerical-approach-on-collatz-conjecture": {
+          "citations": 0
+        },
+        "p-normal-frequency-method-for-finding-the-existenc": {
+          "citations": 0
+        },
+        "p-unfolded-adinkra-properties-of-supermultiplets-i": {
+          "citations": 0
+        },
+        "p-n-2-susy-and-the-hexipentisteriruncicantitruncat": {
+          "citations": 1
+        },
+        "p-numerical-approach-for-fermat-s-last-theorem": {
+          "citations": 0
+        },
+        "p-multi-gaussian-fitting-algorithm-to-determine-mu": {
+          "citations": 0
+        },
+        "p-verifying-the-surjective-relation-between-symmet": {
+          "citations": 0
+        }
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "works": {
+        "sw-hilbert-polya-operator-in-the-torus-node-model-p": {
+          "citations": 0,
+          "views": 20,
+          "downloads": 48
+        },
+        "p-a-geometric-and-physical-model-for-the-hilbertpo": {
+          "citations": 0,
+          "views": 44,
+          "downloads": 58
+        },
+        "p-a-torus-node-model-for-emergent-spacetime-gravit": {
+          "citations": 0,
+          "views": 81,
+          "downloads": 16
+        },
+        "sw-torus-node-model-lean-4-formalisation-and-reprod": {
+          "citations": 0,
+          "views": 83,
+          "downloads": 17
         },
         "p-a-precis-minimal-four-color-holoraumy-and-wolfra": {
           "citations": 0
