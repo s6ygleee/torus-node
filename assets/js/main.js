@@ -47,4 +47,12 @@
     node.textContent = String(new Date().getFullYear());
   });
 
+  // Markdown files are served as raw text: open the formatted GitHub view instead.
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href^="docs/"]');
+    if (!link) return;
+    const href = link.getAttribute('href');
+    if (/\.md(#|$)/.test(href)) link.href = 'https://github.com/s6ygleee/torus-node/blob/main/' + href;
+  }, true);
+
 })();
