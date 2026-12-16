@@ -56,7 +56,9 @@
     const facts = el('dl', 'control-facts');
     [['Area', item.area], ['Public owner', item.public_owner], ['Updated', item.updated_at.slice(0, 10)]]
       .forEach(([term, value]) => facts.append(el('dt', '', term), el('dd', '', value)));
-    card.append(facts, el('h3', '', 'Exact open gap'), el('p', 'proof-gap', item.proof_gap));
+    card.append(el('h3', '', 'Exact open gap'), el('p', 'proof-gap', item.proof_gap));
+    const more = el('details', 'control-more');
+    more.append(el('summary', '', 'Checklist, owner and verification'), facts);
 
     const checks = el('ul', 'checklist');
     item.checklist.forEach(check => {
@@ -65,8 +67,8 @@
         el('span', '', check.label));
       checks.append(row);
     });
-    card.append(checks);
-    if (item.blocked_by.length) card.append(el('p', 'blocked-line', 'Depends on ' + item.blocked_by.join(', ')));
+    more.append(checks);
+    if (item.blocked_by.length) more.append(el('p', 'blocked-line', 'Depends on ' + item.blocked_by.join(', ')));
 
     const axes = el('div', 'verification-axes');
     Object.entries(item.verification).forEach(([key, value]) => {
@@ -74,7 +76,7 @@
       axis.append(el('b', '', key), document.createTextNode(' ' + label(value)));
       axes.append(axis);
     });
-    card.append(axes);
+    more.append(axes);
 
     const actions = el('p', 'actions');
     item.public_links.forEach(link => {
@@ -82,13 +84,16 @@
       anchor.href = link.url;
       actions.append(anchor);
     });
+    more.append(actions);
+    card.append(more);
     const submit = el('a', 'button small primary', 'Work on this gap');
     const target = new URL(item.submission_url);
     target.searchParams.set('title', '[' + item.id + '] ' + item.title);
     target.searchParams.set('track', item.id);
     submit.href = target.href;
-    actions.append(submit);
-    card.append(actions);
+    const submitLine = el('p', 'actions');
+    submitLine.append(submit);
+    card.append(submitLine);
     return card;
   };
 
