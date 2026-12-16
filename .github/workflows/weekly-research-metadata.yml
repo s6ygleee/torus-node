@@ -39,6 +39,8 @@ jobs:
         continue-on-error: true
       - name: Validate logic chain against experiments
         run: python scripts/validate_logic_chain.py
+      - name: Write the refreshed data into the static pages
+        run: python tools/render_static_content.py
       - name: Render relationship map from the latest complete records
         run: python tools/render_research_record.py
       - name: Render updates page and Atom feed

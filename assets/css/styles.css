@@ -247,7 +247,7 @@ h3 { margin-bottom: 0.7rem; font-size: 1.35rem; }
 .record-type {
   display: inline-flex;
   color: var(--cyan);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.13em;
   text-transform: uppercase;
@@ -1032,3 +1032,9 @@ main label input[type="range"] { min-height: 28px; }
 .home-explore-grid > section.compact { padding: 0; }
 @media (min-width: 641px) { .home-explore-grid .grid.three > :nth-child(3):last-child { grid-column: 1 / -1; } }
 @media (max-width: 640px) { .control-metrics { grid-template-columns: repeat(2, 1fr); } .control-metric { padding: 1rem; } }
+.notes-index-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem 2rem; margin: .6rem 0 1.8rem; padding: 0; list-style: none; }
+.notes-index-list span { display: block; color: var(--muted); font-size: .88rem; line-height: 1.5; }
+@media (max-width: 760px) { .notes-index-list { grid-template-columns: minmax(0, 1fr); } }
+.notes-main { scroll-margin-top: 112px; }
+.nl-item abbr, .notes-index-list abbr { flex: none; white-space: nowrap; }
+small { font-size: max(.75rem, .833em); }

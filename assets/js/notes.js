@@ -80,6 +80,10 @@
     renderList('');
     search.addEventListener('input', () => renderList(search.value.trim().toLowerCase()));
     window.addEventListener('hashchange', route);
+    document.querySelector('[data-notes-index]')?.addEventListener('click', e => {
+      const a = e.target.closest('a[href^="#"]');
+      if (a) { show(decodeURIComponent(a.getAttribute('href').slice(1))); view.scrollIntoView({ block: 'start' }); }
+    });
     route();
   }).catch(() => { view.textContent = 'The notes could not be loaded.'; });
 })();
