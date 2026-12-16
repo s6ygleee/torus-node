@@ -72,7 +72,7 @@ def parse(path):
                 value = value.strip().strip('"')
                 props[key] = value if value else []
         body = text[end + 5:]
-    body = body.split("## Your notes")[0].rstrip()
+    body = re.split(r"^## Your notes", body, flags=re.M)[0].rstrip()
     title_line = re.search(r"^# (.+)$", body, re.M)
     return props, body, title_line.group(1) if title_line else path.stem
 
