@@ -190,12 +190,6 @@ def render(data: dict) -> None:
                       lambda m: m.group(0) if m.group(0) in keep else software_doi_url, text)
         path.write_text(text, encoding="utf-8")
 
-    sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
-    sitemap = re.sub(r'<lastmod>[^<]+</lastmod>', f'<lastmod>{data["last_content_update"]}</lastmod>', sitemap)
-    if "<lastmod>" not in sitemap:
-        sitemap = sitemap.replace("</loc><priority>", f'</loc><lastmod>{data["last_content_update"]}</lastmod><priority>')
-    (ROOT / "sitemap.xml").write_text(sitemap, encoding="utf-8")
-
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--offline", action="store_true", help="Render the checked-in metadata without network access")
