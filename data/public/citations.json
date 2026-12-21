@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "updated_at": "2026-12-14T19:33:42+00:00",
+  "updated_at": "2026-12-21T10:48:45+00:00",
   "orcid": "0000-0002-8993-7726",
   "sources": [
     "Crossref",
@@ -139,7 +139,17 @@
       "latest": "2026-12-11",
       "id": "sw-hilbert-polya-operator-in-the-torus-node-model-p",
       "errors": [],
-      "citing": [],
+      "citing": [
+        {
+          "title": "The Alpöge–Claude Lean 4 Proof of the Riemann Hypothesis: A Review of Preprints on Its Structure, Verification and Use, 4–10 December 2026 (Week 3)",
+          "doi": "10.5281/zenodo.25116308",
+          "year": 2026,
+          "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+          "key": "https://openalex.org/W7250732412",
+          "self": false,
+          "new": true
+        }
+      ],
       "self_citing": [
         {
           "title": "10.5281/zenodo.24651294",
@@ -166,12 +176,12 @@
           "self": true
         }
       ],
-      "citations": 0,
+      "citations": 1,
       "self_citations": 3,
       "registry_count": 6,
       "usage": {
-        "views": 20,
-        "downloads": 48
+        "views": 37,
+        "downloads": 52
       },
       "servers": [
         "Zenodo"
@@ -230,8 +240,8 @@
       "self_citations": 0,
       "registry_count": 0,
       "usage": {
-        "views": 44,
-        "downloads": 58
+        "views": 66,
+        "downloads": 67
       },
       "servers": [
         "Preprints.org",
@@ -274,13 +284,22 @@
       "id": "p-a-torus-node-model-for-emergent-spacetime-gravit",
       "errors": [],
       "citing": [],
-      "self_citing": [],
+      "self_citing": [
+        {
+          "title": "A Geometric and Physical Model for the Hilbert–Pólya Operator: The Torus-Node Vacuum, the Rate of Realization and Shape Resonances",
+          "doi": "10.20944/preprints202612.0926.v1",
+          "year": 2026,
+          "venue": "Preprints.org",
+          "key": "https://openalex.org/W7240930011",
+          "self": true
+        }
+      ],
       "citations": 0,
-      "self_citations": 0,
+      "self_citations": 1,
       "registry_count": 0,
       "usage": {
-        "views": 81,
-        "downloads": 16
+        "views": 90,
+        "downloads": 24
       },
       "servers": [
         "Preprints.org",
@@ -317,13 +336,22 @@
       "id": "sw-torus-node-model-lean-4-formalisation-and-reprod",
       "errors": [],
       "citing": [],
-      "self_citing": [],
+      "self_citing": [
+        {
+          "title": "A Geometric and Physical Model for the Hilbert–Pólya Operator: The Torus-Node Vacuum, the Rate of Realization and Shape Resonances",
+          "doi": "10.20944/preprints202612.0926.v1",
+          "year": 2026,
+          "venue": "Preprints.org",
+          "key": "https://openalex.org/W7240930011",
+          "self": true
+        }
+      ],
       "citations": 0,
-      "self_citations": 0,
+      "self_citations": 1,
       "registry_count": 0,
       "usage": {
-        "views": 83,
-        "downloads": 17
+        "views": 98,
+        "downloads": 22
       },
       "servers": [
         "Zenodo"
@@ -754,6 +782,61 @@
           "citations": 0,
           "views": 83,
           "downloads": 17
+        },
+        "p-a-precis-minimal-four-color-holoraumy-and-wolfra": {
+          "citations": 0
+        },
+        "p-constructing-fermionic-particle-wave-equation-on": {
+          "citations": 0
+        },
+        "p-hyperbolic-primality-test-and-catalanmersenne-nu": {
+          "citations": 0
+        },
+        "p-numerical-approach-on-collatz-conjecture": {
+          "citations": 0
+        },
+        "p-normal-frequency-method-for-finding-the-existenc": {
+          "citations": 0
+        },
+        "p-unfolded-adinkra-properties-of-supermultiplets-i": {
+          "citations": 0
+        },
+        "p-n-2-susy-and-the-hexipentisteriruncicantitruncat": {
+          "citations": 1
+        },
+        "p-numerical-approach-for-fermat-s-last-theorem": {
+          "citations": 0
+        },
+        "p-multi-gaussian-fitting-algorithm-to-determine-mu": {
+          "citations": 0
+        },
+        "p-verifying-the-surjective-relation-between-symmet": {
+          "citations": 0
+        }
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "works": {
+        "sw-hilbert-polya-operator-in-the-torus-node-model-p": {
+          "citations": 1,
+          "views": 37,
+          "downloads": 52
+        },
+        "p-a-geometric-and-physical-model-for-the-hilbertpo": {
+          "citations": 0,
+          "views": 66,
+          "downloads": 67
+        },
+        "p-a-torus-node-model-for-emergent-spacetime-gravit": {
+          "citations": 0,
+          "views": 90,
+          "downloads": 24
+        },
+        "sw-torus-node-model-lean-4-formalisation-and-reprod": {
+          "citations": 0,
+          "views": 98,
+          "downloads": 22
         },
         "p-a-precis-minimal-four-color-holoraumy-and-wolfra": {
           "citations": 0
