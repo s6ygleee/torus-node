@@ -15,7 +15,7 @@ Arms: Unrestricted Poisson source / declared finite completion
 
 What selects: None yet; the source-completion theorem is not satisfied
 
-Public: [BR-1](https://s6ygleee.github.io/torus-node/logic-chain.html#BR-1)
+Public: [BR-1](https://www.levakuda.com/torus-node/logic-chain.html#BR-1)
 
 ## Your notes
 

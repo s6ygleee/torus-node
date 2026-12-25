@@ -23,7 +23,7 @@ Route: V1 · from [[LC-10]]
 
 - none listed
 
-Public: [PRED-008](https://s6ygleee.github.io/torus-node/logic-chain.html#PRED-008)
+Public: [PRED-008](https://www.levakuda.com/torus-node/logic-chain.html#PRED-008)
 
 ## Your notes
 

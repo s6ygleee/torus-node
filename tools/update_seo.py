@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = "https://s6ygleee.github.io/torus-node/"
+BASE = "https://www.levakuda.com/torus-node/"
 IMAGE = BASE + "assets/images/torus-node-social.png"
 PAGE_IMAGES = {  # page-specific share images: (url, alt)
     "index.html": (BASE + "assets/images/home-social.jpg",

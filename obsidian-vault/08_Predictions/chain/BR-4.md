@@ -15,7 +15,7 @@ Arms: (a) strict D-term boundary / (b) heavy-state threshold
 
 What selects: Choice between unproved premises
 
-Public: [BR-4](https://s6ygleee.github.io/torus-node/logic-chain.html#BR-4)
+Public: [BR-4](https://www.levakuda.com/torus-node/logic-chain.html#BR-4)
 
 ## Your notes
 

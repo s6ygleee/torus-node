@@ -15,7 +15,7 @@ Arms: V11 class / the other nine
 
 What selects: Observed Planck mass (held out); two continuous moduli remain inside the class
 
-Public: [BR-3](https://s6ygleee.github.io/torus-node/logic-chain.html#BR-3)
+Public: [BR-3](https://www.levakuda.com/torus-node/logic-chain.html#BR-3)
 
 ## Your notes
 
