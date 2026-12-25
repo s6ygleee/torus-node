@@ -31,4 +31,4 @@ This map is a public orientation document, not a replacement for the manuscript,
 
 - Preprint: <https://www.preprints.org/manuscript/202611.0941>
 - Lean repository: <https://github.com/s6ygleee/torus-node-lean4>
-- Versioned reproducibility archive: <https://doi.org/10.5281/zenodo.24229820>
+- Versioned reproducibility archive: <https://doi.org/10.5281/zenodo.25622967>

@@ -17,8 +17,8 @@ keywords:
   - Lean 4
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.24229820"
-    description: "Torus-Node Lean 4 formalisation and reproducibility data v1.1.0"
+    value: "10.5281/zenodo.25622967"
+    description: "Torus-Node Lean 4 formalisation and reproducibility data v2.0.0"
 preferred-citation:
   type: article
   title: "A Torus-Node Model for Emergent Spacetime, Gravity, and Gauge Structure"

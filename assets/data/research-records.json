@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_content_update": "2026-12-07",
+  "last_content_update": "2026-12-25",
   "series": [
     {
       "id": "torus-node-preprint",
@@ -82,9 +82,25 @@
           "doi": "10.5281/zenodo.24229820",
           "url": "https://doi.org/10.5281/zenodo.24229820",
           "release_url": "https://github.com/s6ygleee/torus-node-lean4/releases/tag/v1.1.0",
-          "status": "Current archived release",
-          "current": true,
+          "status": "Archived release",
+          "current": false,
           "title": "Torus-Node Lean 4 formalisation and reproducibility data"
+        },
+        {
+          "id": "lean-v2.0.0",
+          "version": "2.0.0",
+          "title": "Torus-Node Lean 4 formalisation and reproducibility data",
+          "authors": [
+            "Lee, Youngik (Tom)"
+          ],
+          "published_at": "2026-12-25T07:04:21.061885Z",
+          "date_precision": "second",
+          "venue": "Zenodo",
+          "doi": "10.5281/zenodo.25622967",
+          "url": "https://doi.org/10.5281/zenodo.25622967",
+          "release_url": "https://github.com/s6ygleee/torus-node-lean4/releases/tag/v2.0.0",
+          "status": "Current archived release",
+          "current": true
         }
       ]
     }
