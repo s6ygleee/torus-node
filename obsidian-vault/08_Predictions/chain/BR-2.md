@@ -15,7 +15,7 @@ Arms: Fixed reference V1 / observationally constrained specialisation
 
 What selects: Choice of question; the two representatives answer different questions
 
-Public: [BR-2](https://s6ygleee.github.io/torus-node/logic-chain.html#BR-2)
+Public: [BR-2](https://www.levakuda.com/torus-node/logic-chain.html#BR-2)
 
 ## Your notes
 

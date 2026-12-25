@@ -23,7 +23,7 @@ Route: induced G · from [[LC-05]]
 
 - none listed
 
-Public: [PRED-009](https://s6ygleee.github.io/torus-node/logic-chain.html#PRED-009)
+Public: [PRED-009](https://www.levakuda.com/torus-node/logic-chain.html#PRED-009)
 
 ## Your notes
 

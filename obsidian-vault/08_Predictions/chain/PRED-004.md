@@ -24,7 +24,7 @@ Route: V1 · from [[LC-10]]
 - [[EXP-MADMAX]]
 - [[EXP-ALPHA]]
 
-Public: [PRED-004](https://s6ygleee.github.io/torus-node/logic-chain.html#PRED-004)
+Public: [PRED-004](https://www.levakuda.com/torus-node/logic-chain.html#PRED-004)
 
 ## Your notes
 

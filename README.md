@@ -6,17 +6,17 @@ This repository is intentionally separate from [`torus-node-lean4`](https://gith
 
 ## Research portal
 
-- Public website: <https://s6ygleee.github.io/torus-node/>
-- Research updates and UTC release history: <https://s6ygleee.github.io/torus-node/updates.html>
-- Machine-readable Atom feed: <https://s6ygleee.github.io/torus-node/feed.xml>
-- Versioned Research Record: <https://s6ygleee.github.io/torus-node/research-record.html>
-- Publications and citation metadata: <https://s6ygleee.github.io/torus-node/publications.html>
-- Research briefs for small, independently testable questions: <https://s6ygleee.github.io/torus-node/research-briefs.html>
-- Evidence-linked projects: <https://s6ygleee.github.io/torus-node/projects.html>
-- Public challenges: <https://s6ygleee.github.io/torus-node/challenges.html>
-- Approved knowledge and evidence relations: <https://s6ygleee.github.io/torus-node/knowledge.html>
-- Public roadmap snapshot: <https://s6ygleee.github.io/torus-node/roadmap.html>
-- Educational Torus Geometry Lab: <https://s6ygleee.github.io/torus-node/lab.html>
+- Public website: <https://www.levakuda.com/torus-node/>
+- Research updates and UTC release history: <https://www.levakuda.com/torus-node/updates.html>
+- Machine-readable Atom feed: <https://www.levakuda.com/torus-node/feed.xml>
+- Versioned Research Record: <https://www.levakuda.com/torus-node/research-record.html>
+- Publications and citation metadata: <https://www.levakuda.com/torus-node/publications.html>
+- Research briefs for small, independently testable questions: <https://www.levakuda.com/torus-node/research-briefs.html>
+- Evidence-linked projects: <https://www.levakuda.com/torus-node/projects.html>
+- Public challenges: <https://www.levakuda.com/torus-node/challenges.html>
+- Approved knowledge and evidence relations: <https://www.levakuda.com/torus-node/knowledge.html>
+- Public roadmap snapshot: <https://www.levakuda.com/torus-node/roadmap.html>
+- Educational Torus Geometry Lab: <https://www.levakuda.com/torus-node/lab.html>
 
 Use these links when citing the portal. The preprint, Zenodo releases, and Lean repository remain the primary research and software records.
 ## Research status
@@ -73,7 +73,7 @@ Then open `http://localhost:8000/`. Opening `index.html` directly also works for
 
 The repository is deployment-ready from the `main` branch root. In repository settings, set **Pages → Build and deployment → Source** to **Deploy from a branch**, then choose **main** and **/(root)**. The expected URL is:
 
-<https://s6ygleee.github.io/torus-node/>
+<https://www.levakuda.com/torus-node/>
 
 ## Contributing
 

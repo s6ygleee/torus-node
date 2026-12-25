@@ -23,7 +23,7 @@ Route: V11, overlap rule · from [[LC-09]]
 
 - none listed
 
-Public: [PRED-012](https://s6ygleee.github.io/torus-node/logic-chain.html#PRED-012)
+Public: [PRED-012](https://www.levakuda.com/torus-node/logic-chain.html#PRED-012)
 
 ## Your notes
 

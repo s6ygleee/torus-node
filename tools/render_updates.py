@@ -14,7 +14,7 @@ REGISTRY = ROOT / "assets/data/research-records.json"
 METADATA = ROOT / "assets/data/research-metadata.json"
 UPDATES = ROOT / "updates.html"
 FEED = ROOT / "feed.xml"
-BASE = "https://s6ygleee.github.io/torus-node/"
+BASE = "https://www.levakuda.com/torus-node/"
 
 
 def parse_value(value: str) -> date | datetime:

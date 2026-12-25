@@ -15,7 +15,7 @@ Arms: Wall suppressing / wall forming / no-axion class
 
 What selects: Initial-data assumption; the wall-forming branch is disfavoured by the theta-quality bound
 
-Public: [BR-6](https://s6ygleee.github.io/torus-node/logic-chain.html#BR-6)
+Public: [BR-6](https://www.levakuda.com/torus-node/logic-chain.html#BR-6)
 
 ## Your notes
 

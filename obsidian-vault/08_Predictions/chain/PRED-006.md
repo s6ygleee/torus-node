@@ -23,7 +23,7 @@ Route: V1 · from [[LC-10]]
 
 - [[EXP-ESPRESSO]]
 
-Public: [PRED-006](https://s6ygleee.github.io/torus-node/logic-chain.html#PRED-006)
+Public: [PRED-006](https://www.levakuda.com/torus-node/logic-chain.html#PRED-006)
 
 ## Your notes
 

@@ -6,6 +6,7 @@ Existing publication and release identifiers are immutable compatibility contrac
 
 - Portal repository: `https://github.com/s6ygleee/torus-node`
 - Portal URL: `https://s6ygleee.github.io/torus-node/`
+- Canonical URL since 2026-12-26: `https://www.levakuda.com/torus-node/` (a mirror refreshed from this repository every 10 minutes). Every `s6ygleee.github.io/torus-node/` address keeps working.
 - Lean repository: `https://github.com/s6ygleee/torus-node-lean4`
 - Preprint v1: `https://doi.org/10.20944/preprints202611.0941.v1`
 - Preprint v2: `https://doi.org/10.20944/preprints202611.0941.v2`

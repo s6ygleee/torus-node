@@ -53,7 +53,7 @@ def main(portal):
     portal = Path(portal)
     chain = json.loads((portal / "data/public/logic-chain.json").read_text(encoding="utf-8"))
     exps = json.loads((portal / "data/public/experiments.json").read_text(encoding="utf-8"))
-    site = "https://s6ygleee.github.io/torus-node/logic-chain.html#"
+    site = "https://www.levakuda.com/torus-node/logic-chain.html#"
     out = VAULT / "08_Predictions/chain"
     incoming = {}
     for e in chain["edges"]:
@@ -126,7 +126,7 @@ def main(portal):
         "- Critical weak points: " + " · ".join(f"[[{c}]]" for c in crit) + "\n\n"
         "Graph view colours: red open, gold conditional, green proved or consistent, cyan untested, violet experiments.\n\n"
         "Write your own reasoning under \"## Your notes\" in any note; re-exports keep it. "
-        "To submit a result, follow https://s6ygleee.github.io/torus-node/contribute.html\n"
+        "To submit a result, follow https://www.levakuda.com/torus-node/contribute.html\n"
     )
     (VAULT / "00 Start here.md").write_text(start, encoding="utf-8", newline="\n")
     if VAULT.name == "obsidian-vault":
