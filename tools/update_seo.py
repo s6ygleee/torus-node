@@ -154,7 +154,7 @@ def graph(filename: str, title: str, description: str, url: str) -> dict:
             "author": {"@id": BASE + "#youngik-tom-lee"},
             "datePublished": "2026-11-30",
             "identifier": "https://doi.org/10.5281/zenodo.24651294",
-            "sameAs": ["https://doi.org/10.5281/zenodo.24890913", "https://doi.org/10.20944/preprints202612.0926.v1"],
+            "sameAs": ["https://doi.org/10.5281/zenodo.25623314", "https://doi.org/10.20944/preprints202612.0926.v1"],
             "keywords": PAGE_KEYWORDS[filename],
         }
         code = {

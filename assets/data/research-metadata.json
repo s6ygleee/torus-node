@@ -14,16 +14,16 @@
   },
   "software": {
     "title": "A Torus-Node Model for Emergent Spacetime, Gravity, and Gauge Structure: D₄ Moves, Level-3 Commensurability, the S₄ Ordered-History Algebra, and a Poisson-Source Interface",
-    "version": "1.1.0",
-    "doi": "10.5281/zenodo.24229820",
+    "version": "2.0.0",
+    "doi": "10.5281/zenodo.25622967",
     "concept_doi": "10.5281/zenodo.23863513",
-    "published_at": "2026-11-14T20:31:04.017494Z",
-    "modified_at": "2026-12-06T13:45:33.590371Z",
-    "github_release_url": "https://github.com/s6ygleee/torus-node-lean4/releases/tag/v1.1.0",
+    "published_at": "2026-12-25T07:04:21.061885Z",
+    "modified_at": "2026-12-25T07:04:21.197609Z",
+    "github_release_url": "https://github.com/s6ygleee/torus-node-lean4/releases/tag/v2.0.0",
     "repository_url": "https://github.com/s6ygleee/torus-node-lean4",
     "authors": [
       "Lee, Youngik (Tom)"
     ]
   },
-  "last_content_update": "2026-12-07"
+  "last_content_update": "2026-12-25"
 }

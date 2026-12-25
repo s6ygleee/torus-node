@@ -190,6 +190,19 @@ def render(data: dict) -> None:
                       lambda m: m.group(0) if m.group(0) in keep else software_doi_url, text)
         path.write_text(text, encoding="utf-8")
 
+    # Keep the version label and date next to the refreshed Lean DOI in step with it.
+    published = s["published_at"][:16].replace("T", " ") + " UTC"
+    readme = ROOT / "README.md"
+    text = readme.read_text(encoding="utf-8")
+    text = re.sub(r"Archived Lean release: Version [0-9.]+, published [0-9-]+ [0-9:]+ UTC",
+                  f"Archived Lean release: Version {s['version']}, published {published}", text)
+    readme.write_text(text, encoding="utf-8")
+    cff = ROOT / "CITATION.cff"
+    text = cff.read_text(encoding="utf-8")
+    text = re.sub(r'value: "10\.5281/zenodo\.\d+"\n(\s+)description: "Torus-Node Lean 4 formalisation and reproducibility data v[0-9.]+"',
+                  lambda m: f'value: "{s["doi"]}"\n{m.group(1)}description: "Torus-Node Lean 4 formalisation and reproducibility data v{s["version"]}"', text)
+    cff.write_text(text, encoding="utf-8")
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--offline", action="store_true", help="Render the checked-in metadata without network access")

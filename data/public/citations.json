@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "updated_at": "2026-12-21T10:48:45+00:00",
+  "updated_at": "2026-12-25T07:43:28+00:00",
   "orcid": "0000-0002-8993-7726",
   "sources": [
     "Crossref",
@@ -94,94 +94,90 @@
       "cls": "software",
       "records": [
         {
-          "doi": "10.5281/zenodo.24657363",
-          "title": "Hilbert-Polya operator in the torus-node model: partial Lean 4 formalization, reproduction scripts and interval certificates",
+          "doi": "10.5281/zenodo.23863514",
+          "title": "Torus-Node Model: Lean 4 formalisation and reproducibility data",
           "cls": "software",
           "server": "Zenodo",
-          "date": "2026-11-29",
-          "concept": "10.5281/zenodo.24657362",
+          "date": "2026-11-01",
+          "concept": "10.5281/zenodo.23863513",
           "version": "1.0.0",
-          "registry": 1
+          "registry": 0
         },
         {
-          "doi": "10.5281/zenodo.24727595",
-          "title": "Hilbert-Polya operator in the torus-node model: partial Lean 4 formalization, reproduction scripts and interval certificates",
+          "doi": "10.5281/zenodo.24229820",
+          "title": "A Torus-Node Model for Emergent Spacetime, Gravity, and Gauge Structure: D4 Moves, Level-3 Commensurability, the S4 Ordered-History Algebra, and a Poisson-Source Interface",
           "cls": "software",
           "server": "Zenodo",
-          "date": "2026-12-02",
-          "concept": "10.5281/zenodo.24657362",
+          "date": "2026-11-14",
+          "concept": "10.5281/zenodo.23863513",
           "version": "1.1.0",
-          "registry": 1
+          "registry": 0
         },
         {
-          "doi": "10.5281/zenodo.24890768",
-          "title": "Hilbert-Polya operator in the torus-node model: partial Lean 4 formalization, reproduction scripts and interval certificates",
+          "doi": "10.5281/zenodo.25622967",
+          "title": "A Torus-Node Model for Emergent Spacetime, Gravity, and Gauge Structure: D4 Moves, Level-3 Commensurability, the S4 Ordered-History Algebra, and a Poisson-Source Interface",
           "cls": "software",
           "server": "Zenodo",
-          "date": "2026-12-06",
-          "concept": "10.5281/zenodo.24657362",
-          "version": "1.1.1",
-          "registry": 3
-        },
-        {
-          "doi": "10.5281/zenodo.24974331",
-          "title": "Hilbert-Polya operator in the torus-node model: partial Lean 4 formalization, reproduction scripts and interval certificates",
-          "cls": "software",
-          "server": "Zenodo",
-          "date": "2026-12-11",
-          "concept": "10.5281/zenodo.24657362",
-          "version": "1.2.0",
-          "registry": 1
+          "date": "2026-12-25",
+          "concept": "10.5281/zenodo.23863513",
+          "version": "2.0.0",
+          "registry": 0
         }
       ],
-      "title": "Hilbert-Polya operator in the torus-node model: partial Lean 4 formalization, reproduction scripts and interval certificates",
-      "first": "2026-11-29",
-      "latest": "2026-12-11",
-      "id": "sw-hilbert-polya-operator-in-the-torus-node-model-p",
+      "title": "Torus-Node Model: Lean 4 formalisation and reproducibility data",
+      "first": "2026-11-01",
+      "latest": "2026-12-25",
+      "id": "sw-torus-node-model-lean-4-formalisation-and-reprod",
       "errors": [],
-      "citing": [
-        {
-          "title": "The Alpöge–Claude Lean 4 Proof of the Riemann Hypothesis: A Review of Preprints on Its Structure, Verification and Use, 4–10 December 2026 (Week 3)",
-          "doi": "10.5281/zenodo.25116308",
-          "year": 2026,
-          "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-          "key": "https://openalex.org/W7250732412",
-          "self": false,
-          "new": true
-        }
-      ],
+      "citing": [],
       "self_citing": [
         {
-          "title": "10.5281/zenodo.24651294",
-          "doi": "10.5281/zenodo.24651294",
-          "year": null,
-          "venue": "DataCite",
-          "key": "10.5281/zenodo.24651294",
-          "self": true
-        },
-        {
-          "title": "10.5281/zenodo.24651295",
-          "doi": "10.5281/zenodo.24651295",
-          "year": null,
-          "venue": "DataCite",
-          "key": "10.5281/zenodo.24651295",
-          "self": true
-        },
-        {
-          "title": "10.5281/zenodo.24890913",
-          "doi": "10.5281/zenodo.24890913",
-          "year": null,
-          "venue": "DataCite",
-          "key": "10.5281/zenodo.24890913",
+          "title": "A Geometric and Physical Model for the Hilbert–Pólya Operator: The Torus-Node Vacuum, the Rate of Realization and Shape Resonances",
+          "doi": "10.20944/preprints202612.0926.v1",
+          "year": 2026,
+          "venue": "Preprints.org",
+          "key": "https://openalex.org/W7240930011",
           "self": true
         }
       ],
-      "citations": 1,
-      "self_citations": 3,
-      "registry_count": 6,
+      "citations": 0,
+      "self_citations": 1,
+      "registry_count": 0,
       "usage": {
-        "views": 37,
-        "downloads": 52
+        "views": 103,
+        "downloads": 22
+      },
+      "servers": [
+        "Zenodo"
+      ]
+    },
+    {
+      "cls": "text",
+      "records": [
+        {
+          "doi": "10.5281/zenodo.25623313",
+          "title": "Explicit lower bounds for the smallest value of Weil's form on every window",
+          "cls": "text",
+          "server": "Zenodo",
+          "date": "2026-12-25",
+          "concept": "10.5281/zenodo.25623312",
+          "version": "1",
+          "registry": 0
+        }
+      ],
+      "title": "Explicit lower bounds for the smallest value of Weil's form on every window",
+      "first": "2026-12-25",
+      "latest": "2026-12-25",
+      "id": "p-explicit-lower-bounds-for-the-smallest-value-of",
+      "errors": [],
+      "citing": [],
+      "self_citing": [],
+      "citations": 0,
+      "self_citations": 0,
+      "registry_count": 0,
+      "usage": {
+        "views": 0,
+        "downloads": 0
       },
       "servers": [
         "Zenodo"
@@ -227,11 +223,21 @@
           "server": "Preprints.org",
           "date": "2026-12-09",
           "registry": 0
+        },
+        {
+          "doi": "10.5281/zenodo.25623314",
+          "title": "A geometric and physical model for the Hilbert–Polya operator: the torus-node vacuum, the rate of realization and shape resonances",
+          "cls": "text",
+          "server": "Zenodo",
+          "date": "2026-12-25",
+          "concept": "10.5281/zenodo.24651294",
+          "version": "2.2",
+          "registry": 0
         }
       ],
       "title": "A Geometric and Physical Model for the Hilbert–Pólya Operator: The Torus-Node Vacuum, the Rate of Realization and Shape Resonances",
       "first": "2026-11-30",
-      "latest": "2026-12-09",
+      "latest": "2026-12-25",
       "id": "p-a-geometric-and-physical-model-for-the-hilbertpo",
       "errors": [],
       "citing": [],
@@ -240,11 +246,118 @@
       "self_citations": 0,
       "registry_count": 0,
       "usage": {
-        "views": 66,
-        "downloads": 67
+        "views": 71,
+        "downloads": 70
       },
       "servers": [
         "Preprints.org",
+        "Zenodo"
+      ]
+    },
+    {
+      "cls": "software",
+      "records": [
+        {
+          "doi": "10.5281/zenodo.24657363",
+          "title": "Hilbert-Polya operator in the torus-node model: partial Lean 4 formalization, reproduction scripts and interval certificates",
+          "cls": "software",
+          "server": "Zenodo",
+          "date": "2026-11-29",
+          "concept": "10.5281/zenodo.24657362",
+          "version": "1.0.0",
+          "registry": 1
+        },
+        {
+          "doi": "10.5281/zenodo.24727595",
+          "title": "Hilbert-Polya operator in the torus-node model: partial Lean 4 formalization, reproduction scripts and interval certificates",
+          "cls": "software",
+          "server": "Zenodo",
+          "date": "2026-12-02",
+          "concept": "10.5281/zenodo.24657362",
+          "version": "1.1.0",
+          "registry": 1
+        },
+        {
+          "doi": "10.5281/zenodo.24890768",
+          "title": "Hilbert-Polya operator in the torus-node model: partial Lean 4 formalization, reproduction scripts and interval certificates",
+          "cls": "software",
+          "server": "Zenodo",
+          "date": "2026-12-06",
+          "concept": "10.5281/zenodo.24657362",
+          "version": "1.1.1",
+          "registry": 3
+        },
+        {
+          "doi": "10.5281/zenodo.24974331",
+          "title": "Hilbert-Polya operator in the torus-node model: partial Lean 4 formalization, reproduction scripts and interval certificates",
+          "cls": "software",
+          "server": "Zenodo",
+          "date": "2026-12-11",
+          "concept": "10.5281/zenodo.24657362",
+          "version": "1.2.0",
+          "registry": 1
+        },
+        {
+          "doi": "10.5281/zenodo.25585868",
+          "title": "Hilbert-Polya operator in the torus-node model: partial Lean 4 formalization, reproduction scripts and interval certificates",
+          "cls": "software",
+          "server": "Zenodo",
+          "date": "2026-12-24",
+          "concept": "10.5281/zenodo.24657362",
+          "version": "1.3.0",
+          "registry": 0
+        }
+      ],
+      "title": "Hilbert-Polya operator in the torus-node model: partial Lean 4 formalization, reproduction scripts and interval certificates",
+      "first": "2026-11-29",
+      "latest": "2026-12-24",
+      "id": "sw-hilbert-polya-operator-in-the-torus-node-model-p",
+      "errors": [],
+      "citing": [
+        {
+          "title": "The Alpöge–Claude Lean 4 Proof of the Riemann Hypothesis: A Review of Preprints on Its Structure, Verification and Use, 4–10 December 2026 (Week 3)",
+          "doi": "10.5281/zenodo.25116308",
+          "year": 2026,
+          "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+          "key": "https://openalex.org/W7250732412",
+          "self": false,
+          "new": false
+        }
+      ],
+      "self_citing": [
+        {
+          "title": "10.5281/zenodo.24651294",
+          "doi": "10.5281/zenodo.24651294",
+          "year": null,
+          "venue": "DataCite",
+          "key": "10.5281/zenodo.24651294",
+          "self": true
+        },
+        {
+          "title": "10.5281/zenodo.24651295",
+          "doi": "10.5281/zenodo.24651295",
+          "year": null,
+          "venue": "DataCite",
+          "key": "10.5281/zenodo.24651295",
+          "self": true
+        },
+        {
+          "title": "10.5281/zenodo.24890913",
+          "doi": "10.5281/zenodo.24890913",
+          "year": null,
+          "venue": "DataCite",
+          "key": "10.5281/zenodo.24890913",
+          "self": true
+        }
+      ],
+      "citations": 1,
+      "self_citations": 3,
+      "registry_count": 6,
+      "usage": {
+        "views": 51,
+        "downloads": 55
+      },
+      "servers": [
         "Zenodo"
       ]
     },
@@ -298,62 +411,11 @@
       "self_citations": 1,
       "registry_count": 0,
       "usage": {
-        "views": 90,
-        "downloads": 24
+        "views": 98,
+        "downloads": 25
       },
       "servers": [
         "Preprints.org",
-        "Zenodo"
-      ]
-    },
-    {
-      "cls": "software",
-      "records": [
-        {
-          "doi": "10.5281/zenodo.23863514",
-          "title": "Torus-Node Model: Lean 4 formalisation and reproducibility data",
-          "cls": "software",
-          "server": "Zenodo",
-          "date": "2026-11-01",
-          "concept": "10.5281/zenodo.23863513",
-          "version": "1.0.0",
-          "registry": 0
-        },
-        {
-          "doi": "10.5281/zenodo.24229820",
-          "title": "A Torus-Node Model for Emergent Spacetime, Gravity, and Gauge Structure: D4 Moves, Level-3 Commensurability, the S4 Ordered-History Algebra, and a Poisson-Source Interface",
-          "cls": "software",
-          "server": "Zenodo",
-          "date": "2026-11-14",
-          "concept": "10.5281/zenodo.23863513",
-          "version": "1.1.0",
-          "registry": 0
-        }
-      ],
-      "title": "Torus-Node Model: Lean 4 formalisation and reproducibility data",
-      "first": "2026-11-01",
-      "latest": "2026-11-14",
-      "id": "sw-torus-node-model-lean-4-formalisation-and-reprod",
-      "errors": [],
-      "citing": [],
-      "self_citing": [
-        {
-          "title": "A Geometric and Physical Model for the Hilbert–Pólya Operator: The Torus-Node Vacuum, the Rate of Realization and Shape Resonances",
-          "doi": "10.20944/preprints202612.0926.v1",
-          "year": 2026,
-          "venue": "Preprints.org",
-          "key": "https://openalex.org/W7240930011",
-          "self": true
-        }
-      ],
-      "citations": 0,
-      "self_citations": 1,
-      "registry_count": 0,
-      "usage": {
-        "views": 98,
-        "downloads": 22
-      },
-      "servers": [
         "Zenodo"
       ]
     },
@@ -837,6 +899,66 @@
           "citations": 0,
           "views": 98,
           "downloads": 22
+        },
+        "p-a-precis-minimal-four-color-holoraumy-and-wolfra": {
+          "citations": 0
+        },
+        "p-constructing-fermionic-particle-wave-equation-on": {
+          "citations": 0
+        },
+        "p-hyperbolic-primality-test-and-catalanmersenne-nu": {
+          "citations": 0
+        },
+        "p-numerical-approach-on-collatz-conjecture": {
+          "citations": 0
+        },
+        "p-normal-frequency-method-for-finding-the-existenc": {
+          "citations": 0
+        },
+        "p-unfolded-adinkra-properties-of-supermultiplets-i": {
+          "citations": 0
+        },
+        "p-n-2-susy-and-the-hexipentisteriruncicantitruncat": {
+          "citations": 1
+        },
+        "p-numerical-approach-for-fermat-s-last-theorem": {
+          "citations": 0
+        },
+        "p-multi-gaussian-fitting-algorithm-to-determine-mu": {
+          "citations": 0
+        },
+        "p-verifying-the-surjective-relation-between-symmet": {
+          "citations": 0
+        }
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "works": {
+        "sw-torus-node-model-lean-4-formalisation-and-reprod": {
+          "citations": 0,
+          "views": 103,
+          "downloads": 22
+        },
+        "p-explicit-lower-bounds-for-the-smallest-value-of": {
+          "citations": 0,
+          "views": 0,
+          "downloads": 0
+        },
+        "p-a-geometric-and-physical-model-for-the-hilbertpo": {
+          "citations": 0,
+          "views": 71,
+          "downloads": 70
+        },
+        "sw-hilbert-polya-operator-in-the-torus-node-model-p": {
+          "citations": 1,
+          "views": 51,
+          "downloads": 55
+        },
+        "p-a-torus-node-model-for-emergent-spacetime-gravit": {
+          "citations": 0,
+          "views": 98,
+          "downloads": 25
         },
         "p-a-precis-minimal-four-color-holoraumy-and-wolfra": {
           "citations": 0
