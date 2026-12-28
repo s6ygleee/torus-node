@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "updated_at": "2026-12-25T07:43:28+00:00",
+  "updated_at": "2026-12-28T11:48:27+00:00",
   "orcid": "0000-0002-8993-7726",
   "sources": [
     "Crossref",
@@ -10,7 +10,10 @@
     "OpenAlex",
     "arXiv"
   ],
-  "failures": [],
+  "failures": [
+    "p-a-geometric-and-physical-model-for-the-hilbertpo Zenodo: TimeoutError",
+    "sw-hilbert-polya-operator-in-the-torus-node-model-p Zenodo: TimeoutError"
+  ],
   "arxiv_matches": [
     {
       "arxiv": "1910.11431",
@@ -94,6 +97,48 @@
       "cls": "software",
       "records": [
         {
+          "doi": "10.5281/zenodo.25634120",
+          "title": "Numerical approach on Collatz conjecture: Lean formalization and verification scripts",
+          "cls": "software",
+          "server": "Zenodo",
+          "date": "2026-12-26",
+          "concept": "10.5281/zenodo.25634119",
+          "version": "1.0.0",
+          "registry": 1
+        }
+      ],
+      "title": "Numerical approach on Collatz conjecture: Lean formalization and verification scripts",
+      "first": "2026-12-26",
+      "latest": "2026-12-26",
+      "id": "sw-numerical-approach-on-collatz-conjecture-lean-fo",
+      "errors": [],
+      "citing": [
+        {
+          "title": "10.20944/preprints202404.1570",
+          "doi": "10.20944/preprints202404.1570",
+          "year": null,
+          "venue": "DataCite",
+          "key": "10.20944/preprints202404.1570",
+          "self": false,
+          "new": false
+        }
+      ],
+      "self_citing": [],
+      "citations": 1,
+      "self_citations": 0,
+      "registry_count": 1,
+      "usage": {
+        "views": 6,
+        "downloads": 0
+      },
+      "servers": [
+        "Zenodo"
+      ]
+    },
+    {
+      "cls": "software",
+      "records": [
+        {
           "doi": "10.5281/zenodo.23863514",
           "title": "Torus-Node Model: Lean 4 formalisation and reproducibility data",
           "cls": "software",
@@ -144,8 +189,8 @@
       "self_citations": 1,
       "registry_count": 0,
       "usage": {
-        "views": 103,
-        "downloads": 22
+        "views": 109,
+        "downloads": 23
       },
       "servers": [
         "Zenodo"
@@ -171,12 +216,21 @@
       "id": "p-explicit-lower-bounds-for-the-smallest-value-of",
       "errors": [],
       "citing": [],
-      "self_citing": [],
+      "self_citing": [
+        {
+          "title": "A Geometric and Physical Model for the Hilbert–Pólya Operator: The Torus-Node Vacuum, the Rate of Realization and Shape Resonances",
+          "doi": "10.20944/preprints202612.0926.v1",
+          "year": 2026,
+          "venue": "Preprints.org",
+          "key": "https://openalex.org/W7240930011",
+          "self": true
+        }
+      ],
       "citations": 0,
-      "self_citations": 0,
+      "self_citations": 1,
       "registry_count": 0,
       "usage": {
-        "views": 0,
+        "views": 9,
         "downloads": 0
       },
       "servers": [
@@ -239,11 +293,22 @@
       "first": "2026-11-30",
       "latest": "2026-12-25",
       "id": "p-a-geometric-and-physical-model-for-the-hilbertpo",
-      "errors": [],
+      "errors": [
+        "Zenodo: TimeoutError"
+      ],
       "citing": [],
-      "self_citing": [],
+      "self_citing": [
+        {
+          "title": "Explicit lower bounds for the smallest value of Weil's form on every window",
+          "doi": "10.5281/zenodo.25623312",
+          "year": 2026,
+          "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+          "key": "https://openalex.org/W7254609395",
+          "self": true
+        }
+      ],
       "citations": 0,
-      "self_citations": 0,
+      "self_citations": 1,
       "registry_count": 0,
       "usage": {
         "views": 71,
@@ -305,14 +370,16 @@
           "date": "2026-12-24",
           "concept": "10.5281/zenodo.24657362",
           "version": "1.3.0",
-          "registry": 0
+          "registry": 4
         }
       ],
       "title": "Hilbert-Polya operator in the torus-node model: partial Lean 4 formalization, reproduction scripts and interval certificates",
       "first": "2026-11-29",
       "latest": "2026-12-24",
       "id": "sw-hilbert-polya-operator-in-the-torus-node-model-p",
-      "errors": [],
+      "errors": [
+        "Zenodo: TimeoutError"
+      ],
       "citing": [
         {
           "title": "The Alpöge–Claude Lean 4 Proof of the Riemann Hypothesis: A Review of Preprints on Its Structure, Verification and Use, 4–10 December 2026 (Week 3)",
@@ -348,11 +415,35 @@
           "venue": "DataCite",
           "key": "10.5281/zenodo.24890913",
           "self": true
+        },
+        {
+          "title": "10.5281/zenodo.25623312",
+          "doi": "10.5281/zenodo.25623312",
+          "year": null,
+          "venue": "DataCite",
+          "key": "10.5281/zenodo.25623312",
+          "self": true
+        },
+        {
+          "title": "10.5281/zenodo.25623313",
+          "doi": "10.5281/zenodo.25623313",
+          "year": null,
+          "venue": "DataCite",
+          "key": "10.5281/zenodo.25623313",
+          "self": true
+        },
+        {
+          "title": "10.5281/zenodo.25623314",
+          "doi": "10.5281/zenodo.25623314",
+          "year": null,
+          "venue": "DataCite",
+          "key": "10.5281/zenodo.25623314",
+          "self": true
         }
       ],
       "citations": 1,
-      "self_citations": 3,
-      "registry_count": 6,
+      "self_citations": 6,
+      "registry_count": 10,
       "usage": {
         "views": 51,
         "downloads": 55
@@ -411,8 +502,8 @@
       "self_citations": 1,
       "registry_count": 0,
       "usage": {
-        "views": 98,
-        "downloads": 25
+        "views": 100,
+        "downloads": 26
       },
       "servers": [
         "Preprints.org",
@@ -959,6 +1050,71 @@
           "citations": 0,
           "views": 98,
           "downloads": 25
+        },
+        "p-a-precis-minimal-four-color-holoraumy-and-wolfra": {
+          "citations": 0
+        },
+        "p-constructing-fermionic-particle-wave-equation-on": {
+          "citations": 0
+        },
+        "p-hyperbolic-primality-test-and-catalanmersenne-nu": {
+          "citations": 0
+        },
+        "p-numerical-approach-on-collatz-conjecture": {
+          "citations": 0
+        },
+        "p-normal-frequency-method-for-finding-the-existenc": {
+          "citations": 0
+        },
+        "p-unfolded-adinkra-properties-of-supermultiplets-i": {
+          "citations": 0
+        },
+        "p-n-2-susy-and-the-hexipentisteriruncicantitruncat": {
+          "citations": 1
+        },
+        "p-numerical-approach-for-fermat-s-last-theorem": {
+          "citations": 0
+        },
+        "p-multi-gaussian-fitting-algorithm-to-determine-mu": {
+          "citations": 0
+        },
+        "p-verifying-the-surjective-relation-between-symmet": {
+          "citations": 0
+        }
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "works": {
+        "sw-numerical-approach-on-collatz-conjecture-lean-fo": {
+          "citations": 1,
+          "views": 6,
+          "downloads": 0
+        },
+        "sw-torus-node-model-lean-4-formalisation-and-reprod": {
+          "citations": 0,
+          "views": 109,
+          "downloads": 23
+        },
+        "p-explicit-lower-bounds-for-the-smallest-value-of": {
+          "citations": 0,
+          "views": 9,
+          "downloads": 0
+        },
+        "p-a-geometric-and-physical-model-for-the-hilbertpo": {
+          "citations": 0,
+          "views": 71,
+          "downloads": 70
+        },
+        "sw-hilbert-polya-operator-in-the-torus-node-model-p": {
+          "citations": 1,
+          "views": 51,
+          "downloads": 55
+        },
+        "p-a-torus-node-model-for-emergent-spacetime-gravit": {
+          "citations": 0,
+          "views": 100,
+          "downloads": 26
         },
         "p-a-precis-minimal-four-color-holoraumy-and-wolfra": {
           "citations": 0
