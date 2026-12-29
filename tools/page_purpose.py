@@ -36,6 +36,7 @@ PURPOSE = {
     "lab.html": ("lab", "Interactive calculations: how forces and gravity arise, and what each branch predicts.", "Change the inputs and watch the result update."),
     "challenges.html": ("question", "Bounded tasks you can take on now.", "Choose a challenge and open it on GitHub."),
     "projects.html": ("board", "The research projects and their scope.", "See each project's status and evidence."),
+    "for-researchers.html": ("send", "Starter tasks, open problems and how contributions are credited.", "Pick a task with a stated time and done-condition."),
     "contribute.html": ("send", "How the project fits together and how to submit a proof, calculation or correction.", "Pick a target, open the form, and pass the automatic check."),
     "community.html": ("people", "Where discussion happens.", "Ask a question or join a discussion on GitHub."),
     "publications.html": ("doc", "The preprint, Lean archive and how to cite them.", "Open or cite the exact version you used."),
