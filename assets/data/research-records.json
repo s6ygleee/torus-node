@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_content_update": "2026-12-25",
+  "last_content_update": "2026-12-29",
   "series": [
     {
       "id": "torus-node-preprint",
@@ -22,7 +22,7 @@
           "venue": "Preprints.org",
           "doi": "10.20944/preprints202611.0941.v1",
           "url": "https://doi.org/10.20944/preprints202611.0941.v1",
-          "status": "Superseded by Version 2",
+          "status": "Superseded by Version 3",
           "peer_reviewed": false,
           "current": false
         },
@@ -38,11 +38,29 @@
           "venue": "Preprints.org",
           "doi": "10.20944/preprints202611.0941.v2",
           "url": "https://doi.org/10.20944/preprints202611.0941.v2",
-          "status": "Current version",
+          "status": "Superseded by Version 3",
           "peer_reviewed": false,
-          "current": true,
+          "current": false,
           "note": null,
           "title": "A Torus-Node Model for Emergent Spacetime, Gravity, and Gauge Structure: D₄ Moves, Level-3 Commensurability, the S₄ Ordered-History Algebra, and a Poisson-Source Interface"
+        },
+        {
+          "id": "preprint-v3",
+          "title": "A Torus-Node Model for Emergent Spacetime, Gravity, and Gauge Structure: D₄ Moves, Level-3 Commensurability, the S₄ Ordered-History Algebra, and a Poisson-Source Interface",
+          "version": "3",
+          "authors": [
+            "Youngik (Tom) Lee"
+          ],
+          "submitted_date": "2026-12-25",
+          "published_at": "2026-12-29",
+          "date_precision": "date",
+          "venue": "Preprints.org",
+          "doi": "10.20944/preprints202611.0941.v3",
+          "url": "https://doi.org/10.20944/preprints202611.0941.v3",
+          "status": "Current version",
+          "peer_reviewed": false,
+          "note": null,
+          "current": true
         }
       ]
     },
