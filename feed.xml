@@ -5,8 +5,15 @@
   <id>https://www.levakuda.com/torus-node/updates.html</id>
   <link rel="alternate" href="https://www.levakuda.com/torus-node/updates.html"/>
   <link rel="self" type="application/atom+xml" href="https://www.levakuda.com/torus-node/feed.xml"/>
-  <updated>2026-12-25T00:00:00Z</updated>
+  <updated>2026-12-29T00:00:00Z</updated>
   <author><name>Youngik (Tom) Lee</name></author>
+  <entry>
+    <title>A Torus-Node Model for Emergent Spacetime, Gravity, and Gauge Structure: D₄ Moves, Level-3 Commensurability, the S₄ Ordered-History Algebra, and a Poisson-Source Interface — version 3</title>
+    <id>https://doi.org/10.20944/preprints202611.0941.v3</id>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <link href="https://doi.org/10.20944/preprints202611.0941.v3"/>
+    <summary>Preprints.org; published 29 December 2026. Status: Current version. The source record provides a calendar date but no publication time.</summary>
+  </entry>
   <entry>
     <title>Torus-Node Lean 4 formalisation and reproducibility data — version 2.0.0</title>
     <id>https://doi.org/10.5281/zenodo.25622967</id>
@@ -17,9 +24,9 @@
   <entry>
     <title>A Torus-Node Model for Emergent Spacetime, Gravity, and Gauge Structure: D₄ Moves, Level-3 Commensurability, the S₄ Ordered-History Algebra, and a Poisson-Source Interface — version 2</title>
     <id>https://doi.org/10.20944/preprints202611.0941.v2</id>
-    <updated>2026-12-25T00:00:00Z</updated>
+    <updated>2026-12-29T00:00:00Z</updated>
     <link href="https://doi.org/10.20944/preprints202611.0941.v2"/>
-    <summary>Preprints.org; published 16 November 2026. Status: Current version. The source record provides a calendar date but no publication time.</summary>
+    <summary>Preprints.org; published 16 November 2026. Status: Superseded by Version 3. The source record provides a calendar date but no publication time.</summary>
   </entry>
   <entry>
     <title>Torus-Node Lean 4 formalisation and reproducibility data — version 1.1.0</title>
@@ -31,9 +38,9 @@
   <entry>
     <title>A Torus-Node Model for Emergent Spacetime, Gravity, and Gauge Structure: D4 Moves, Level-3 Commensurability, the S4 Ordered-History Algebra, and a Poisson-Source Interface — version 1</title>
     <id>https://doi.org/10.20944/preprints202611.0941.v1</id>
-    <updated>2026-12-25T00:00:00Z</updated>
+    <updated>2026-12-29T00:00:00Z</updated>
     <link href="https://doi.org/10.20944/preprints202611.0941.v1"/>
-    <summary>Preprints.org; published 10 November 2026. Status: Superseded by Version 2. The source record provides a calendar date but no publication time.</summary>
+    <summary>Preprints.org; published 10 November 2026. Status: Superseded by Version 3. The source record provides a calendar date but no publication time.</summary>
   </entry>
   <entry>
     <title>Torus-Node Lean 4 formalisation and reproducibility data — version 1.0.0</title>
