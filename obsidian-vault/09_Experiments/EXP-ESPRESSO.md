@@ -23,7 +23,7 @@ Delta alpha / alpha = 1.3 +- 1.4 ppm (Murphy 2022, cited in the manuscript)
 
 ## Sources
 
-- [Preprint v2 benchmark table](https://www.preprints.org/manuscript/202611.0941/v2)
+- [Preprint v3 benchmark table](https://www.preprints.org/manuscript/202611.0941/v3)
 
 ## Your notes
 
