@@ -1,0 +1,28 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "Torus-Node Research Initiative portal",
+  "description": "Public research portal of the Torus-Node model: logic chain, predictions, open problems, verification records and contribution routes.",
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0000-0002-8993-7726",
+      "givenName": "Youngik (Tom)",
+      "familyName": "Lee"
+    }
+  ],
+  "codeRepository": "https://github.com/s6ygleee/torus-node",
+  "url": "https://www.levakuda.com/torus-node/",
+  "license": "https://spdx.org/licenses/MIT",
+  "programmingLanguage": [
+    "HTML",
+    "JavaScript",
+    "Python"
+  ],
+  "referencePublication": [
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://doi.org/10.20944/preprints202611.0941"
+    }
+  ]
+}
