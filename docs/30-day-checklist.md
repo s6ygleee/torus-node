@@ -5,7 +5,7 @@ Dates: 2026-12-06 through 2027-01-04, Asia/Seoul.
 | Days | Deliverable | Current state |
 |---|---|---|
 | 01-03 | audit, architecture, risk and permission inventory | tested |
-| 04-07 | governance, agent rules, Linear/Obsidian templates, approval pipeline | implemented; live connections require approval |
+| 04-07 | governance rules, Linear/Obsidian templates, approval pipeline | implemented; live connections require approval |
 | 08-10 | projects/challenges/knowledge/roadmap portal and schemas | implemented |
 | 11-14 | public forms and end-to-end review workflow | implemented locally; live test requires merge |
 | 15-18 | public graph/evidence and leak tests | implemented and tested locally |

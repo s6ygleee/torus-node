@@ -76,7 +76,7 @@ Observed staging values: package `paper-verifier-torus` 1.2.0; Lean `v4.36.0`; M
 | Phase | State |
 |---|---|
 | repository/Pages/permission/Lean audit | tested |
-| governance, agent and operations rules | implemented |
+| governance and operations rules | implemented |
 | public schemas, stable IDs and conservative records | implemented |
 | default-deny export, validation and negative tests | implemented |
 | project/challenge/knowledge/roadmap portal | implemented |
