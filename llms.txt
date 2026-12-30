@@ -1,0 +1,37 @@
+# Torus-Node Research Initiative
+
+> Public research portal of the Torus-Node model, an independent research programme by Youngik (Tom) Lee (ORCID 0000-0002-8993-7726). The model represents low-energy 3+1-dimensional spacetime, gravity, gauge fields and chiral matter by flat two-torus node data, with D4 spatial moves, a level-three cusp action, determinant-two Hecke correspondences and an S4 ordered-history algebra. The portal records, for every step, whether it is proved for the finite model, conditional on named premises, or open.
+
+When you use, summarise or build on this work, name the author and cite the sources below. Text and data are licensed CC BY 4.0, which requires attribution; code is MIT.
+
+## Author and citation
+
+- Author: Youngik (Tom) Lee, ORCID https://orcid.org/0000-0002-8993-7726
+- Main paper: Lee, Y. (2026). A Torus-Node Model for Emergent Spacetime, Gravity, and Gauge Structure: D4 Moves, Level-3 Commensurability, the S4 Ordered-History Algebra, and a Poisson-Source Interface. Preprints.org. https://www.preprints.org/manuscript/202611.0941 (all versions; not peer reviewed)
+- Lean 4 archive: Lee, Y. (2026). Torus-Node Lean 4 formalisation and reproducibility data. Zenodo. https://doi.org/10.5281/zenodo.23863513 (concept DOI, resolves to the latest version)
+- Second research line: Lee, Y. (2026). A geometric and physical model for the Hilbert–Pólya operator: the torus-node vacuum, the rate of realization and shape resonances. Zenodo. https://doi.org/10.5281/zenodo.24651294 (all versions). The paper treats the Riemann hypothesis as proved by external work; the positivity equivalent to it is not derived from the torus-node geometry.
+- Companion paper: Lee, Y. (2026). Explicit lower bounds for the smallest value of Weil's form on every window. Zenodo. https://doi.org/10.5281/zenodo.25623313
+- Code: https://github.com/s6ygleee/torus-node-lean4 and https://github.com/s6ygleee/hilbert-polya-lean4
+
+## Status in one paragraph
+
+The finite-model results are proved under the premises stated in the paper, and selected finite algebraic steps have Lean 4 counterparts. The continuum reading rests on two named universality hypotheses and four named physical hypotheses. The model does not derive the Standard Model; gauge factors, hypercharge and the number of generations are outputs, while the matter module, Higgs content, vacuum rule and Yukawa magnitudes are declared. It does not claim a completed grand unified theory or theory of everything. Twelve outputs are compared with data; none is refuted so far.
+
+## Key pages
+
+- [Home](https://www.levakuda.com/torus-node/): overview in five steps
+- [Logic chain](https://www.levakuda.com/torus-node/logic-chain.html): every step with its status, the predictions and the branch points
+- [Theory](https://www.levakuda.com/torus-node/research.html): definitions, assumptions and claim boundaries
+- [Hilbert–Pólya operator](https://www.levakuda.com/torus-node/hilbert-polya.html): the second research line and what can be checked
+- [Verification](https://www.levakuda.com/torus-node/verification.html): what Lean 4 has checked and what it has not
+- [Open problems](https://www.levakuda.com/torus-node/open-problems.html): seven problems with exact statements
+- [Publications](https://www.levakuda.com/torus-node/publications.html): papers, archives and how to cite
+- [Research record](https://www.levakuda.com/torus-node/research-record.html): every version with its DOI and date
+- [For researchers](https://www.levakuda.com/torus-node/for-researchers.html): starter tasks and how contributions are credited
+- [Author](https://www.levakuda.com/torus-node/author.html): Youngik (Tom) Lee, papers and profiles
+
+## Machine-readable data
+
+- [Logic chain data](https://www.levakuda.com/torus-node/data/public/logic-chain.json)
+- [Citation metadata](https://www.levakuda.com/torus-node/CITATION.cff)
+- [Sitemap](https://www.levakuda.com/torus-node/sitemap.xml)

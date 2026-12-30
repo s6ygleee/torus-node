@@ -63,6 +63,12 @@ def sitemap_html():
 
 def footer_html():
     return ('<footer class="site-footer"><div class="shell">' + sitemap_html() +
+            '\n<p class="footer-cite">The Torus-Node model and this portal are the work of Youngik (Tom) Lee '
+            '(<a href="https://orcid.org/0000-0002-8993-7726">ORCID 0000-0002-8993-7726</a>). '
+            'Cite as: Lee, Y. (2026). A Torus-Node Model for Emergent Spacetime, Gravity, and Gauge Structure. '
+            'Preprints.org, <a href="https://www.preprints.org/manuscript/202611.0941">preprints202611.0941</a>; '
+            'Lean 4 archive <a href="https://doi.org/10.5281/zenodo.23863513">doi:10.5281/zenodo.23863513</a>. '
+            'Reuse of text and data requires this attribution.</p>'
             '\n<div class="footer-note"><span>&copy; <span data-year></span> Youngik (Tom) Lee · Independent theoretical research; '
             'no unverified affiliations or endorsements. Text and data <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code MIT.</span><span><a href="data/public/logic-chain.json">Public data</a> · '
             '<a href="https://github.com/s6ygleee/torus-node">Source</a> · <a href="CITATION.cff">Cite</a></span></div>'

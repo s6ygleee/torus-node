@@ -22,6 +22,35 @@ PAGE_IMAGES = {  # page-specific share images: (url, alt)
                            "A Hilbert-Polya operator from the torus-node model: the first eight zeta zeros on the critical line beside a flat torus"),
 }
 DATA = json.loads((ROOT / "assets/data/research-metadata.json").read_text(encoding="utf-8-sig"))
+AUTHOR_CITATION = "Lee, Youngik (Tom)"
+ORCID = "0000-0002-8993-7726"
+TORUS_PAPER = {
+    "citation_title": DATA["preprint"]["title"],
+    "citation_publication_date": "2026/11/16",
+    "citation_online_date": DATA["preprint"]["posted_date"].replace("-", "/"),
+    "citation_doi": DATA["preprint"]["doi"],
+    "citation_publisher": "Preprints.org",
+    "citation_abstract_html_url": DATA["preprint"]["landing_url"],
+}
+HP_PAPER = {
+    "citation_title": "A geometric and physical model for the Hilbert–Pólya operator: the torus-node vacuum, the rate of realization and shape resonances",
+    "citation_publication_date": "2026/11/30",
+    "citation_doi": "10.5281/zenodo.24651294",
+    "citation_publisher": "Zenodo",
+    "citation_abstract_html_url": "https://doi.org/10.5281/zenodo.24651294",
+}
+CITATION_PAGES = {"index.html": TORUS_PAPER, "research.html": TORUS_PAPER,
+                  "publications.html": TORUS_PAPER, "hilbert-polya.html": HP_PAPER}
+
+
+def citation_tags(filename: str) -> str:
+    paper = CITATION_PAGES.get(filename)
+    if not paper:
+        return ""
+    tags = [("citation_title", paper["citation_title"]), ("citation_author", AUTHOR_CITATION),
+            ("citation_author_orcid", "https://orcid.org/" + ORCID)]
+    tags += [(k, v) for k, v in paper.items() if k != "citation_title"]
+    return "".join(f'\n  <meta name="{k}" content="{html.escape(v, quote=True)}">' for k, v in tags)
 
 SITEMAP = ROOT / "sitemap.xml"
 
@@ -281,6 +310,7 @@ def render(filename: str, title: str, description: str, suffix: str) -> None:
                   lambda _: f'<meta name="description" content="{html.escape(description, quote=True)}">', text, count=1)
     marker_pattern = r'\s*<!-- SEO:START -->.*?<!-- SEO:END -->'
     text = re.sub(marker_pattern, "", text, flags=re.S)
+    text = re.sub(r'\s*<meta name="citation_[^"]+" content="[^"]*">', "", text)
     image, image_alt = PAGE_IMAGES.get(filename, (IMAGE, "Torus-Node Research Initiative: Emergent Spacetime, Gravity, and Gauge Structure"))
     structured = json.dumps(graph(filename, title, description, url), ensure_ascii=False, separators=(",", ":"))
     block = f'''
@@ -299,7 +329,7 @@ def render(filename: str, title: str, description: str, suffix: str) -> None:
   <meta name="twitter:title" content="{html.escape(title, quote=True)}">
   <meta name="twitter:description" content="{html.escape(description, quote=True)}">
   <meta name="twitter:image" content="{image}">
-  <script type="application/ld+json">{structured}</script>
+  <script type="application/ld+json">{structured}</script>{citation_tags(filename)}
   <!-- SEO:END -->'''
     description_tag = re.search(r'<meta name="description"[^>]*>', text)
     if not description_tag:
