@@ -1038,3 +1038,4 @@ main label input[type="range"] { min-height: 28px; }
 .notes-main { scroll-margin-top: 112px; }
 .nl-item abbr, .notes-index-list abbr { flex: none; white-space: nowrap; }
 small { font-size: max(.75rem, .833em); }
+.footer-cite { margin: 1rem 0 .4rem; color: var(--muted); font-size: .85rem; line-height: 1.55; }

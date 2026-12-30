@@ -11,4 +11,6 @@ Open this folder in Obsidian (Open folder as vault). Every note is generated fro
 
 Graph view colours: red open, gold conditional, green proved or consistent, cyan untested, violet experiments.
 
+Author: Youngik (Tom) Lee, ORCID 0000-0002-8993-7726. Cite: Lee, Y. (2026), A Torus-Node Model for Emergent Spacetime, Gravity, and Gauge Structure, Preprints.org, https://www.preprints.org/manuscript/202611.0941. Text and data CC BY 4.0: reuse requires attribution.
+
 Write your own reasoning under "## Your notes" in any note; re-exports keep it. To submit a result, follow https://www.levakuda.com/torus-node/contribute.html
