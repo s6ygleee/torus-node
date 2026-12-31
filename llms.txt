@@ -27,6 +27,7 @@ The finite-model results are proved under the premises stated in the paper, and 
 - [Open problems](https://www.levakuda.com/torus-node/open-problems.html): seven problems with exact statements
 - [Publications](https://www.levakuda.com/torus-node/publications.html): papers, archives and how to cite
 - [Research record](https://www.levakuda.com/torus-node/research-record.html): every version with its DOI and date
+- [Priority record](https://www.levakuda.com/torus-node/priority-record.html): when each core idea first became public, with third-party dates
 - [For researchers](https://www.levakuda.com/torus-node/for-researchers.html): starter tasks and how contributions are credited
 - [Author](https://www.levakuda.com/torus-node/author.html): Youngik (Tom) Lee, papers and profiles
 

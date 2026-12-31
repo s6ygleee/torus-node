@@ -42,6 +42,7 @@ PURPOSE = {
     "publications.html": ("doc", "The preprint, Lean archive and how to cite them.", "Open or cite the exact version you used."),
     "verification.html": ("check", "What has been machine-checked and what has not.", "See the scope of each check and reproduce it."),
     "research-record.html": ("graph", "How papers, releases and related work connect over time, and who cites them.", "Follow the version history, relationships and citations."),
+    "priority-record.html": ("clock", "When each idea first became public, with third-party dates and DOIs.", "Check a date yourself and cite the version you used."),
     "connections.html": ("graph", "Experiments and new papers related to our predictions.", "See who is testing what, refreshed weekly."),
     "updates.html": ("clock", "Dated log of releases and changes.", "Check what changed and when."),
     "about.html": ("info", "Who runs the initiative and how.", "Read the scope and contact routes."),
